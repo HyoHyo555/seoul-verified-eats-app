@@ -137,8 +137,27 @@
             </button>
           </div>
         </div>
-        <div id="seoul-map" class="rounded-xl overflow-hidden border border-slate-200"></div>
+        <div id="map-pick-banner" class="hidden flex items-center justify-between gap-2 p-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold">
+          <span id="map-pick-banner-text" class="flex-1">Tap a point on the map to set this spot's location.</span>
+          <button id="map-pick-cancel-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-700 font-bold shrink-0">Cancel</button>
+        </div>
+        <div class="relative">
+          <div id="seoul-map" class="rounded-xl overflow-hidden border border-slate-200"></div>
+          <div id="map-tap-banner" class="hidden" style="position:absolute;left:8px;right:8px;bottom:8px;z-index:1000;">
+            <div class="bg-slate-900/95 text-white rounded-2xl px-3.5 py-3 shadow-lg space-y-2 text-xs">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div id="map-tap-banner-text" class="font-bold truncate">📍 37.56650, 126.97800</div>
+                  <div id="map-tap-banner-sub" class="text-[11px] text-slate-300 truncate"></div>
+                </div>
+                <button id="map-tap-close-btn" type="button" class="p-1 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 shrink-0">✕</button>
+              </div>
+              <button id="map-tap-add-btn" type="button" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">＋ Add My Spot Here</button>
+            </div>
+          </div>
+        </div>
         <p id="map-status-note" class="text-[11px] text-slate-500">Tap any rating pin to inspect quick details or open full guide.</p>
+        <p id="map-tap-hint" class="text-[11px] text-slate-500"></p>
       </div>
       <div id="map-selected-card"></div>
     </section>
@@ -272,6 +291,25 @@
           <p id="spot-modal-subtitle" class="text-[11px] text-slate-500">내가 가본 맛집 추가 · saved on this device</p>
         </div>
         <button id="close-spot-btn" class="p-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">✕</button>
+      </div>
+
+      <!-- Place search (OpenStreetMap Nominatim) + Pick on Map -->
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span id="spot-search-label" class="font-bold text-slate-800">Search Place (OpenStreetMap)</span>
+          <button id="spot-pick-map-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 shrink-0">📍 Pick on Map</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <input id="spot-search-input" type="text" maxlength="80" placeholder="e.g. Gwanghwamun Toast, Euljiro"
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <button id="spot-search-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-900 text-white font-bold hover:bg-slate-800 shrink-0">Search</button>
+        </div>
+        <p id="spot-search-status" class="hidden text-[11px] font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 bg-white text-slate-600"></p>
+        <div id="spot-search-results" class="hidden space-y-1.5 max-h-56 overflow-y-auto"></div>
+        <div id="spot-coords-box" class="hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px]">
+          <span id="spot-coords-text" class="font-semibold text-emerald-800 truncate"></span>
+          <button id="spot-coords-clear" type="button" class="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-emerald-800 font-semibold shrink-0">Clear</button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -449,7 +487,28 @@
         priceInvalid: "Price must be a number in KRW.",
         ratingInvalid: "Rating must be between 1.0 and 5.0.",
         visitedOn: "Visited",
-        builtInLoaded: "Built-in data loaded (my spots kept)"
+        builtInLoaded: "Built-in data loaded (my spots kept)",
+        searchPlaceLabel: "Search Place (OpenStreetMap)",
+        searchPlacePlaceholder: "e.g. Gwanghwamun Toast, Euljiro",
+        searchBtn: "Search",
+        searching: "Searching OpenStreetMap…",
+        searchEnterQuery: "Type a place name to search.",
+        searchNoResults: "No places found. Try a Korean or English name.",
+        searchError: "Search failed — check your connection and try again.",
+        searchResultsCount: "{n} results — tap one to auto-fill",
+        searchAutofilled: "Auto-filled from map data. You can still edit any field.",
+        coordsCaptured: "Location pinned: {coords}",
+        coordsClear: "Clear",
+        coordsCleared: "Pinned location cleared — the area center will be used.",
+        pickOnMap: "📍 Pick on Map",
+        pickMapHint: "Tap a point on the map to set this spot's location.",
+        pickMapToast: "Tap the map to pick this spot's location",
+        reverseSearching: "Looking up the address…",
+        reverseFilled: "Address filled from the tapped location. You can edit it.",
+        reverseFailed: "Couldn't look up the address — coordinates are kept. You can type the address.",
+        addSpotHere: "＋ Add My Spot Here",
+        mapTapArea: "Area: {area}",
+        mapTapHint: "Tap an empty spot on the map to add your own restaurant there."
       },
       ja: {
         title: "ソウル厳選グルメ",
@@ -502,7 +561,28 @@
         priceInvalid: "価格はウォン単位の数字で入力してください。",
         ratingInvalid: "評価は1.0〜5.0の範囲で入力してください。",
         visitedOn: "訪問日",
-        builtInLoaded: "内蔵データを読み込みました（マイ店は保持）"
+        builtInLoaded: "内蔵データを読み込みました（マイ店は保持）",
+        searchPlaceLabel: "場所を検索（OpenStreetMap）",
+        searchPlacePlaceholder: "例：光化門トースト、乙支路",
+        searchBtn: "検索",
+        searching: "OpenStreetMap で検索中…",
+        searchEnterQuery: "検索したい場所名を入力してください。",
+        searchNoResults: "場所が見つかりませんでした。韓国語または英語の名前でお試しください。",
+        searchError: "検索に失敗しました。通信環境を確認してもう一度お試しください。",
+        searchResultsCount: "{n} 件の結果 — タップして自動入力",
+        searchAutofilled: "地図データから自動入力しました。どの項目も編集できます。",
+        coordsCaptured: "位置を取得済み：{coords}",
+        coordsClear: "クリア",
+        coordsCleared: "取得した位置をクリアしました — エリアの中心が使われます。",
+        pickOnMap: "📍 地図で選ぶ",
+        pickMapHint: "地図上の点をタップして、この店の位置を指定してください。",
+        pickMapToast: "地図をタップして位置を選んでください",
+        reverseSearching: "住所を検索中…",
+        reverseFilled: "タップした位置の住所を入力しました。編集できます。",
+        reverseFailed: "住所を取得できませんでした — 座標は保持されます。住所は手入力できます。",
+        addSpotHere: "＋ ここに訪問店を追加",
+        mapTapArea: "エリア：{area}",
+        mapTapHint: "地図の何もない場所をタップすると、そこに自分のお店を追加できます。"
       },
       "zh-TW": {
         title: "首爾嚴選美食",
@@ -555,7 +635,28 @@
         priceInvalid: "價格請輸入韓元數字。",
         ratingInvalid: "評分需介於 1.0 至 5.0。",
         visitedOn: "到訪",
-        builtInLoaded: "已載入內建資料（我的店已保留）"
+        builtInLoaded: "已載入內建資料（我的店已保留）",
+        searchPlaceLabel: "搜尋地點（OpenStreetMap）",
+        searchPlacePlaceholder: "例：光化門吐司、乙支路",
+        searchBtn: "搜尋",
+        searching: "正在搜尋 OpenStreetMap…",
+        searchEnterQuery: "請輸入要搜尋的地點名稱。",
+        searchNoResults: "找不到地點，請改用韓文或英文名稱試試。",
+        searchError: "搜尋失敗 — 請檢查網路連線後再試一次。",
+        searchResultsCount: "{n} 筆結果 — 點選即可自動填入",
+        searchAutofilled: "已從地圖資料自動填入，所有欄位仍可自由修改。",
+        coordsCaptured: "已取得位置：{coords}",
+        coordsClear: "清除",
+        coordsCleared: "已清除所選位置 — 將改用區域中心。",
+        pickOnMap: "📍 在地圖上選取",
+        pickMapHint: "請在地圖上點選一個位置來設定這家店的地點。",
+        pickMapToast: "請在地圖上點選這家店的位置",
+        reverseSearching: "正在查詢地址…",
+        reverseFilled: "已填入點選位置的地址，可再自行修改。",
+        reverseFailed: "無法查詢地址 — 已保留座標，地址可自行輸入。",
+        addSpotHere: "＋ 在這裡新增我的店",
+        mapTapArea: "區域：{area}",
+        mapTapHint: "點選地圖上的空白處，就能在那裡新增自己的餐廳。"
       },
       th: {
         title: "ร้านเด็ดโซลที่คัดกรองแล้ว",
@@ -608,7 +709,28 @@
         priceInvalid: "ราคาต้องเป็นตัวเลขเป็นวอน",
         ratingInvalid: "คะแนนต้องอยู่ระหว่าง 1.0 ถึง 5.0",
         visitedOn: "ไปเมื่อ",
-        builtInLoaded: "โหลดข้อมูลในตัวแล้ว (ร้านของฉันยังอยู่)"
+        builtInLoaded: "โหลดข้อมูลในตัวแล้ว (ร้านของฉันยังอยู่)",
+        searchPlaceLabel: "ค้นหาสถานที่ (OpenStreetMap)",
+        searchPlacePlaceholder: "เช่น กวางฮวามุนโทสต์, อึลจีโร",
+        searchBtn: "ค้นหา",
+        searching: "กำลังค้นหาใน OpenStreetMap…",
+        searchEnterQuery: "พิมพ์ชื่อสถานที่ที่ต้องการค้นหา",
+        searchNoResults: "ไม่พบสถานที่ ลองค้นด้วยชื่อภาษาเกาหลีหรืออังกฤษ",
+        searchError: "ค้นหาไม่สำเร็จ — ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+        searchResultsCount: "พบ {n} ผลลัพธ์ — แตะเพื่อกรอกอัตโนมัติ",
+        searchAutofilled: "กรอกจากข้อมูลแผนที่แล้ว แก้ไขช่องใดก็ได้",
+        coordsCaptured: "ปักหมุดตำแหน่งแล้ว: {coords}",
+        coordsClear: "ล้าง",
+        coordsCleared: "ล้างตำแหน่งที่ปักหมุดแล้ว — จะใช้จุดกึ่งกลางย่านแทน",
+        pickOnMap: "📍 เลือกบนแผนที่",
+        pickMapHint: "แตะจุดบนแผนที่เพื่อกำหนดตำแหน่งของร้านนี้",
+        pickMapToast: "แตะแผนที่เพื่อเลือกตำแหน่งของร้านนี้",
+        reverseSearching: "กำลังค้นหาที่อยู่…",
+        reverseFilled: "กรอกที่อยู่จากตำแหน่งที่แตะแล้ว แก้ไขได้",
+        reverseFailed: "ค้นหาที่อยู่ไม่สำเร็จ — ยังคงพิกัดไว้ พิมพ์ที่อยู่เองได้",
+        addSpotHere: "＋ เพิ่มร้านของฉันตรงนี้",
+        mapTapArea: "ย่าน: {area}",
+        mapTapHint: "แตะพื้นที่ว่างบนแผนที่เพื่อเพิ่มร้านของคุณที่นั่น"
       }
     };
 
@@ -16237,7 +16359,14 @@
       supabaseClient: null,
       supabaseUser: null,
       supabaseUrl: localStorage.getItem("sve_sb_url") || "",
-      supabaseAnonKey: localStorage.getItem("sve_sb_anon") || ""
+      supabaseAnonKey: localStorage.getItem("sve_sb_anon") || "",
+      spotFormCoords: null,
+      spotPickMode: false,
+      spotSearchResults: [],
+      spotSearchToken: 0,
+      spotReverseToken: 0,
+      mapTap: null,
+      mapTapToken: 0
     };
 
     let mapInstance = null;
@@ -16339,6 +16468,147 @@
       if (c && Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)) return { lat, lng };
       if (r && r.is_user_added) return coordsForArea(r.basic_info && r.basic_info.area_code, r.restaurant_id);
       return null;
+    }
+
+    // ---------- Place search (OpenStreetMap Nominatim) & map pick helpers ----------
+    const NOMINATIM_SEARCH_URL = "https://nominatim.openstreetmap.org/search";
+    const NOMINATIM_REVERSE_URL = "https://nominatim.openstreetmap.org/reverse";
+    const SEOUL_VIEWBOX = "126.76,37.70,127.18,37.42";
+    const NEAREST_AREA_MAX_KM = 2.5;
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function nearestAreaFor(lat, lng) {
+      const la = Number(lat), ln = Number(lng);
+      if (!Number.isFinite(la) || !Number.isFinite(ln)) return "other";
+      let best = "other", bestKm = Infinity;
+      Object.keys(AREA_CENTERS).forEach((code) => {
+        if (code === "other") return;
+        const c = AREA_CENTERS[code];
+        const km = haversineKm(la, ln, c[0], c[1]);
+        if (km < bestKm) { bestKm = km; best = code; }
+      });
+      return bestKm <= NEAREST_AREA_MAX_KM ? best : "other";
+    }
+
+    function nominatimPlaceName(item) {
+      if (!item) return "";
+      const a = item.address || {};
+      const raw = item.name || a.amenity || a.shop || a.tourism || a.leisure || a.building || a.office || a.craft || "";
+      let name = String(raw || "").replace(/\s+/g, " ").trim();
+      if (!name) {
+        const dn = String(item.display_name || "").trim();
+        name = dn ? dn.split(",")[0].trim() : "";
+      }
+      return name.slice(0, 80);
+    }
+
+    function reversePoiName(data) {
+      if (!data) return "";
+      const a = data.address || {};
+      const poi = a.amenity || a.shop || a.tourism || a.leisure || a.building || a.office || a.craft || a.historic || a.healthcare || "";
+      if (poi) return String(poi).replace(/\s+/g, " ").trim().slice(0, 80);
+      const cat = String(data.category || data.class || "").toLowerCase();
+      const skip = ["highway", "place", "boundary", "landuse", "natural", "waterway", "railway", "aeroway"];
+      if (data.name && cat && skip.indexOf(cat) < 0) {
+        return String(data.name).replace(/\s+/g, " ").trim().slice(0, 80);
+      }
+      return "";
+    }
+
+    function formatNominatimAddress(item) {
+      if (!item) return "";
+      const a = item.address || {};
+      const road = a.road || a.pedestrian || a.footway || a.cycleway || a.path || "";
+      const roadPart = road && a.house_number ? `${road} ${a.house_number}` : road;
+      const district = a.city_district || a.borough || a.district || a.county || "";
+      const sub = a.suburb || a.neighbourhood || a.quarter || a.village || a.town || "";
+      const city = a.city || a.province || "";
+      const stateName = a.state || "";
+      const rawParts = roadPart ? [stateName, city, district, roadPart] : [stateName, city, district, sub];
+      const out = [];
+      rawParts.forEach((p) => {
+        const s = String(p || "").trim();
+        if (s && out.indexOf(s) < 0) out.push(s);
+      });
+      let formatted = out.join(" ");
+      if (!formatted) {
+        formatted = String(item.display_name || "").split(",").slice(0, 4).map((s) => s.trim()).filter(Boolean).join(" ");
+      }
+      return formatted.slice(0, 160);
+    }
+
+    function nominatimTypeHint(item) {
+      if (!item) return "";
+      const cat = String(item.category || item.class || "").trim();
+      const type = String(item.type || "").trim();
+      const bits = [];
+      if (type) bits.push(type.replace(/_/g, " "));
+      if (cat && cat !== type) bits.push(cat);
+      return bits.join(" · ").slice(0, 60);
+    }
+
+    function guessCategoryFromNominatim(item) {
+      if (!item) return "";
+      const hay = [item.type, item.category, item.class, item.name].filter(Boolean).join(" ").toLowerCase();
+      const rules = [
+        [/ramen/, "ramen"],
+        [/noodle|udon|soba|kalguksu/, "noodles"],
+        [/pizza/, "pizza"],
+        [/chicken|tongdak/, "chicken"],
+        [/barbecue|bbq|grill/, "bbq"],
+        [/steak/, "steak"],
+        [/seafood|fish|sushi|hoe/, "seafood"],
+        [/mexican|taco|burrito/, "mexican"],
+        [/chinese|dim_sum|dumpling/, "chinese"],
+        [/izakaya|japanese|sake/, "izakaya"],
+        [/cafe|coffee|bakery|brunch|tea/, "brunch"],
+        [/burger|fast_food|fried/, "fried"],
+        [/stew|soup|gukbap|jjigae|hot_pot/, "stew"],
+        [/rice|bibimbap|kimbap|gimbap/, "rice"],
+        [/fusion/, "fusion"]
+      ];
+      for (let i = 0; i < rules.length; i++) {
+        if (rules[i][0].test(hay)) return rules[i][1];
+      }
+      return "";
+    }
+
+    function buildNominatimSearchUrl(query) {
+      return `${NOMINATIM_SEARCH_URL}?format=jsonv2&addressdetails=1&accept-language=ko,en&countrycodes=kr&viewbox=${SEOUL_VIEWBOX}&limit=6&q=${encodeURIComponent(query)}`;
+    }
+
+    function buildNominatimReverseUrl(lat, lng) {
+      return `${NOMINATIM_REVERSE_URL}?format=jsonv2&addressdetails=1&accept-language=ko,en&lat=${encodeURIComponent(Number(lat).toFixed(6))}&lon=${encodeURIComponent(Number(lng).toFixed(6))}`;
+    }
+
+    function fetchWithTimeout(url, timeoutMs) {
+      const ms = timeoutMs || 8000;
+      let timer = null;
+      const timeout = new Promise((resolve) => { timer = setTimeout(() => resolve(null), ms); });
+      const request = (function () {
+        try {
+          return Promise.resolve(fetch(url, { headers: { Accept: "application/json" } }))
+            .then((res) => {
+              if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "error"));
+              return res.json();
+            });
+        } catch (err) {
+          return Promise.reject(err);
+        }
+      })();
+      return Promise.race([request, timeout]).then(
+        (data) => { if (timer) clearTimeout(timer); return data; },
+        (err) => { if (timer) clearTimeout(timer); throw err; }
+      );
     }
 
     function todayLocalISO() {
@@ -16514,6 +16784,17 @@
       }).join("");
     }
 
+    function mapClickWasOnPin(e) {
+      const oe = e && e.originalEvent;
+      const tgt = oe && oe.target;
+      if (!tgt || typeof tgt.closest !== "function") return false;
+      try {
+        return Boolean(tgt.closest(".leaflet-marker-icon") || tgt.closest(".rating-pill") || tgt.closest(".leaflet-control"));
+      } catch (_) {
+        return false;
+      }
+    }
+
     function ensureMap() {
       if (mapInstance) return;
       mapInstance = L.map("seoul-map").setView([37.562, 126.988], 12);
@@ -16521,6 +16802,12 @@
         attribution: "&copy; OpenStreetMap"
       }).addTo(mapInstance);
       markersLayer = L.layerGroup().addTo(mapInstance);
+      mapInstance.on("click", (e) => {
+        if (mapClickWasOnPin(e)) return;
+        const ll = e && e.latlng;
+        if (!ll) return;
+        handleMapTap(ll.lat, ll.lng);
+      });
     }
 
     function renderMapMarkers(focusId = null) {
@@ -16547,7 +16834,11 @@
         });
 
         const marker = L.marker([lat, lng], { icon }).addTo(markersLayer);
-        marker.on("click", () => {
+        marker.on("click", (ev) => {
+          if (ev && ev.originalEvent) {
+            try { ev.originalEvent._stopped = true; } catch (_) {}
+            try { if (typeof ev.originalEvent.stopPropagation === "function") ev.originalEvent.stopPropagation(); } catch (_) {}
+          }
           state.mapSelectedId = r.restaurant_id;
           renderMapMarkers(r.restaurant_id);
           renderMapSelectedCard(r);
@@ -16727,6 +17018,307 @@
       document.getElementById("detail-modal").classList.remove("hidden");
     }
 
+    // ---------- Place search & map pick UI ----------
+    function showSpotStatus(text, isError) {
+      const el = document.getElementById("spot-search-status");
+      if (!el) return;
+      el.textContent = text;
+      el.className = "text-[11px] font-medium rounded-lg px-2.5 py-1.5 border " + (isError ? "bg-rose-50 border-rose-200 text-rose-700" : "bg-emerald-50 border-emerald-200 text-emerald-800");
+    }
+
+    function hideSpotStatus() {
+      const el = document.getElementById("spot-search-status");
+      if (!el) return;
+      el.textContent = "";
+      el.classList.add("hidden");
+    }
+
+    function clearSpotSearchUi() {
+      state.spotSearchResults = [];
+      state.spotSearchToken++;
+      const box = document.getElementById("spot-search-results");
+      if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+      hideSpotStatus();
+    }
+
+    function renderSpotCoordsIndicator() {
+      const t = I18N[state.lang] || I18N.en;
+      const box = document.getElementById("spot-coords-box");
+      const txt = document.getElementById("spot-coords-text");
+      if (!box || !txt) return;
+      const c = state.spotFormCoords;
+      if (c && Number.isFinite(Number(c.lat)) && Number.isFinite(Number(c.lng))) {
+        txt.textContent = (t.coordsCaptured || "{coords}").replace("{coords}", `${Number(c.lat).toFixed(5)}, ${Number(c.lng).toFixed(5)}`);
+        box.classList.remove("hidden");
+      } else {
+        txt.textContent = "";
+        box.classList.add("hidden");
+      }
+    }
+
+    function applySpotCoords(lat, lng) {
+      const la = Number(lat), ln = Number(lng);
+      if (!Number.isFinite(la) || !Number.isFinite(ln)) return null;
+      const coords = { lat: Number(la.toFixed(6)), lng: Number(ln.toFixed(6)) };
+      state.spotFormCoords = coords;
+      const areaSel = document.getElementById("spot-area");
+      if (areaSel) areaSel.value = nearestAreaFor(coords.lat, coords.lng);
+      renderSpotCoordsIndicator();
+      return coords;
+    }
+
+    function renderSpotSearchResults() {
+      const t = I18N[state.lang] || I18N.en;
+      const box = document.getElementById("spot-search-results");
+      if (!box) return;
+      const list = state.spotSearchResults || [];
+      if (!list.length) {
+        box.innerHTML = "";
+        box.classList.add("hidden");
+        return;
+      }
+      box.innerHTML = list.map((item, idx) => {
+        const name = nominatimPlaceName(item);
+        const addr = formatNominatimAddress(item);
+        const hint = nominatimTypeHint(item);
+        const lat = Number(item && item.lat), lon = Number(item && item.lon);
+        const coordsTxt = Number.isFinite(lat) && Number.isFinite(lon) ? `📍 ${lat.toFixed(5)}, ${lon.toFixed(5)}` : "";
+        const meta = [hint, coordsTxt].filter(Boolean).map(escHtml).join(" · ");
+        return `<button type="button" data-spot-result="${idx}" class="spot-result block w-full text-left px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 hover:border-rose-200">
+            <div class="font-bold text-slate-900 text-xs truncate">${escHtml(name)}</div>
+            <div class="text-[11px] text-slate-500 truncate">${escHtml(addr)}</div>
+            ${meta ? `<div class="text-[10px] text-slate-400 truncate">${meta}</div>` : ""}
+          </button>`;
+      }).join("");
+      box.classList.remove("hidden");
+      showSpotStatus((t.searchResultsCount || "{n}").replace("{n}", String(list.length)), false);
+    }
+
+    function searchPlacesForSpot() {
+      const t = I18N[state.lang] || I18N.en;
+      const input = document.getElementById("spot-search-input");
+      if (!input) return Promise.resolve([]);
+      const query = input.value.trim();
+      if (!query) {
+        clearSpotSearchUi();
+        showSpotStatus(t.searchEnterQuery, true);
+        try { input.focus(); } catch (_) {}
+        return Promise.resolve([]);
+      }
+      const token = ++state.spotSearchToken;
+      state.spotSearchResults = [];
+      const box = document.getElementById("spot-search-results");
+      if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+      showSpotStatus(t.searching, false);
+      return fetchWithTimeout(buildNominatimSearchUrl(query), 10000)
+        .then((data) => {
+          if (token !== state.spotSearchToken) return [];
+          if (data === null) {
+            state.spotSearchResults = [];
+            if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+            showSpotStatus(t.searchError, true);
+            return [];
+          }
+          const list = Array.isArray(data) ? data.slice(0, 6) : [];
+          state.spotSearchResults = list;
+          if (!list.length) {
+            if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+            showSpotStatus(t.searchNoResults, true);
+            return list;
+          }
+          renderSpotSearchResults();
+          return list;
+        })
+        .catch(() => {
+          if (token !== state.spotSearchToken) return [];
+          state.spotSearchResults = [];
+          if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+          showSpotStatus(t.searchError, true);
+          return [];
+        });
+    }
+
+    function applySpotSearchResult(idx) {
+      const t = I18N[state.lang] || I18N.en;
+      const item = (state.spotSearchResults || [])[idx];
+      if (!item) return;
+      const name = nominatimPlaceName(item);
+      const addr = formatNominatimAddress(item);
+      const nameEl = document.getElementById("spot-name");
+      if (nameEl && name) nameEl.value = name;
+      const addrEl = document.getElementById("spot-address");
+      if (addrEl && addr) addrEl.value = addr;
+      const lat = Number(item.lat), lng = Number(item.lon);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) applySpotCoords(lat, lng);
+      const cat = guessCategoryFromNominatim(item);
+      if (cat) {
+        const catEl = document.getElementById("spot-category");
+        if (catEl) catEl.value = cat;
+      }
+      const box = document.getElementById("spot-search-results");
+      if (box) box.classList.add("hidden");
+      showSpotStatus(t.searchAutofilled, false);
+    }
+
+    function applyReverseDataToSpotForm(data) {
+      if (!data || data.error) return;
+      const addr = formatNominatimAddress(data);
+      if (addr) {
+        const addrEl = document.getElementById("spot-address");
+        if (addrEl) addrEl.value = addr;
+      }
+      const poi = reversePoiName(data);
+      if (poi) {
+        const nameEl = document.getElementById("spot-name");
+        if (nameEl && !nameEl.value.trim()) nameEl.value = poi;
+      }
+      const cat = guessCategoryFromNominatim(data);
+      if (cat) {
+        const catEl = document.getElementById("spot-category");
+        if (catEl) catEl.value = cat;
+      }
+    }
+
+    function fillSpotFormFromCoords(lat, lng, prefetched) {
+      const t = I18N[state.lang] || I18N.en;
+      const coords = applySpotCoords(lat, lng);
+      if (!coords) return Promise.resolve(null);
+      const token = ++state.spotReverseToken;
+      if (prefetched !== undefined) {
+        if (prefetched && !prefetched.error) {
+          applyReverseDataToSpotForm(prefetched);
+          showSpotStatus(t.reverseFilled, false);
+          return Promise.resolve(prefetched);
+        }
+        showSpotStatus(t.reverseFailed, true);
+        return Promise.resolve(null);
+      }
+      showSpotStatus(t.reverseSearching, false);
+      return fetchWithTimeout(buildNominatimReverseUrl(coords.lat, coords.lng), 8000)
+        .then((data) => {
+          if (token !== state.spotReverseToken) return null;
+          if (data && !data.error) {
+            applyReverseDataToSpotForm(data);
+            showSpotStatus(t.reverseFilled, false);
+            return data;
+          }
+          showSpotStatus(t.reverseFailed, true);
+          return null;
+        })
+        .catch(() => {
+          if (token !== state.spotReverseToken) return null;
+          showSpotStatus(t.reverseFailed, true);
+          return null;
+        });
+    }
+
+    function refreshPickBanner() {
+      const box = document.getElementById("map-pick-banner");
+      if (!box) return;
+      box.classList.toggle("hidden", !state.spotPickMode);
+    }
+
+    function startPickOnMap() {
+      const t = I18N[state.lang] || I18N.en;
+      state.spotPickMode = true;
+      state.mapTap = null;
+      state.mapTapToken++;
+      renderMapTapBanner();
+      document.getElementById("spot-modal").classList.add("hidden");
+      switchTab("map");
+      refreshPickBanner();
+      showToast(t.pickMapToast);
+    }
+
+    function cancelPickOnMap() {
+      state.spotPickMode = false;
+      refreshPickBanner();
+      document.getElementById("spot-modal").classList.remove("hidden");
+    }
+
+    function renderMapTapBanner() {
+      const t = I18N[state.lang] || I18N.en;
+      const box = document.getElementById("map-tap-banner");
+      if (!box) return;
+      const tap = state.mapTap;
+      if (!tap) {
+        box.classList.add("hidden");
+        return;
+      }
+      const title = document.getElementById("map-tap-banner-text");
+      const sub = document.getElementById("map-tap-banner-sub");
+      const addBtn = document.getElementById("map-tap-add-btn");
+      if (title) title.textContent = `📍 ${Number(tap.lat).toFixed(5)}, ${Number(tap.lng).toFixed(5)}`;
+      if (addBtn) addBtn.textContent = t.addSpotHere;
+      const areaCode = nearestAreaFor(tap.lat, tap.lng);
+      const areaLabel = (AREA_LABELS[areaCode] && AREA_LABELS[areaCode][state.lang]) || areaCode;
+      const areaTxt = (t.mapTapArea || "{area}").replace("{area}", areaLabel);
+      let subTxt;
+      if (!tap.resolved) {
+        subTxt = t.reverseSearching;
+      } else {
+        const place = [tap.name, tap.address].filter(Boolean).join(" · ");
+        subTxt = place ? `${place} · ${areaTxt}` : areaTxt;
+      }
+      if (sub) sub.textContent = subTxt;
+      box.classList.remove("hidden");
+    }
+
+    function handleMapTap(lat, lng) {
+      const la = Number(lat), ln = Number(lng);
+      if (!Number.isFinite(la) || !Number.isFinite(ln)) return;
+      const lat6 = Number(la.toFixed(6));
+      const lng6 = Number(ln.toFixed(6));
+      if (state.spotPickMode) {
+        state.spotPickMode = false;
+        state.mapTap = null;
+        state.mapTapToken++;
+        renderMapTapBanner();
+        refreshPickBanner();
+        document.getElementById("spot-modal").classList.remove("hidden");
+        fillSpotFormFromCoords(lat6, lng6);
+        return;
+      }
+      state.mapTap = { lat: lat6, lng: lng6, resolved: false, raw: null, name: "", address: "" };
+      renderMapTapBanner();
+      const tapRef = state.mapTap;
+      const token = ++state.mapTapToken;
+      fetchWithTimeout(buildNominatimReverseUrl(lat6, lng6), 8000)
+        .then((data) => {
+          if (token !== state.mapTapToken || state.mapTap !== tapRef) return;
+          if (data && !data.error) {
+            tapRef.raw = data;
+            tapRef.name = reversePoiName(data);
+            tapRef.address = formatNominatimAddress(data);
+          }
+          tapRef.resolved = true;
+          renderMapTapBanner();
+        })
+        .catch(() => {
+          if (token !== state.mapTapToken || state.mapTap !== tapRef) return;
+          tapRef.resolved = true;
+          renderMapTapBanner();
+        });
+    }
+
+    function addSpotFromMapTap() {
+      const tap = state.mapTap;
+      if (!tap) return;
+      state.mapTap = null;
+      state.mapTapToken++;
+      renderMapTapBanner();
+      state.spotPickMode = false;
+      refreshPickBanner();
+      openSpotForm(null);
+      fillSpotFormFromCoords(tap.lat, tap.lng, tap.raw || undefined);
+    }
+
+    function closeMapTapBanner() {
+      state.mapTap = null;
+      state.mapTapToken++;
+      renderMapTapBanner();
+    }
+
     // ---------- Add / Edit / Delete My Spot ----------
     function renderSpotFormLabels() {
       const t = I18N[state.lang] || I18N.en;
@@ -16762,6 +17354,19 @@
       if (catSel && !catSel.children.length) {
         catSel.innerHTML = SPOT_CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join("");
       }
+      setText("spot-search-label", t.searchPlaceLabel);
+      setText("spot-search-btn", t.searchBtn);
+      setText("spot-pick-map-btn", t.pickOnMap);
+      setText("spot-coords-clear", t.coordsClear);
+      setText("map-pick-banner-text", t.pickMapHint);
+      setText("map-pick-cancel-btn", t.cancel);
+      setText("map-tap-add-btn", t.addSpotHere);
+      setText("map-tap-hint", t.mapTapHint);
+      const searchInput = document.getElementById("spot-search-input");
+      if (searchInput) searchInput.placeholder = t.searchPlacePlaceholder;
+      renderSpotCoordsIndicator();
+      refreshPickBanner();
+      renderMapTapBanner();
     }
 
     function updateSpotRatingLabel() {
@@ -16781,9 +17386,16 @@
 
     function openSpotForm(editId = null) {
       state.editingSpotId = editId || null;
+      state.spotPickMode = false;
+      state.spotFormCoords = null;
+      state.spotReverseToken++;
+      refreshPickBanner();
       const errEl = document.getElementById("spot-form-error");
       errEl.classList.add("hidden");
       errEl.textContent = "";
+      clearSpotSearchUi();
+      const searchInputEl = document.getElementById("spot-search-input");
+      if (searchInputEl) searchInputEl.value = "";
       renderSpotFormLabels();
       const existing = editId ? state.mySpots.find((r) => r.restaurant_id === editId) : null;
       const nameEl = document.getElementById("spot-name");
@@ -16819,6 +17431,10 @@
         addrEl.value = b.address_ko || "";
         spiceEl.value = String(ux.spice_level ?? 0);
         soloEl.checked = ux.solo_dining_ok !== false;
+        const existingCoords = b.coordinates;
+        if (existingCoords && Number.isFinite(Number(existingCoords.lat)) && Number.isFinite(Number(existingCoords.lng)) && (Number(existingCoords.lat) !== 0 || Number(existingCoords.lng) !== 0)) {
+          state.spotFormCoords = { lat: Number(existingCoords.lat), lng: Number(existingCoords.lng) };
+        }
       } else {
         nameEl.value = "";
         nameEnEl.value = "";
@@ -16834,6 +17450,7 @@
         soloEl.checked = true;
       }
       updateSpotRatingLabel();
+      renderSpotCoordsIndicator();
       document.getElementById("spot-modal").classList.remove("hidden");
       try { nameEl.focus(); } catch (_) {}
     }
@@ -16841,6 +17458,11 @@
     function closeSpotForm() {
       document.getElementById("spot-modal").classList.add("hidden");
       state.editingSpotId = null;
+      state.spotPickMode = false;
+      state.spotFormCoords = null;
+      state.spotReverseToken++;
+      refreshPickBanner();
+      clearSpotSearchUi();
     }
 
     function saveSpotForm() {
@@ -16883,8 +17505,10 @@
       const existing = isEdit ? state.mySpots.find((r) => r.restaurant_id === state.editingSpotId) : null;
       const id = existing ? existing.restaurant_id : `my_spot_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
       const nowIso = new Date().toISOString();
-      const coords = existing && existing.basic_info && existing.basic_info.area_code === areaSafe && existing.basic_info.coordinates
-        ? existing.basic_info.coordinates
+      const captured = state.spotFormCoords;
+      const hasCaptured = captured && Number.isFinite(Number(captured.lat)) && Number.isFinite(Number(captured.lng)) && (Number(captured.lat) !== 0 || Number(captured.lng) !== 0);
+      const coords = hasCaptured
+        ? { lat: Number(Number(captured.lat).toFixed(6)), lng: Number(Number(captured.lng).toFixed(6)) }
         : coordsForArea(areaSafe, id);
       const localizations = {};
       LANG_CODES.forEach((code) => {
@@ -17152,6 +17776,11 @@
     }
 
     function switchTab(tabName) {
+      if (state.spotPickMode && tabName !== "map") {
+        state.spotPickMode = false;
+        refreshPickBanner();
+        document.getElementById("spot-modal").classList.remove("hidden");
+      }
       state.tab = tabName;
       ["explore", "map", "saved", "guide"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
@@ -17287,6 +17916,32 @@
     document.getElementById("save-spot-btn").addEventListener("click", saveSpotForm);
     document.getElementById("spot-rating").addEventListener("input", updateSpotRatingLabel);
     document.getElementById("spot-rating").addEventListener("change", updateSpotRatingLabel);
+
+    // Place search & map pick listeners
+    document.getElementById("spot-search-btn").addEventListener("click", () => { searchPlacesForSpot(); });
+    document.getElementById("spot-search-input").addEventListener("keydown", (e) => {
+      if (e && (e.key === "Enter" || e.keyCode === 13)) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        searchPlacesForSpot();
+      }
+    });
+    document.getElementById("spot-search-results").addEventListener("click", (e) => {
+      const target = e && e.target;
+      const btn = target && typeof target.closest === "function" ? target.closest(".spot-result") : null;
+      if (!btn) return;
+      const idx = Number(btn.dataset ? btn.dataset.spotResult : btn.getAttribute("data-spot-result"));
+      if (Number.isFinite(idx)) applySpotSearchResult(idx);
+    });
+    document.getElementById("spot-coords-clear").addEventListener("click", () => {
+      const t = I18N[state.lang] || I18N.en;
+      state.spotFormCoords = null;
+      renderSpotCoordsIndicator();
+      showSpotStatus(t.coordsCleared, false);
+    });
+    document.getElementById("spot-pick-map-btn").addEventListener("click", startPickOnMap);
+    document.getElementById("map-pick-cancel-btn").addEventListener("click", cancelPickOnMap);
+    document.getElementById("map-tap-add-btn").addEventListener("click", addSpotFromMapTap);
+    document.getElementById("map-tap-close-btn").addEventListener("click", closeMapTapBanner);
 
     document.getElementById("filter-my-btn").addEventListener("click", () => {
       state.myOnly = !state.myOnly;
