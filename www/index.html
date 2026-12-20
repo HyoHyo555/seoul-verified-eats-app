@@ -76,6 +76,14 @@
         </button>
       </div>
     </div>
+
+    <!-- Add My Spot Button (prominent, easy to tap on mobile) -->
+    <div class="max-w-3xl mx-auto px-4 pb-2.5">
+      <button id="open-add-spot-btn" class="w-full py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white text-sm font-bold shadow-sm flex items-center justify-center gap-1.5">
+        <span id="add-spot-label">+ Add My Spot</span>
+        <span class="text-[10px] font-medium opacity-80">· 내가 가본 맛집 추가</span>
+      </button>
+    </div>
   </header>
 
   <!-- Main Content Container -->
@@ -95,6 +103,9 @@
 
         <!-- Toggle Chips -->
         <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button id="filter-my-btn" class="px-3 py-1.5 rounded-full border border-rose-200 bg-rose-50 text-rose-700 font-semibold">
+            My Spots (0)
+          </button>
           <button id="filter-solo-btn" class="px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-700 font-medium">
             Solo OK
           </button>
@@ -195,6 +206,7 @@
       <div class="flex items-start justify-between gap-3">
         <div>
           <span id="modal-area-badge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 mb-1"></span>
+          <span id="modal-my-badge" class="hidden inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 mb-1 ml-1">My Spot</span>
           <h3 id="modal-title" class="text-lg font-bold text-slate-900"></h3>
           <p id="modal-ko-name" class="text-xs text-slate-500"></p>
         </div>
@@ -236,6 +248,101 @@
       <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
         <button id="modal-save-btn" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700">Save Place</button>
         <button id="modal-show-map-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-slate-200">Show on Map</button>
+      </div>
+
+      <!-- Owner actions (user-added spots only) -->
+      <div id="modal-owner-actions" class="hidden flex items-center gap-2">
+        <button id="modal-edit-btn" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">Edit</button>
+        <button id="modal-delete-btn" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50">Delete</button>
+      </div>
+      <div id="modal-delete-confirm" class="hidden items-center gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs">
+        <span id="modal-delete-confirm-text" class="flex-1 font-semibold text-rose-800">Delete this spot?</span>
+        <button id="modal-delete-yes-btn" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">Yes, delete</button>
+        <button id="modal-delete-cancel-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit My Spot Modal -->
+  <div id="spot-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl p-5 space-y-3.5 text-xs">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="spot-modal-title" class="text-base font-bold text-slate-900">Add My Spot</h3>
+          <p id="spot-modal-subtitle" class="text-[11px] text-slate-500">내가 가본 맛집 추가 · saved on this device</p>
+        </div>
+        <button id="close-spot-btn" class="p-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="block sm:col-span-2">
+          <span id="spot-name-label" class="block font-semibold text-slate-700 mb-1">Restaurant Name *</span>
+          <input id="spot-name" type="text" maxlength="80" placeholder="e.g. 광화문 토스트 / Gwanghwamun Toast"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </label>
+        <label class="block sm:col-span-2">
+          <span id="spot-name-en-label" class="block font-semibold text-slate-700 mb-1">English Name (optional)</span>
+          <input id="spot-name-en" type="text" maxlength="80" placeholder="e.g. Gwanghwamun Toast"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </label>
+        <label class="block">
+          <span id="spot-area-label" class="block font-semibold text-slate-700 mb-1">Area</span>
+          <select id="spot-area" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none"></select>
+        </label>
+        <label class="block">
+          <span id="spot-category-label" class="block font-semibold text-slate-700 mb-1">Category</span>
+          <select id="spot-category" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none"></select>
+        </label>
+        <label class="block">
+          <span class="flex items-center justify-between font-semibold text-slate-700 mb-1">
+            <span id="spot-rating-label">My Rating</span>
+            <span id="spot-rating-value" class="text-rose-700 font-bold">5.0 ★</span>
+          </span>
+          <input id="spot-rating" type="range" min="1" max="5" step="0.5" value="5" class="w-full accent-rose-600" />
+        </label>
+        <label class="block">
+          <span id="spot-visited-label" class="block font-semibold text-slate-700 mb-1">Visited Date</span>
+          <input id="spot-visited" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </label>
+        <label class="block">
+          <span id="spot-menu-name-label" class="block font-semibold text-slate-700 mb-1">Signature Menu (optional)</span>
+          <input id="spot-menu-name" type="text" maxlength="80" placeholder="e.g. 수제 치즈버거"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </label>
+        <label class="block">
+          <span id="spot-menu-price-label" class="block font-semibold text-slate-700 mb-1">Price (KRW, optional)</span>
+          <input id="spot-menu-price" type="text" inputmode="numeric" maxlength="12" placeholder="e.g. 12000"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </label>
+        <label class="block sm:col-span-2">
+          <span id="spot-review-label" class="block font-semibold text-slate-700 mb-1">One-line Review / Tip (optional)</span>
+          <textarea id="spot-review" rows="2" maxlength="240" placeholder="e.g. Crispy toast, great for breakfast — order at the kiosk"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+        </label>
+        <label class="block sm:col-span-2">
+          <span id="spot-address-label" class="block font-semibold text-slate-700 mb-1">Road Address (optional)</span>
+          <input id="spot-address" type="text" maxlength="160" placeholder="e.g. 서울 종로구 세종대로 172"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </label>
+        <label class="block">
+          <span id="spot-spice-label" class="block font-semibold text-slate-700 mb-1">Spice Level</span>
+          <select id="spot-spice" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50">
+            <option id="spot-spice-opt-0" value="0">Mild</option>
+            <option id="spot-spice-opt-1" value="1">Medium</option>
+            <option id="spot-spice-opt-2" value="2">Spicy</option>
+          </select>
+        </label>
+        <label class="flex items-center gap-2 pt-5 sm:pt-6 font-semibold text-slate-700">
+          <input id="spot-solo" type="checkbox" checked class="w-4 h-4 accent-rose-600" />
+          <span id="spot-solo-label">Solo dining OK</span>
+        </label>
+      </div>
+
+      <p id="spot-form-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+      <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+        <button id="cancel-spot-btn" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Cancel</button>
+        <button id="save-spot-btn" class="flex-[2] py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700">Save My Spot</button>
       </div>
     </div>
   </div>
@@ -307,7 +414,42 @@
         copied: "Copied to clipboard",
         noMatch: "No verified restaurants match your filter.",
         guideTitle: "Verification Standard & Travel Tips",
-        guideCriteria: "Every listed restaurant was checked in December 2026 against its Google Maps listing for a rating of 4.5★ or higher with 100+ reviews. Tap Copy for Korean names and addresses when riding taxis or searching Naver Map."
+        guideCriteria: "Every listed restaurant was checked in December 2026 against its Google Maps listing for a rating of 4.5★ or higher with 100+ reviews. Tap Copy for Korean names and addresses when riding taxis or searching Naver Map.",
+        addMySpot: "+ Add My Spot",
+        mySpotsFilter: "My Spots",
+        mySpotBadge: "My Spot",
+        formTitleAdd: "Add My Spot",
+        formTitleEdit: "Edit My Spot",
+        formSubtitle: "내가 가본 맛집 추가 · saved on this device, kept after reload",
+        nameLabel: "Restaurant Name *",
+        nameEnLabel: "English Name (optional)",
+        areaLabel: "Area",
+        categoryLabel: "Category",
+        ratingLabel: "My Rating",
+        visitedLabel: "Visited Date",
+        menuNameLabel: "Signature Menu (optional)",
+        menuPriceLabel: "Price (KRW, optional)",
+        reviewLabel: "One-line Review / Tip (optional)",
+        addressLabel: "Road Address (optional)",
+        spiceLabel: "Spice Level",
+        spiceMild: "Mild",
+        spiceMedium: "Medium",
+        spiceSpicy: "Spicy",
+        save: "Save My Spot",
+        saveChanges: "Save Changes",
+        cancel: "Cancel",
+        edit: "Edit",
+        delete: "Delete",
+        deleteConfirmTitle: "Delete this spot?",
+        deleteConfirmYes: "Yes, delete",
+        deletedToast: "My spot deleted",
+        addedToast: "My spot added",
+        updatedToast: "My spot updated",
+        nameRequired: "Please enter a restaurant name.",
+        priceInvalid: "Price must be a number in KRW.",
+        ratingInvalid: "Rating must be between 1.0 and 5.0.",
+        visitedOn: "Visited",
+        builtInLoaded: "Built-in data loaded (my spots kept)"
       },
       ja: {
         title: "ソウル厳選グルメ",
@@ -325,7 +467,42 @@
         copied: "クリップボードにコピーしました",
         noMatch: "条件に合うお店が見つかりませんでした。",
         guideTitle: "掲載基準と旅行ガイド",
-        guideCriteria: "掲載店は2026年12月時点でGoogleマップの評価4.5★以上・口コミ100件以上を確認した実在店舗です。タクシーや地図検索には韓国語表記のコピーをご利用ください。"
+        guideCriteria: "掲載店は2026年12月時点でGoogleマップの評価4.5★以上・口コミ100件以上を確認した実在店舗です。タクシーや地図検索には韓国語表記のコピーをご利用ください。",
+        addMySpot: "+ 訪問店を追加",
+        mySpotsFilter: "マイ店",
+        mySpotBadge: "マイ店",
+        formTitleAdd: "訪問店を追加",
+        formTitleEdit: "訪問店を編集",
+        formSubtitle: "내가 가본 맛집 추가 · この端末に保存・再読込後も残ります",
+        nameLabel: "店名（必須）",
+        nameEnLabel: "英語名（任意）",
+        areaLabel: "エリア",
+        categoryLabel: "カテゴリー",
+        ratingLabel: "自分の評価",
+        visitedLabel: "訪問日",
+        menuNameLabel: "看板メニュー（任意）",
+        menuPriceLabel: "価格（ウォン・任意）",
+        reviewLabel: "ひとことレビュー／メモ（任意）",
+        addressLabel: "道路名住所（任意）",
+        spiceLabel: "辛さ",
+        spiceMild: "控えめ",
+        spiceMedium: "中辛",
+        spiceSpicy: "辛口",
+        save: "保存する",
+        saveChanges: "変更を保存",
+        cancel: "キャンセル",
+        edit: "編集",
+        delete: "削除",
+        deleteConfirmTitle: "この店を削除しますか？",
+        deleteConfirmYes: "削除する",
+        deletedToast: "マイ店を削除しました",
+        addedToast: "マイ店を追加しました",
+        updatedToast: "マイ店を更新しました",
+        nameRequired: "店名を入力してください。",
+        priceInvalid: "価格はウォン単位の数字で入力してください。",
+        ratingInvalid: "評価は1.0〜5.0の範囲で入力してください。",
+        visitedOn: "訪問日",
+        builtInLoaded: "内蔵データを読み込みました（マイ店は保持）"
       },
       "zh-TW": {
         title: "首爾嚴選美食",
@@ -343,7 +520,42 @@
         copied: "已複製到剪貼簿",
         noMatch: "沒有符合篩選條件的嚴選餐廳。",
         guideTitle: "收錄標準與旅遊提示",
-        guideCriteria: "收錄餐廳已於 2026 年 12 月逐一核對 Google 地圖資料，評分 4.5★ 以上且評論數 100 則以上。搭乘計程車或查詢地圖時可一鍵複製韓文店名與地址。"
+        guideCriteria: "收錄餐廳已於 2026 年 12 月逐一核對 Google 地圖資料，評分 4.5★ 以上且評論數 100 則以上。搭乘計程車或查詢地圖時可一鍵複製韓文店名與地址。",
+        addMySpot: "+ 新增我去過的店",
+        mySpotsFilter: "我的店",
+        mySpotBadge: "我的店",
+        formTitleAdd: "新增我去過的店",
+        formTitleEdit: "編輯我的店",
+        formSubtitle: "내가 가본 맛집 추가 · 儲存在此裝置，重新整理或載入內建資料後仍保留",
+        nameLabel: "店名（必填）",
+        nameEnLabel: "英文店名（選填）",
+        areaLabel: "區域",
+        categoryLabel: "分類",
+        ratingLabel: "我的評分",
+        visitedLabel: "到訪日期",
+        menuNameLabel: "招牌餐點（選填）",
+        menuPriceLabel: "價格（韓元，選填）",
+        reviewLabel: "一句評論／小提示（選填）",
+        addressLabel: "道路名地址（選填）",
+        spiceLabel: "辣度",
+        spiceMild: "不辣／微辣",
+        spiceMedium: "小辣",
+        spiceSpicy: "大辣",
+        save: "儲存我的店",
+        saveChanges: "儲存變更",
+        cancel: "取消",
+        edit: "編輯",
+        delete: "刪除",
+        deleteConfirmTitle: "要刪除這家店嗎？",
+        deleteConfirmYes: "確認刪除",
+        deletedToast: "已刪除我的店",
+        addedToast: "已新增我的店",
+        updatedToast: "已更新我的店",
+        nameRequired: "請輸入店名。",
+        priceInvalid: "價格請輸入韓元數字。",
+        ratingInvalid: "評分需介於 1.0 至 5.0。",
+        visitedOn: "到訪",
+        builtInLoaded: "已載入內建資料（我的店已保留）"
       },
       th: {
         title: "ร้านเด็ดโซลที่คัดกรองแล้ว",
@@ -361,7 +573,42 @@
         copied: "คัดลอกไปยังคลิปบอร์ดแล้ว",
         noMatch: "ไม่พบร้านที่ตรงกับตัวกรอง",
         guideTitle: "เกณฑ์การคัดเลือกและคำแนะนำ",
-        guideCriteria: "ทุกร้านได้รับการตรวจสอบจากข้อมูล Google Maps ในเดือนธันวาคม 2026 ว่ามีคะแนน 4.5★ ขึ้นไปและรีวิว 100 รายการขึ้นไป กดคัดลอกชื่อและที่อยู่ภาษาเกาหลีให้คนขับแท็กซี่หรือค้นหาในแผนที่ได้ทันที"
+        guideCriteria: "ทุกร้านได้รับการตรวจสอบจากข้อมูล Google Maps ในเดือนธันวาคม 2026 ว่ามีคะแนน 4.5★ ขึ้นไปและรีวิว 100 รายการขึ้นไป กดคัดลอกชื่อและที่อยู่ภาษาเกาหลีให้คนขับแท็กซี่หรือค้นหาในแผนที่ได้ทันที",
+        addMySpot: "+ เพิ่มร้านที่เคยไป",
+        mySpotsFilter: "ร้านของฉัน",
+        mySpotBadge: "ร้านของฉัน",
+        formTitleAdd: "เพิ่มร้านที่เคยไป",
+        formTitleEdit: "แก้ไขร้านของฉัน",
+        formSubtitle: "내가 가본 맛집 추가 · บันทึกในเครื่องนี้ ยังอยู่หลังโหลดใหม่",
+        nameLabel: "ชื่อร้าน *",
+        nameEnLabel: "ชื่อภาษาอังกฤษ (ไม่บังคับ)",
+        areaLabel: "ย่าน",
+        categoryLabel: "หมวดหมู่",
+        ratingLabel: "คะแนนของฉัน",
+        visitedLabel: "วันที่ไป",
+        menuNameLabel: "เมนูแนะนำ (ไม่บังคับ)",
+        menuPriceLabel: "ราคา (วอน, ไม่บังคับ)",
+        reviewLabel: "รีวิวสั้น ๆ / ทิป (ไม่บังคับ)",
+        addressLabel: "ที่อยู่ถนน (ไม่บังคับ)",
+        spiceLabel: "ระดับความเผ็ด",
+        spiceMild: "ไม่เผ็ด",
+        spiceMedium: "เผ็ดปานกลาง",
+        spiceSpicy: "เผ็ดมาก",
+        save: "บันทึกร้านของฉัน",
+        saveChanges: "บันทึกการแก้ไข",
+        cancel: "ยกเลิก",
+        edit: "แก้ไข",
+        delete: "ลบ",
+        deleteConfirmTitle: "ลบร้านนี้หรือไม่?",
+        deleteConfirmYes: "ยืนยันลบ",
+        deletedToast: "ลบร้านของฉันแล้ว",
+        addedToast: "เพิ่มร้านของฉันแล้ว",
+        updatedToast: "อัปเดตร้านของฉันแล้ว",
+        nameRequired: "กรุณากรอกชื่อร้าน",
+        priceInvalid: "ราคาต้องเป็นตัวเลขเป็นวอน",
+        ratingInvalid: "คะแนนต้องอยู่ระหว่าง 1.0 ถึง 5.0",
+        visitedOn: "ไปเมื่อ",
+        builtInLoaded: "โหลดข้อมูลในตัวแล้ว (ร้านของฉันยังอยู่)"
       }
     };
 
@@ -375,7 +622,8 @@
       cheongdam: { en: "Cheongdam", ja: "清潭", "zh-TW": "清潭洞", th: "ชองดัม" },
       apgujeong: { en: "Apgujeong", ja: "狎鴎亭", "zh-TW": "狎鷗亭", th: "อัพกูจอง" },
       gangnam: { en: "Gangnam", ja: "江南", "zh-TW": "江南", th: "กังนัม" },
-      anguk: { en: "Anguk", ja: "安国", "zh-TW": "安國", th: "อันกุก" }
+      anguk: { en: "Anguk", ja: "安国", "zh-TW": "安國", th: "อันกุก" },
+      other: { en: "Other Seoul", ja: "ソウルその他", "zh-TW": "首爾其他", th: "โซลอื่นๆ" }
     };
 
     const VERIFIED_RESTAURANTS = [
@@ -15974,6 +16222,11 @@
       category: "all",
       soloOnly: false,
       mildOnly: false,
+      myOnly: false,
+      baseRestaurants: VERIFIED_RESTAURANTS,
+      mySpots: [],
+      editingSpotId: null,
+      deleteConfirmId: null,
       restaurants: VERIFIED_RESTAURANTS,
       sourceLabel: "Verified (100)",
       selectedRestaurantId: null,
@@ -16015,6 +16268,100 @@
       localStorage.setItem("sve_saved_folders", JSON.stringify(state.folders));
     }
 
+    // ---------- My Spots (user-added restaurants) ----------
+    const MY_SPOTS_KEY = "sve_my_spots_v1";
+    const AREA_CENTERS = {
+      euljiro: [37.56566, 126.98873],
+      seongsu: [37.54506, 127.05296],
+      myeongdong: [37.56312, 126.98455],
+      hongdae: [37.55234, 126.92194],
+      gwanghwamun: [37.57089, 126.9765],
+      itaewon: [37.53559, 126.99234],
+      cheongdam: [37.52343, 127.0448],
+      apgujeong: [37.52518, 127.03387],
+      gangnam: [37.50104, 127.03008],
+      anguk: [37.57848, 126.98557],
+      other: [37.562, 126.988]
+    };
+    const SPOT_CATEGORIES = ["bbq", "brunch", "chicken", "chinese", "fried", "fusion", "izakaya", "mexican", "noodles", "pizza", "ramen", "rice", "seafood", "steak", "stew"];
+    const LANG_CODES = ["en", "ja", "zh-TW", "th"];
+
+    function escHtml(v) {
+      const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      return String(v === undefined || v === null ? "" : v).replace(/[&<>"']/g, (c) => map[c]);
+    }
+
+    function loadLocalMySpots() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(MY_SPOTS_KEY) || "[]");
+        state.mySpots = Array.isArray(raw) ? raw.filter((r) => r && r.restaurant_id && r.is_user_added) : [];
+      } catch (_) {
+        state.mySpots = [];
+      }
+    }
+
+    function persistMySpots() {
+      try {
+        localStorage.setItem(MY_SPOTS_KEY, JSON.stringify(state.mySpots));
+      } catch (_) {}
+    }
+
+    function mergeWithMySpots(base) {
+      const baseList = Array.isArray(base) ? base : [];
+      const ownIds = new Set(state.mySpots.map((r) => r.restaurant_id));
+      return [...state.mySpots, ...baseList.filter((r) => !ownIds.has(r.restaurant_id))];
+    }
+
+    function setBaseRestaurants(list) {
+      state.baseRestaurants = Array.isArray(list) ? list : [];
+      state.restaurants = mergeWithMySpots(state.baseRestaurants);
+    }
+
+    function hashOffsetFor(id) {
+      const str = String(id || "my_spot");
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+      const angle = ((h % 360) * Math.PI) / 180;
+      const radius = 0.0012 + (h % 7) * 0.00035;
+      return { dLat: Math.sin(angle) * radius, dLng: Math.cos(angle) * radius };
+    }
+
+    function coordsForArea(areaCode, id) {
+      const center = AREA_CENTERS[areaCode] || AREA_CENTERS.other;
+      const off = hashOffsetFor(id);
+      return { lat: Number((center[0] + off.dLat).toFixed(5)), lng: Number((center[1] + off.dLng).toFixed(5)) };
+    }
+
+    function getRestCoords(r) {
+      const c = r && r.basic_info && r.basic_info.coordinates;
+      const lat = Number(c && c.lat);
+      const lng = Number(c && c.lng);
+      if (c && Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)) return { lat, lng };
+      if (r && r.is_user_added) return coordsForArea(r.basic_info && r.basic_info.area_code, r.restaurant_id);
+      return null;
+    }
+
+    function todayLocalISO() {
+      const d = new Date();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${d.getFullYear()}-${m}-${day}`;
+    }
+
+    function renderMySpotFilterBtn() {
+      const t = I18N[state.lang] || I18N.en;
+      const btn = document.getElementById("filter-my-btn");
+      if (!btn) return;
+      btn.textContent = `${t.mySpotsFilter} (${state.mySpots.length})`;
+      btn.className = `px-3 py-1.5 rounded-full border font-semibold ${state.myOnly ? "bg-rose-600 text-white border-rose-600" : "bg-rose-50 text-rose-700 border-rose-200"}`;
+    }
+
+    function copyRestField(restId, field) {
+      const r = state.restaurants.find((x) => x.restaurant_id === restId);
+      if (!r) return;
+      copyText(field === "name" ? r.basic_info?.name_ko : r.basic_info?.address_ko);
+    }
+
     function getLoc(rest) {
       const locs = rest.localizations || {};
       return locs[state.lang] || locs.en || locs["zh-TW"] || locs.ja || locs.th || {
@@ -16034,6 +16381,7 @@
     }
 
     function isVerified(rest) {
+      if (rest && rest.is_user_added) return true;
       const m = rest.verification_metrics || {};
       return Number(m.rating || 0) >= 4.5 && Number(m.review_count || 0) >= 100;
     }
@@ -16044,6 +16392,7 @@
         const b = r.basic_info || {};
         const ux = r.foreigner_ux_flags || {};
         const loc = getLoc(r);
+        if (state.myOnly && !r.is_user_added) return false;
         if (state.area !== "all" && b.area_code !== state.area) return false;
         if (state.category !== "all" && b.category !== state.category) return false;
         if (state.soloOnly && !ux.solo_dining_ok) return false;
@@ -16070,6 +16419,10 @@
       document.getElementById("modal-show-map-btn").textContent = t.showOnMap;
       document.getElementById("guide-title").textContent = t.guideTitle;
       document.getElementById("guide-criteria").textContent = t.guideCriteria;
+      document.getElementById("add-spot-label").textContent = t.addMySpot;
+      document.getElementById("modal-my-badge").textContent = t.mySpotBadge;
+      renderMySpotFilterBtn();
+      renderSpotFormLabels();
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         const active = btn.dataset.lang === state.lang;
@@ -16122,28 +16475,37 @@
         const loc = getLoc(r);
         const areaName = (AREA_LABELS[b.area_code] && AREA_LABELS[b.area_code][state.lang]) || b.area_code || "";
         const isSaved = Boolean(state.savedMap[r.restaurant_id]);
+        const isMine = Boolean(r.is_user_added);
+        const visited = (r.user_meta && r.user_meta.visited_date) || "";
+        const ratingTxt = isMine
+          ? `★ ${Number(m.rating).toFixed(1)}`
+          : `★ ${Number(m.rating).toFixed(2)} (${m.review_count})`;
+        const subLine = isMine
+          ? [visited ? `${t.visitedOn} ${visited}` : "", b.category_ko || ""].filter(Boolean).join(" · ")
+          : `${b.name_ko || ""} · ${b.category_ko || ""}`;
 
         return `
-          <article class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5">
+          <article class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5 ${isMine ? "ring-1 ring-indigo-100" : ""}">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0 cursor-pointer" onclick="openDetail('${r.restaurant_id}')">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">${areaName}</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">★ ${Number(m.rating).toFixed(2)} (${m.review_count})</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">${escHtml(areaName)}</span>
+                  ${isMine ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">${t.mySpotBadge}</span>` : ""}
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">${ratingTxt}</span>
                   ${ux.solo_dining_ok ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${t.soloOk}</span>` : ""}
                 </div>
-                <h2 class="text-base font-bold text-slate-900 mt-1">${loc.name}</h2>
-                <p class="text-xs text-slate-500">${b.name_ko || ""} · ${b.category_ko || ""}</p>
+                <h2 class="text-base font-bold text-slate-900 mt-1">${escHtml(loc.name)}</h2>
+                <p class="text-xs text-slate-500">${escHtml(subLine)}</p>
               </div>
               <button onclick="toggleSave('${r.restaurant_id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border ${isSaved ? "bg-rose-600 text-white border-rose-600" : "bg-white text-slate-700 border-slate-200"}">
                 ${isSaved ? "♥" : "♡"}
               </button>
             </div>
-            <p class="text-xs text-slate-700 cursor-pointer" onclick="openDetail('${r.restaurant_id}')">${loc.one_line_summary || ""}</p>
+            <p class="text-xs text-slate-700 cursor-pointer" onclick="openDetail('${r.restaurant_id}')">${escHtml(loc.one_line_summary || "")}</p>
             <div class="flex items-center justify-between pt-1 text-[11px] text-slate-500">
-              <span class="truncate">${b.address_ko || ""}</span>
+              <span class="truncate">${escHtml(b.address_ko || "")}</span>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="copyText('${(b.name_ko || "").replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">KR Name</button>
+                <button onclick="copyRestField('${r.restaurant_id}','name')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">KR Name</button>
                 <button onclick="openDetail('${r.restaurant_id}')" class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-semibold">Guide</button>
               </div>
             </div>
@@ -16166,18 +16528,20 @@
       setTimeout(() => mapInstance.invalidateSize(), 80);
       markersLayer.clearLayers();
 
-      const valid = getFilteredRestaurants().filter(r => r.basic_info?.coordinates?.lat && r.basic_info?.coordinates?.lng);
+      const valid = getFilteredRestaurants()
+        .map((r) => ({ r, coords: getRestCoords(r) }))
+        .filter((x) => x.coords);
       const bounds = [];
 
-      valid.forEach((r) => {
-        const { lat, lng } = r.basic_info.coordinates;
-        const rating = Number(r.verification_metrics?.rating || 0).toFixed(2);
+      valid.forEach(({ r, coords }) => {
+        const { lat, lng } = coords;
+        const rating = Number(r.verification_metrics?.rating || 0).toFixed(r.is_user_added ? 1 : 2);
         const loc = getLoc(r);
         const isActive = focusId === r.restaurant_id || state.mapSelectedId === r.restaurant_id;
 
         const icon = L.divIcon({
           className: "",
-          html: `<div class="rating-pill ${isActive ? "active-pin" : ""}">★ ${rating}</div>`,
+          html: `<div class="rating-pill ${isActive ? "active-pin" : ""}" ${r.is_user_added ? 'style="background:#4338ca"' : ""}>★ ${rating}</div>`,
           iconSize: [58, 26],
           iconAnchor: [29, 13]
         });
@@ -16192,10 +16556,10 @@
       });
 
       if (focusId) {
-        const target = valid.find(r => r.restaurant_id === focusId);
+        const target = valid.find((x) => x.r.restaurant_id === focusId);
         if (target) {
-          mapInstance.setView([target.basic_info.coordinates.lat, target.basic_info.coordinates.lng], 15);
-          renderMapSelectedCard(target);
+          mapInstance.setView([target.coords.lat, target.coords.lng], 15);
+          renderMapSelectedCard(target.r);
           return;
         }
       }
@@ -16214,12 +16578,17 @@
       const loc = getLoc(r);
       const b = r.basic_info || {};
       const m = r.verification_metrics || {};
+      const t = I18N[state.lang] || I18N.en;
+      const isMine = Boolean(r.is_user_added);
+      const ratingTxt = isMine
+        ? `★ ${Number(m.rating).toFixed(1)} · ${t.mySpotBadge}`
+        : `★ ${Number(m.rating).toFixed(2)} (${m.review_count})`;
       box.innerHTML = `
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <div class="text-xs font-bold text-amber-700">★ ${Number(m.rating).toFixed(2)} (${m.review_count}) · ${b.name_ko || ""}</div>
-            <div class="text-sm font-bold text-slate-900 truncate">${loc.name}</div>
-            <div class="text-xs text-slate-500 truncate">${b.address_ko || ""}</div>
+            <div class="text-xs font-bold text-amber-700">${ratingTxt} · ${escHtml(b.name_ko || "")}</div>
+            <div class="text-sm font-bold text-slate-900 truncate">${escHtml(loc.name)}</div>
+            <div class="text-xs text-slate-500 truncate">${escHtml(b.address_ko || "")}</div>
           </div>
           <button onclick="openDetail('${r.restaurant_id}')" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shrink-0">Details</button>
         </div>
@@ -16262,8 +16631,8 @@
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5 text-xs">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="font-bold text-sm text-slate-900">${loc.name}</div>
-                <div class="text-slate-500">${nameKo}</div>
+                <div class="font-bold text-sm text-slate-900">${escHtml(loc.name)}</div>
+                <div class="text-slate-500">${escHtml(nameKo !== loc.name ? nameKo : "")}</div>
               </div>
               <button onclick="toggleSave('${id}')" class="text-rose-600 font-semibold">Remove</button>
             </div>
@@ -16291,48 +16660,312 @@
       const r = state.restaurants.find(x => x.restaurant_id === restId);
       if (!r) return;
       state.selectedRestaurantId = restId;
+      state.deleteConfirmId = null;
       const b = r.basic_info || {};
       const m = r.verification_metrics || {};
       const ux = r.foreigner_ux_flags || {};
       const loc = getLoc(r);
       const t = I18N[state.lang] || I18N.en;
+      const isMine = Boolean(r.is_user_added);
+      const visited = (r.user_meta && r.user_meta.visited_date) || "";
 
       document.getElementById("modal-area-badge").textContent = (AREA_LABELS[b.area_code] && AREA_LABELS[b.area_code][state.lang]) || b.area_code || "";
+      const mineBadge = document.getElementById("modal-my-badge");
+      mineBadge.textContent = t.mySpotBadge;
+      mineBadge.classList.toggle("hidden", !isMine);
       document.getElementById("modal-title").textContent = loc.name;
-      document.getElementById("modal-ko-name").textContent = `${b.name_ko || ""} · ${b.category_ko || ""}`;
+      document.getElementById("modal-ko-name").textContent = isMine
+        ? [visited ? `${t.visitedOn} ${visited}` : "", b.category_ko || ""].filter(Boolean).join(" · ")
+        : `${b.name_ko || ""} · ${b.category_ko || ""}`;
       document.getElementById("modal-copy-name").textContent = b.name_ko || "";
       document.getElementById("modal-copy-addr").textContent = b.address_ko || "";
       document.getElementById("modal-summary").textContent = loc.one_line_summary || "";
 
+      const ratingTxt = isMine ? `★ ${Number(m.rating).toFixed(1)}` : `★ ${Number(m.rating).toFixed(2)} (${m.review_count})`;
       document.getElementById("modal-metrics").innerHTML = `
-        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-bold">★ ${Number(m.rating).toFixed(2)} (${m.review_count})</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-bold">${ratingTxt}</span>
         <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">Spice Lv.${ux.spice_level ?? "-"}</span>
         <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold">${ux.solo_dining_ok ? t.soloOk : "Group"}</span>
-        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-semibold">${ux.order_method || "staff"}</span>
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-semibold">${escHtml(ux.order_method || "staff")}</span>
       `;
 
       const tips = [...(loc.how_to_eat_tips || [])];
       if (loc.ordering_tip) tips.push(loc.ordering_tip);
-      document.getElementById("modal-tips-list").innerHTML = tips.map(tip => `<li>${tip}</li>`).join("");
+      document.getElementById("modal-tips-list").innerHTML = tips.map(tip => `<li>${escHtml(tip)}</li>`).join("");
+      document.getElementById("modal-how-to-eat-label").parentElement.classList.toggle("hidden", tips.length === 0);
 
-      document.getElementById("modal-menus-list").innerHTML = (r.signature_menus || []).map((menu) => {
+      const menus = r.signature_menus || [];
+      document.getElementById("modal-menus-list").innerHTML = menus.map((menu) => {
         const mLoc = getMenuLoc(menu);
+        const priceHtml = Number(menu.price_krw) > 0 ? `<span class="text-xs font-bold text-rose-700 shrink-0">₩${Number(menu.price_krw || 0).toLocaleString()}</span>` : "";
+        const menuKo = menu.name_ko && menu.name_ko !== mLoc.name ? ` <span class="text-slate-400 font-normal">(${escHtml(menu.name_ko)})</span>` : "";
+        const desc = mLoc.description ? `<div class="text-xs text-slate-600 mt-0.5">${escHtml(mLoc.description)}</div>` : "";
         return `
           <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
             <div>
-              <div class="font-bold text-xs text-slate-900">${mLoc.name} <span class="text-slate-400 font-normal">(${menu.name_ko || ""})</span></div>
-              <div class="text-xs text-slate-600 mt-0.5">${mLoc.description || ""}</div>
+              <div class="font-bold text-xs text-slate-900">${escHtml(mLoc.name)}${menuKo}</div>
+              ${desc}
             </div>
-            <span class="text-xs font-bold text-rose-700 shrink-0">₩${Number(menu.price_krw || 0).toLocaleString()}</span>
+            ${priceHtml}
           </div>
         `;
       }).join("");
+      document.getElementById("modal-menus-label").parentElement.classList.toggle("hidden", menus.length === 0);
 
       const saveBtn = document.getElementById("modal-save-btn");
       const isSaved = Boolean(state.savedMap[restId]);
       saveBtn.textContent = isSaved ? t.savedPlace : t.savePlace;
 
+      document.getElementById("modal-owner-actions").classList.toggle("hidden", !isMine);
+      document.getElementById("modal-edit-btn").textContent = t.edit;
+      document.getElementById("modal-delete-btn").textContent = t.delete;
+      document.getElementById("modal-delete-confirm-text").textContent = t.deleteConfirmTitle;
+      document.getElementById("modal-delete-yes-btn").textContent = t.deleteConfirmYes;
+      document.getElementById("modal-delete-cancel-btn").textContent = t.cancel;
+      document.getElementById("modal-delete-confirm").classList.add("hidden");
+
       document.getElementById("detail-modal").classList.remove("hidden");
+    }
+
+    // ---------- Add / Edit / Delete My Spot ----------
+    function renderSpotFormLabels() {
+      const t = I18N[state.lang] || I18N.en;
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText("spot-modal-title", state.editingSpotId ? t.formTitleEdit : t.formTitleAdd);
+      setText("spot-modal-subtitle", t.formSubtitle);
+      setText("spot-name-label", t.nameLabel);
+      setText("spot-name-en-label", t.nameEnLabel);
+      setText("spot-area-label", t.areaLabel);
+      setText("spot-category-label", t.categoryLabel);
+      setText("spot-rating-label", t.ratingLabel);
+      setText("spot-visited-label", t.visitedLabel);
+      setText("spot-menu-name-label", t.menuNameLabel);
+      setText("spot-menu-price-label", t.menuPriceLabel);
+      setText("spot-review-label", t.reviewLabel);
+      setText("spot-address-label", t.addressLabel);
+      setText("spot-spice-label", t.spiceLabel);
+      setText("spot-spice-opt-0", t.spiceMild);
+      setText("spot-spice-opt-1", t.spiceMedium);
+      setText("spot-spice-opt-2", t.spiceSpicy);
+      setText("spot-solo-label", t.soloOk);
+      setText("save-spot-btn", state.editingSpotId ? t.saveChanges : t.save);
+      setText("cancel-spot-btn", t.cancel);
+      const areaSel = document.getElementById("spot-area");
+      if (areaSel) {
+        const cur = areaSel.value;
+        areaSel.innerHTML = Object.keys(AREA_LABELS).map((code) =>
+          `<option value="${code}">${escHtml((AREA_LABELS[code] && AREA_LABELS[code][state.lang]) || code)}</option>`
+        ).join("");
+        if (cur && AREA_LABELS[cur]) areaSel.value = cur;
+      }
+      const catSel = document.getElementById("spot-category");
+      if (catSel && !catSel.children.length) {
+        catSel.innerHTML = SPOT_CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join("");
+      }
+    }
+
+    function updateSpotRatingLabel() {
+      const el = document.getElementById("spot-rating");
+      const out = document.getElementById("spot-rating-value");
+      if (!el || !out) return;
+      const v = Number(el.value || 5);
+      out.textContent = `${(Number.isFinite(v) ? v : 5).toFixed(1)} ★`;
+    }
+
+    function showSpotError(msg) {
+      const el = document.getElementById("spot-form-error");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function openSpotForm(editId = null) {
+      state.editingSpotId = editId || null;
+      const errEl = document.getElementById("spot-form-error");
+      errEl.classList.add("hidden");
+      errEl.textContent = "";
+      renderSpotFormLabels();
+      const existing = editId ? state.mySpots.find((r) => r.restaurant_id === editId) : null;
+      const nameEl = document.getElementById("spot-name");
+      const nameEnEl = document.getElementById("spot-name-en");
+      const areaEl = document.getElementById("spot-area");
+      const catEl = document.getElementById("spot-category");
+      const ratingEl = document.getElementById("spot-rating");
+      const visitedEl = document.getElementById("spot-visited");
+      const menuNameEl = document.getElementById("spot-menu-name");
+      const menuPriceEl = document.getElementById("spot-menu-price");
+      const reviewEl = document.getElementById("spot-review");
+      const addrEl = document.getElementById("spot-address");
+      const spiceEl = document.getElementById("spot-spice");
+      const soloEl = document.getElementById("spot-solo");
+
+      if (existing) {
+        const b = existing.basic_info || {};
+        const ux = existing.foreigner_ux_flags || {};
+        const m = existing.verification_metrics || {};
+        const locs = existing.localizations || {};
+        const enName = (locs.en && locs.en.name) || "";
+        nameEl.value = b.name_ko || "";
+        nameEnEl.value = enName && enName !== (b.name_ko || "") ? enName : "";
+        areaEl.value = AREA_LABELS[b.area_code] ? b.area_code : "other";
+        catEl.value = SPOT_CATEGORIES.indexOf(b.category) >= 0 ? b.category : "stew";
+        ratingEl.value = String(Number(m.rating || 5));
+        visitedEl.value = (existing.user_meta && existing.user_meta.visited_date) || "";
+        const menu = (existing.signature_menus || [])[0];
+        menuNameEl.value = (menu && (menu.name_ko || "")) || "";
+        menuPriceEl.value = menu && Number(menu.price_krw) > 0 ? String(menu.price_krw) : "";
+        const curLoc = locs[state.lang] || locs.en || {};
+        reviewEl.value = curLoc.one_line_summary || "";
+        addrEl.value = b.address_ko || "";
+        spiceEl.value = String(ux.spice_level ?? 0);
+        soloEl.checked = ux.solo_dining_ok !== false;
+      } else {
+        nameEl.value = "";
+        nameEnEl.value = "";
+        areaEl.value = state.area !== "all" && AREA_LABELS[state.area] ? state.area : "euljiro";
+        catEl.value = state.category !== "all" && SPOT_CATEGORIES.indexOf(state.category) >= 0 ? state.category : "stew";
+        ratingEl.value = "5";
+        visitedEl.value = todayLocalISO();
+        menuNameEl.value = "";
+        menuPriceEl.value = "";
+        reviewEl.value = "";
+        addrEl.value = "";
+        spiceEl.value = "0";
+        soloEl.checked = true;
+      }
+      updateSpotRatingLabel();
+      document.getElementById("spot-modal").classList.remove("hidden");
+      try { nameEl.focus(); } catch (_) {}
+    }
+
+    function closeSpotForm() {
+      document.getElementById("spot-modal").classList.add("hidden");
+      state.editingSpotId = null;
+    }
+
+    function saveSpotForm() {
+      const t = I18N[state.lang] || I18N.en;
+      const name = document.getElementById("spot-name").value.trim();
+      const nameEn = document.getElementById("spot-name-en").value.trim();
+      const areaCode = document.getElementById("spot-area").value || "other";
+      const category = document.getElementById("spot-category").value || "stew";
+      const ratingRaw = Number(document.getElementById("spot-rating").value);
+      const visited = document.getElementById("spot-visited").value || "";
+      const menuName = document.getElementById("spot-menu-name").value.trim();
+      const priceRaw = document.getElementById("spot-menu-price").value.trim();
+      const review = document.getElementById("spot-review").value.trim();
+      const address = document.getElementById("spot-address").value.trim();
+      const spice = Number(document.getElementById("spot-spice").value);
+      const solo = Boolean(document.getElementById("spot-solo").checked);
+
+      if (!name) {
+        showSpotError(t.nameRequired);
+        try { document.getElementById("spot-name").focus(); } catch (_) {}
+        return;
+      }
+      if (!Number.isFinite(ratingRaw) || ratingRaw < 1 || ratingRaw > 5) {
+        showSpotError(t.ratingInvalid);
+        return;
+      }
+      let price = 0;
+      if (priceRaw) {
+        const cleaned = priceRaw.replace(/[,\s₩원]/g, "");
+        if (!/^\d+$/.test(cleaned)) {
+          showSpotError(t.priceInvalid);
+          return;
+        }
+        price = parseInt(cleaned, 10);
+      }
+
+      const areaSafe = AREA_LABELS[areaCode] ? areaCode : "other";
+      const catSafe = SPOT_CATEGORIES.indexOf(category) >= 0 ? category : "stew";
+      const isEdit = Boolean(state.editingSpotId);
+      const existing = isEdit ? state.mySpots.find((r) => r.restaurant_id === state.editingSpotId) : null;
+      const id = existing ? existing.restaurant_id : `my_spot_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+      const nowIso = new Date().toISOString();
+      const coords = existing && existing.basic_info && existing.basic_info.area_code === areaSafe && existing.basic_info.coordinates
+        ? existing.basic_info.coordinates
+        : coordsForArea(areaSafe, id);
+      const localizations = {};
+      LANG_CODES.forEach((code) => {
+        localizations[code] = {
+          name: code === "en" && nameEn ? nameEn : name,
+          one_line_summary: review,
+          how_to_eat_tips: [],
+          ordering_tip: ""
+        };
+      });
+      const menuLocs = {};
+      LANG_CODES.forEach((code) => { menuLocs[code] = { name: menuName, description: "" }; });
+      const signature_menus = menuName ? [{
+        menu_id: `m_${id}_01`,
+        name_ko: menuName,
+        price_krw: price,
+        localizations: menuLocs
+      }] : [];
+      const spot = {
+        restaurant_id: id,
+        status: "active",
+        is_user_added: true,
+        user_meta: {
+          visited_date: visited,
+          created_at: existing && existing.user_meta && existing.user_meta.created_at ? existing.user_meta.created_at : nowIso,
+          updated_at: nowIso
+        },
+        basic_info: {
+          name_ko: name,
+          category_ko: catSafe,
+          category: catSafe,
+          area_code: areaSafe,
+          address_ko: address,
+          coordinates: coords
+        },
+        verification_metrics: { rating: ratingRaw, review_count: 0, verified_at: null },
+        foreigner_ux_flags: { spice_level: spice, solo_dining_ok: solo, order_method: "staff" },
+        localizations,
+        signature_menus
+      };
+
+      if (existing) {
+        const idx = state.mySpots.findIndex((r) => r.restaurant_id === id);
+        if (idx >= 0) state.mySpots[idx] = spot; else state.mySpots.unshift(spot);
+      } else {
+        state.mySpots.unshift(spot);
+      }
+      persistMySpots();
+      setBaseRestaurants(state.baseRestaurants);
+      closeSpotForm();
+      renderCategorySelect();
+      renderExplore();
+      renderSaved();
+      renderMySpotFilterBtn();
+      if (state.tab === "map") renderMapMarkers(state.mapSelectedId);
+      showToast(existing ? t.updatedToast : t.addedToast);
+      if (existing) openDetail(id);
+    }
+
+    function deleteMySpot(restId) {
+      const t = I18N[state.lang] || I18N.en;
+      state.mySpots = state.mySpots.filter((r) => r.restaurant_id !== restId);
+      persistMySpots();
+      if (state.savedMap[restId]) {
+        delete state.savedMap[restId];
+        persistLocalSaved();
+      }
+      if (state.mapSelectedId === restId) state.mapSelectedId = null;
+      if (state.selectedRestaurantId === restId) state.selectedRestaurantId = null;
+      state.deleteConfirmId = null;
+      setBaseRestaurants(state.baseRestaurants);
+      document.getElementById("detail-modal").classList.add("hidden");
+      renderCategorySelect();
+      renderExplore();
+      renderSaved();
+      renderMySpotFilterBtn();
+      if (state.tab === "map") {
+        renderMapMarkers(null);
+        document.getElementById("map-selected-card").innerHTML = "";
+      }
+      showToast(t.deletedToast);
     }
 
     function copyText(text) {
@@ -16509,7 +17142,7 @@
         };
       });
 
-      state.restaurants = mapped;
+      setBaseRestaurants(mapped);
       state.sourceLabel = `Supabase (${mapped.length})`;
       document.getElementById("source-badge-text").textContent = state.sourceLabel;
       document.getElementById("source-modal").classList.add("hidden");
@@ -16538,6 +17171,9 @@
         renderAreaPills();
         renderExplore();
         renderSaved();
+        if (state.selectedRestaurantId && !document.getElementById("detail-modal").classList.contains("hidden")) {
+          openDetail(state.selectedRestaurantId);
+        }
         if (state.tab === "map") renderMapMarkers(state.mapSelectedId);
       });
     });
@@ -16571,7 +17207,7 @@
       const btn = e.target.closest(".map-area-btn");
       if (!btn) return;
       const areaCode = btn.dataset.mapArea;
-      const match = getFilteredRestaurants().find(r => r.basic_info?.area_code === areaCode && r.basic_info?.coordinates?.lat);
+      const match = getFilteredRestaurants().find(r => r.basic_info?.area_code === areaCode && getRestCoords(r));
       if (match) {
         state.mapSelectedId = match.restaurant_id;
         renderMapMarkers(match.restaurant_id);
@@ -16641,6 +17277,43 @@
       switchTab("map");
     });
 
+    // Add / Edit / Delete My Spot listeners
+    document.getElementById("open-add-spot-btn").addEventListener("click", () => {
+      document.getElementById("detail-modal").classList.add("hidden");
+      openSpotForm(null);
+    });
+    document.getElementById("close-spot-btn").addEventListener("click", closeSpotForm);
+    document.getElementById("cancel-spot-btn").addEventListener("click", closeSpotForm);
+    document.getElementById("save-spot-btn").addEventListener("click", saveSpotForm);
+    document.getElementById("spot-rating").addEventListener("input", updateSpotRatingLabel);
+    document.getElementById("spot-rating").addEventListener("change", updateSpotRatingLabel);
+
+    document.getElementById("filter-my-btn").addEventListener("click", () => {
+      state.myOnly = !state.myOnly;
+      renderMySpotFilterBtn();
+      renderExplore();
+      if (state.tab === "map") renderMapMarkers(state.mapSelectedId);
+    });
+
+    document.getElementById("modal-edit-btn").addEventListener("click", () => {
+      const id = state.selectedRestaurantId;
+      if (!id) return;
+      const r = state.mySpots.find((x) => x.restaurant_id === id);
+      if (!r) return;
+      document.getElementById("detail-modal").classList.add("hidden");
+      openSpotForm(id);
+    });
+
+    document.getElementById("modal-delete-btn").addEventListener("click", () => {
+      document.getElementById("modal-delete-confirm").classList.remove("hidden");
+    });
+    document.getElementById("modal-delete-cancel-btn").addEventListener("click", () => {
+      document.getElementById("modal-delete-confirm").classList.add("hidden");
+    });
+    document.getElementById("modal-delete-yes-btn").addEventListener("click", () => {
+      if (state.selectedRestaurantId) deleteMySpot(state.selectedRestaurantId);
+    });
+
     // Source Modal
     document.getElementById("open-source-btn").addEventListener("click", () => {
       document.getElementById("sb-url-input").value = state.supabaseUrl;
@@ -16651,13 +17324,16 @@
     document.getElementById("close-source-btn").addEventListener("click", () => document.getElementById("source-modal").classList.add("hidden"));
 
     document.getElementById("load-sample-btn").addEventListener("click", () => {
-      state.restaurants = VERIFIED_RESTAURANTS;
+      setBaseRestaurants(VERIFIED_RESTAURANTS);
       state.sourceLabel = `Verified (${VERIFIED_RESTAURANTS.length})`;
       document.getElementById("source-badge-text").textContent = state.sourceLabel;
       document.getElementById("source-modal").classList.add("hidden");
       renderCategorySelect();
       renderExplore();
-      showToast("Built-in data loaded");
+      renderSaved();
+      renderMySpotFilterBtn();
+      if (state.tab === "map") renderMapMarkers(state.mapSelectedId);
+      showToast((I18N[state.lang] || I18N.en).builtInLoaded);
     });
 
     function ingestJsonList(arr) {
@@ -16665,7 +17341,7 @@
         showToast("Invalid JSON array");
         return;
       }
-      state.restaurants = arr;
+      setBaseRestaurants(arr);
       state.sourceLabel = `JSON (${arr.length})`;
       document.getElementById("source-badge-text").textContent = state.sourceLabel;
       document.getElementById("source-modal").classList.add("hidden");
@@ -16761,6 +17437,8 @@
 
     // Boot
     loadLocalSaved();
+    loadLocalMySpots();
+    setBaseRestaurants(VERIFIED_RESTAURANTS);
     if (state.supabaseUrl && state.supabaseAnonKey) {
       state.supabaseClient = window.supabase.createClient(state.supabaseUrl, state.supabaseAnonKey);
     }
