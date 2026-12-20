@@ -52,7 +52,7 @@
         <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-rose-600 text-white font-bold text-sm shrink-0">KR</span>
         <div class="min-w-0">
           <h1 id="app-title" class="text-sm sm:text-base font-bold truncate">Seoul Verified Eats</h1>
-          <p id="app-subtitle" class="text-[11px] text-slate-500 truncate">Naver 4.5★+ &amp; 100+ reviews</p>
+          <p id="app-subtitle" class="text-[11px] text-slate-500 truncate">4.5★+ &amp; 100+ reviews · verified Dec 2026</p>
         </div>
       </div>
 
@@ -67,7 +67,7 @@
 
         <!-- Data Source Button -->
         <button id="open-source-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
-          <span id="source-badge-text">Sample (5)</span>
+          <span id="source-badge-text">Verified (30)</span>
         </button>
 
         <!-- Auth Button -->
@@ -166,7 +166,7 @@
     <section id="tab-guide" class="hidden space-y-3">
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5 text-xs text-slate-700 leading-relaxed">
         <h2 id="guide-title" class="text-base font-bold text-slate-900">Verification Standard &amp; Travel Tips</h2>
-        <p id="guide-criteria">Every listed restaurant meets Naver Place rating ≥ 4.5★ and review count ≥ 100. Use the one-click Korean name/address copy buttons for taxis, kiosks, and map apps.</p>
+        <p id="guide-criteria">Every listed restaurant was checked in December 2026 against its Google Maps listing for a rating of 4.5★ or higher with 100+ reviews. Use the one-click Korean name/address copy buttons for taxis, kiosks, and map apps.</p>
         <div class="pt-1 flex flex-wrap gap-2">
           <button id="guide-open-source" class="px-3 py-2 rounded-xl font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
             JSON / Supabase Source
@@ -251,7 +251,7 @@
       <div class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
         <div class="font-bold text-slate-800">1. Built-in Sample or JSON File</div>
         <div class="flex flex-wrap gap-2">
-          <button id="load-sample-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold">Load Built-in (5)</button>
+          <button id="load-sample-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold">Load Built-in (30)</button>
           <input id="json-file-input" type="file" accept=".json,application/json" class="text-xs" />
         </div>
         <textarea id="json-paste-area" rows="3" placeholder="Or paste localized_restaurants.json array here..."
@@ -293,7 +293,7 @@
     const I18N = {
       en: {
         title: "Seoul Verified Eats",
-        subtitle: "Naver 4.5★+ & 100+ reviews",
+        subtitle: "4.5★+ & 100+ reviews · verified Dec 2026",
         searchPlaceholder: "Search dish, area, or Korean name...",
         soloOk: "Solo OK",
         mildOnly: "Mild (Lv 0-1)",
@@ -307,11 +307,11 @@
         copied: "Copied to clipboard",
         noMatch: "No verified restaurants match your filter.",
         guideTitle: "Verification Standard & Travel Tips",
-        guideCriteria: "Every listed restaurant meets Naver Place rating ≥ 4.5★ and review count ≥ 100. Tap Copy for Korean names and addresses when riding taxis or searching Naver Map."
+        guideCriteria: "Every listed restaurant was checked in December 2026 against its Google Maps listing for a rating of 4.5★ or higher with 100+ reviews. Tap Copy for Korean names and addresses when riding taxis or searching Naver Map."
       },
       ja: {
         title: "ソウル厳選グルメ",
-        subtitle: "ネイバー評価4.5★以上・口コミ100件以上",
+        subtitle: "4.5★以上・口コミ100件以上・2026年12月確認",
         searchPlaceholder: "料理・エリア・韓国語店名で検索...",
         soloOk: "おひとりさまOK",
         mildOnly: "辛さ控えめ (Lv 0-1)",
@@ -325,11 +325,11 @@
         copied: "クリップボードにコピーしました",
         noMatch: "条件に合うお店が見つかりませんでした。",
         guideTitle: "掲載基準と旅行ガイド",
-        guideCriteria: "掲載店舗はすべてネイバー評価4.5★以上・口コミ100件以上を満たしています。タクシーや地図検索には韓国語表記のコピーをご利用ください。"
+        guideCriteria: "掲載店は2026年12月時点でGoogleマップの評価4.5★以上・口コミ100件以上を確認した実在店舗です。タクシーや地図検索には韓国語表記のコピーをご利用ください。"
       },
       "zh-TW": {
         title: "首爾嚴選美食",
-        subtitle: "Naver 評分 4.5★ 以上・評論 100 則以上",
+        subtitle: "4.5★ 以上・評論 100 則以上・2026年12月查核",
         searchPlaceholder: "搜尋餐點、區域或韓文店名...",
         soloOk: "可一人用餐",
         mildOnly: "不辣／微辣 (Lv 0-1)",
@@ -343,11 +343,11 @@
         copied: "已複製到剪貼簿",
         noMatch: "沒有符合篩選條件的嚴選餐廳。",
         guideTitle: "收錄標準與旅遊提示",
-        guideCriteria: "收錄餐廳皆符合 Naver 評分 4.5★ 以上且評論數 100 則以上。搭乘計程車或查詢地圖時可一鍵複製韓文店名與地址。"
+        guideCriteria: "收錄餐廳已於 2026 年 12 月逐一核對 Google 地圖資料，評分 4.5★ 以上且評論數 100 則以上。搭乘計程車或查詢地圖時可一鍵複製韓文店名與地址。"
       },
       th: {
         title: "ร้านเด็ดโซลที่คัดกรองแล้ว",
-        subtitle: "คะแนน Naver 4.5★+ และรีวิว 100+ รายการ",
+        subtitle: "4.5★ ขึ้นไป · รีวิว 100+ · ตรวจสอบ ธ.ค. 2026",
         searchPlaceholder: "ค้นหาเมนู ย่าน หรือชื่อภาษาเกาหลี...",
         soloOk: "ทานคนเดียวได้",
         mildOnly: "ไม่เผ็ดมาก (Lv 0-1)",
@@ -361,7 +361,7 @@
         copied: "คัดลอกไปยังคลิปบอร์ดแล้ว",
         noMatch: "ไม่พบร้านที่ตรงกับตัวกรอง",
         guideTitle: "เกณฑ์การคัดเลือกและคำแนะนำ",
-        guideCriteria: "ทุกร้านมีคะแนน Naver 4.5★ ขึ้นไปและรีวิว 100+ รายการ กดคัดลอกชื่อและที่อยู่ภาษาเกาหลีให้คนขับแท็กซี่หรือค้นหาในแผนที่ได้ทันที"
+        guideCriteria: "ทุกร้านได้รับการตรวจสอบจากข้อมูล Google Maps ในเดือนธันวาคม 2026 ว่ามีคะแนน 4.5★ ขึ้นไปและรีวิว 100 รายการขึ้นไป กดคัดลอกชื่อและที่อยู่ภาษาเกาหลีให้คนขับแท็กซี่หรือค้นหาในแผนที่ได้ทันที"
       }
     };
 
@@ -370,276 +370,4726 @@
       seongsu: { en: "Seongsu", ja: "聖水", "zh-TW": "聖水洞", th: "ซองซู" },
       myeongdong: { en: "Myeongdong", ja: "明洞", "zh-TW": "明洞", th: "เมียงดง" },
       hongdae: { en: "Hongdae", ja: "弘大", "zh-TW": "弘大", th: "ฮงแด" },
-      gwanghwamun: { en: "Gwanghwamun", ja: "光化門", "zh-TW": "光化門", th: "ควางฮวามุน" }
+      gwanghwamun: { en: "Gwanghwamun", ja: "光化門", "zh-TW": "光化門", th: "ควางฮวามุน" },
+      itaewon: { en: "Itaewon", ja: "梨泰院", "zh-TW": "梨泰院", th: "อิแทวอน" },
+      cheongdam: { en: "Cheongdam", ja: "清潭", "zh-TW": "清潭洞", th: "ชองดัม" },
+      apgujeong: { en: "Apgujeong", ja: "狎鴎亭", "zh-TW": "狎鷗亭", th: "อัพกูจอง" },
+      gangnam: { en: "Gangnam", ja: "江南", "zh-TW": "江南", th: "กังนัม" },
+      anguk: { en: "Anguk", ja: "安国", "zh-TW": "安國", th: "อันกุก" }
     };
 
-    const SAMPLE_RESTAURANTS = [
-      {
-        restaurant_id: "rest_euljiro_001",
-        status: "active",
-        basic_info: {
-          name_ko: "원조을지로감자탕",
-          category_ko: "감자탕",
-          category: "stew",
-          area_code: "euljiro",
-          address_ko: "서울 중구 을지로3길 28",
-          coordinates: { lat: 37.5662, lng: 126.9918 }
-        },
-        verification_metrics: { rating: 4.64, review_count: 420, verified_at: "2026-12-01" },
-        foreigner_ux_flags: { spice_level: 2, solo_dining_ok: true, order_method: "staff" },
-        localizations: {
-          en: {
-            name: "Wonjo Euljiro Gamjatang",
-            one_line_summary: "Rich pork-bone and potato soup in nostalgic Euljiro alleys.",
-            how_to_eat_tips: ["Use tongs and chopsticks to pull tender meat off the bone.", "Order fried rice (bokkeumbap) at the end if sharing."],
-            ordering_tip: "Point to menu items or show Korean name to staff."
-          },
-          ja: {
-            name: "元祖乙支路カムジャタン",
-            one_line_summary: "乙支路の路地裏で味わう濃厚豚背骨とじゃがいもの鍋。",
-            how_to_eat_tips: ["骨からほろっと外れるお肉を小皿に取り分けてどうぞ。", "〆のポックンパ（炒飯）も人気です。"],
-            ordering_tip: "韓国語店名またはメニュー指差しでの注文がスムーズです。"
-          },
-          "zh-TW": {
-            name: "元祖乙支路馬鈴薯排骨湯",
-            one_line_summary: "乙支路巷弄中的濃郁豬大骨與馬鈴薯燉湯。",
-            how_to_eat_tips: ["夾起燉軟的排骨肉搭配醬汁食用。", "多人用餐最後可加點炒飯（Bokkeumbap）。"],
-            ordering_tip: "可出示韓文店名或比劃菜單品項點餐。"
-          },
-          th: {
-            name: "วอนโจ อึลจีโร คัมจาทัง",
-            one_line_summary: "ซุปกระดูกหมูและมันฝรั่งเข้มข้นในซอยย่านอึลจีโร",
-            how_to_eat_tips: ["คีบเนื้อหมูที่เปื่อยนุ่มออกจากกระดูกแล้วจิ้มซอส", "หากมาหลายคน แนะนำสั่งข้าวผัดปิดท้ายหม้อ"],
-            ordering_tip: "ชี้เมนูหรือโชว์ชื่อภาษาเกาหลีให้พนักงานได้เลย"
-          }
-        },
-        signature_menus: [
-          {
-            menu_id: "m_001",
-            name_ko: "감자탕 (소)",
-            price_krw: 32000,
-            localizations: {
-              en: { name: "Gamjatang (Small)", description: "Simmered pork spine bones, potatoes, and perilla seed broth." },
-              ja: { name: "カムジャタン（小）", description: "豚背骨とじゃがいも、エゴマの風味が効いたスープ鍋。" },
-              "zh-TW": { name: "馬鈴薯排骨湯（小）", description: "燉煮豬脊骨、馬鈴薯與紫蘇籽香氣湯頭。" },
-              th: { name: "คัมจาทัง (ไซส์เล็ก)", description: "ซุปกระดูกหมูตุ๋นมันฝรั่งหอมกลิ่นงาขี้ม่อนเกาหลี" }
-            }
-          }
-        ]
-      },
-      {
-        restaurant_id: "rest_seongsu_001",
-        status: "active",
-        basic_info: {
-          name_ko: "성수숙성정육점",
-          category_ko: "삼겹살",
-          category: "bbq",
-          area_code: "seongsu",
-          address_ko: "서울 성동구 연무장길 41",
-          coordinates: { lat: 37.5446, lng: 127.0558 }
-        },
-        verification_metrics: { rating: 4.71, review_count: 680, verified_at: "2026-12-01" },
-        foreigner_ux_flags: { spice_level: 0, solo_dining_ok: true, order_method: "tablet" },
-        localizations: {
-          en: {
-            name: "Seongsu Aged BBQ House",
-            one_line_summary: "Wet-aged pork belly grilled cleanly with zero chili heat.",
-            how_to_eat_tips: ["Dip in salt or wrap in lettuce with garlic and ssamjang.", "Great non-spicy BBQ option in Seongsu."],
-            ordering_tip: "Table tablet supports clear photo selection."
-          },
-          ja: {
-            name: "聖水熟成サムギョプサル",
-            one_line_summary: "辛さゼロで楽しめる熟成厚切り豚バラ焼肉。",
-            how_to_eat_tips: ["塩やサンチュ、サムジャンと一緒に味わってください。", "辛味が苦手な方にも安心のメニューです。"],
-            ordering_tip: "卓上タブレットの写真を見ながら注文できます。"
-          },
-          "zh-TW": {
-            name: "聖水熟成五花肉專賣店",
-            one_line_summary: "不辣的熟成厚切五花肉，肉汁豐富。",
-            how_to_eat_tips: ["可沾鹽或包生菜搭配蒜片與包飯醬享用。", "適合不吃辣的旅人。"],
-            ordering_tip: "可使用桌邊平板看圖點餐。"
-          },
-          th: {
-            name: "ซองซู หมูย่างบ่ม",
-            one_line_summary: "หมูสามชั้นบ่มย่างหอมๆ ไม่เผ็ด ทานง่าย",
-            how_to_eat_tips: ["จิ้มเกลือหรือห่อผักกาดหอมคู่กระเทียมและซัมจัง", "เหมาะสำหรับสายไม่ทานเผ็ดในย่านซองซู"],
-            ordering_tip: "กดสั่งผ่านแท็บเล็ตบนโต๊ะได้เลย"
-          }
-        },
-        signature_menus: [
-          {
-            menu_id: "m_002",
-            name_ko: "숙성삼겹살 (180g)",
-            price_krw: 18000,
-            localizations: {
-              en: { name: "Aged Samgyeopsal (180g)", description: "Juicy aged pork belly grilled to a crisp edge." },
-              ja: { name: "熟成サムギョプサル（180g）", description: "香ばしく焼き上げた熟成豚バラ肉。" },
-              "zh-TW": { name: "熟成五花肉（180g）", description: "表皮微焦酥脆、肉質多汁的熟成五花肉。" },
-              th: { name: "หมูสามชั้นบ่ม (180g)", description: "หมูสามชั้นบ่มย่างกรอบนอกนุ่มใน" }
-            }
-          }
-        ]
-      },
-      {
-        restaurant_id: "rest_myeongdong_001",
-        status: "active",
-        basic_info: {
-          name_ko: "명동손칼국수집",
-          category_ko: "칼국수",
-          category: "noodles",
-          area_code: "myeongdong",
-          address_ko: "서울 중구 명동8길 22",
-          coordinates: { lat: 37.5608, lng: 126.9857 }
-        },
-        verification_metrics: { rating: 4.58, review_count: 910, verified_at: "2026-12-01" },
-        foreigner_ux_flags: { spice_level: 1, solo_dining_ok: true, order_method: "kiosk" },
-        localizations: {
-          en: {
-            name: "Myeongdong Hand-Cut Kalguksu",
-            one_line_summary: "Silky handmade noodles in warm savory broth right near Myeongdong.",
-            how_to_eat_tips: ["Add kimchi gradually if you prefer milder flavor.", "Fast turnover for solo travelers."],
-            ordering_tip: "Order at the entrance kiosk before taking a seat."
-          },
-          ja: {
-            name: "明洞手打ちカルグクス",
-            one_line_summary: "明洞中心部で味わうもちもち手打ち麺と優しいスープ。",
-            how_to_eat_tips: ["キムチは辛さを見ながら少しずつ調整するのがおすすめ。", "おひとりさまでも入りやすい雰囲気です。"],
-            ordering_tip: "入店後、キオスクで注文してから着席してください。"
-          },
-          "zh-TW": {
-            name: "明洞現切刀切麵",
-            one_line_summary: "明洞商圈旁的溫潤湯頭與Q彈手工刀切麵。",
-            how_to_eat_tips: ["泡菜可依辣度接受度慢慢加入。", "翻桌快，單人用餐也很自在。"],
-            ordering_tip: "建議先在入口點餐機完成點餐再入座。"
-          },
-          th: {
-            name: "คัลกุกซูเส้นสด เมียงดง",
-            one_line_summary: "เส้นสดเหนียวนุ่มกับซุปร้อนๆ ใจกลางเมียงดง",
-            how_to_eat_tips: ["ค่อยๆ เติมกิมจิดูระดับความเผ็ดก่อนทาน", "ร้านหมุนโต๊ะไว มาคนเดียวก็สะดวก"],
-            ordering_tip: "กดสั่งที่ตู้คีออสก์หน้าร้านก่อนหาที่นั่ง"
-          }
-        },
-        signature_menus: [
-          {
-            menu_id: "m_003",
-            name_ko: "사골손칼국수",
-            price_krw: 11000,
-            localizations: {
-              en: { name: "Beef Bone Kalguksu", description: "Hand-cut noodles in comforting broth with zucchini and dumplings." },
-              ja: { name: "牛骨手打ちカルグクス", description: "牛骨ベースの温かいスープに手打ち麺とマンドゥ入り。" },
-              "zh-TW": { name: "牛骨手工刀切麵", description: "牛骨高湯搭配手工刀切麵與韓式餃子。" },
-              th: { name: "คัลกุกซูซุปกระดูกวัว", description: "เส้นสดลวกในซุปกระดูกวัวอุ่นๆ พร้อมเกี๊ยวเกาหลี" }
-            }
-          }
-        ]
-      },
-      {
-        restaurant_id: "rest_hongdae_001",
-        status: "active",
-        basic_info: {
-          name_ko: "홍대수제등심돈까스",
-          category_ko: "돈까스",
-          category: "fried",
-          area_code: "hongdae",
-          address_ko: "서울 마포구 어울마당로 94",
-          coordinates: { lat: 37.5542, lng: 126.9225 }
-        },
-        verification_metrics: { rating: 4.66, review_count: 530, verified_at: "2026-12-01" },
-        foreigner_ux_flags: { spice_level: 0, solo_dining_ok: true, order_method: "kiosk" },
-        localizations: {
-          en: {
-            name: "Hongdae Crisp Pork Loin Katsu",
-            one_line_summary: "Golden panko pork cutlet served with cabbage salad and rice.",
-            how_to_eat_tips: ["Try a bite with sea salt before pouring katsu sauce.", "Completely non-spicy and solo-friendly."],
-            ordering_tip: "Use the kiosk and grab a counter seat."
-          },
-          ja: {
-            name: "弘大ロースとんかつ",
-            one_line_summary: "サクサク衣の厚切りロースかつをキャベツとご飯で。",
-            how_to_eat_tips: ["最初は岩塩で肉の旨みを味わうのもおすすめです。", "辛さなしで一人でも気兼ねなく利用できます。"],
-            ordering_tip: "券売機・キオスクで注文後、カウンター席へどうぞ。"
-          },
-          "zh-TW": {
-            name: "弘大酥脆里肌豬排",
-            one_line_summary: "金黃酥脆厚切豬排，附高麗菜絲與白飯。",
-            how_to_eat_tips: ["先沾一點海鹽品嚐肉香，再淋豬排醬。", "完全不辣，一人用餐很友善。"],
-            ordering_tip: "透過點餐機點餐後入座吧台區。"
-          },
-          th: {
-            name: "ทงคัตสึสันนอก ฮงแด",
-            one_line_summary: "หมูทงคัตสึแป้งกรอบเนื้อฉ่ำ ทานคู่กะหล่ำปลีและข้าวสวย",
-            how_to_eat_tips: ["ลองจิ้มเกลือเล็กน้อยก่อนราดซอสทงคัตสึ", "ไม่เผ็ดเลย และทานคนเดียวได้สบายมาก"],
-            ordering_tip: "สั่งที่ตู้คีออสก์แล้วนั่งโซนเคาน์เตอร์ได้เลย"
-          }
-        },
-        signature_menus: [
-          {
-            menu_id: "m_004",
-            name_ko: "수제등심돈까스",
-            price_krw: 13500,
-            localizations: {
-              en: { name: "Pork Loin Tonkatsu", description: "Crisp breaded pork loin with savory tonkatsu sauce." },
-              ja: { name: "特選ロースかつ", description: "衣がサクサクの定番ロースとんかつ。" },
-              "zh-TW": { name: "酥炸里肌豬排", description: "外酥內嫩的經典里肌豬排搭配特製醬汁。" },
-              th: { name: "ทงคัตสึสันนอก", description: "หมูสันนอกชุบเกล็ดขนมปังทอดกรอบเสิร์ฟพร้อมซอส" }
-            }
-          }
-        ]
-      },
-      {
-        restaurant_id: "rest_gwanghwamun_001",
-        status: "active",
-        basic_info: {
-          name_ko: "광화문전통비빔밥",
-          category_ko: "비빔밥",
-          category: "rice",
-          area_code: "gwanghwamun",
-          address_ko: "서울 종로구 세종대로 149",
-          coordinates: { lat: 37.5718, lng: 126.9769 }
-        },
-        verification_metrics: { rating: 4.59, review_count: 315, verified_at: "2026-12-01" },
-        foreigner_ux_flags: { spice_level: 1, solo_dining_ok: true, order_method: "staff" },
-        localizations: {
-          en: {
-            name: "Gwanghwamun Classic Bibimbap",
-            one_line_summary: "Colorful seasoned vegetables and rice near Gyeongbokgung Palace.",
-            how_to_eat_tips: ["Add gochujang (chili paste) little by little to control heat.", "Convenient stop after palace sightseeing."],
-            ordering_tip: "Ask staff for extra sesame oil or mild chili paste."
-          },
-          ja: {
-            name: "光化門クラシックビビンバ",
-            one_line_summary: "景福宮エリアで楽しめる彩りナムルとご飯のビビンバ。",
-            how_to_eat_tips: ["コチュジャンは少しずつ加えて辛さを調整してください。", "観光の合間のランチにもぴったりです。"],
-            ordering_tip: "辛さ調整やごま油の追加はスタッフへお声がけください。"
-          },
-          "zh-TW": {
-            name: "光化門經典拌飯",
-            one_line_summary: "景福宮周邊的清爽拌菜與米飯料理。",
-            how_to_eat_tips: ["韓式辣醬建議分次加入以控制辣度。", "很適合安排在宮殿景點順路用餐。"],
-            ordering_tip: "如需調整辣度或加麻油可直接告知店員。"
-          },
-          th: {
-            name: "บิบิมบับต้นตำรับ ควางฮวามุน",
-            one_line_summary: "ข้าวยำเกาหลีผักเคียงหลากชนิด ใกล้พระราชวังคยองบกกุง",
-            how_to_eat_tips: ["ค่อยๆ เติมซอสพริกโคชูจังเพื่อคุมระดับความเผ็ด", "แวะทานง่ายหลังเดินเที่ยววังหรือพิพิธภัณฑ์"],
-            ordering_tip: "แจ้งพนักงานได้หากต้องการปรับความเผ็ดหรือเติมน้ำมันงา"
-          }
-        },
-        signature_menus: [
-          {
-            menu_id: "m_005",
-            name_ko: "전통돌솥비빔밥",
-            price_krw: 12500,
-            localizations: {
-              en: { name: "Hot Stone Bibimbap", description: "Sizzling stone bowl rice with seasoned greens and egg." },
-              ja: { name: "石焼ビビンバ", description: "熱々の石鍋で香ばしく仕上げるビビンバ。" },
-              "zh-TW": { name: "石鍋拌飯", description: "熱騰騰石鍋拌飯，底部帶有迷人鍋巴香氣。" },
-              th: { name: "บิบิมบับหม้อหินร้อน", description: "ข้าวยำในหม้อหินร้อนๆ พร้อมผักเครื่องเคียงและไข่" }
-            }
-          }
-        ]
+    const VERIFIED_RESTAURANTS = [
+  {
+    "restaurant_id": "rest_euljiro_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "골수",
+      "category_ko": "감자탕·뼈구이",
+      "category": "stew",
+      "area_code": "euljiro",
+      "address_ko": "서울 중구 을지로14길 19-3 1,2층",
+      "coordinates": {
+        "lat": 37.56542,
+        "lng": 126.99231
       }
-    ];
+    },
+    "verification_metrics": {
+      "rating": 4.8,
+      "review_count": 565,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 2,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Golsu",
+        "one_line_summary": "Euljiro's modern pork-bone specialist — clear gamjatang broth you spice up with red paste, plus torch-seared grilled bones.",
+        "how_to_eat_tips": [
+          "Try the clear broth first, then add the red dadegi paste to make it spicy.",
+          "Order the bone-gui (grilled pork bones) and staff will torch-sear it at your table."
+        ],
+        "ordering_tip": "Staff-assisted ordering; the 2-person sets are the easiest picks."
+      },
+      "ja": {
+        "name": "コルス（カムジャタン・骨焼き）",
+        "one_line_summary": "乙支路の人気豚背骨料理店。澄んだカムジャタンスープに赤いタデギを溶かして辛さを調整し、直火の骨焼きも名物。",
+        "how_to_eat_tips": [
+          "まずは澄んだスープを味わい、赤いタデギを少しずつ溶かして辛さを出します。",
+          "看板の骨焼きはテーブルでスタッフがバーナーで炙ってくれます。"
+        ],
+        "ordering_tip": "スタッフ注文。2人前セットが選びやすいです。"
+      },
+      "zh-TW": {
+        "name": "Golsu 馬鈴薯排骨湯・烤豬骨",
+        "one_line_summary": "乙支路的人氣豬脊骨專門店：先喝清燉湯頭，再加辣醬調整辣度，還有桌邊炙燒的烤豬骨。",
+        "how_to_eat_tips": [
+          "先品嚐清爽湯頭，再依個人口味加入紅色辣醬。",
+          "招牌烤豬骨（뼈구이）上桌後由店員用噴槍炙燒。"
+        ],
+        "ordering_tip": "由店員協助點餐，雙人套餐最好選。"
+      },
+      "th": {
+        "name": "โกลซู (คัมจาทัง & ปิ้งกระดูกหมู)",
+        "one_line_summary": "ร้านกระดูกหมูยอดนิยมในอึลจีโร ซุปใสปรุงรสด้วยพริกแดงได้เอง พร้อมเมนูปิ้งกระดูกหมูย่างไฟฉาย",
+        "how_to_eat_tips": [
+          "ชิมน้ำซุปใสก่อน แล้วค่อยเติมพริกแดงทีละนิดเพื่อเพิ่มความเผ็ด",
+          "เมนูกระดูกหมูย่าง พนักงานจะใช้ไฟฉายย่างให้ที่โต๊ะ"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน เซ็ตสำหรับ 2 คนสั่งง่ายที่สุด"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_euljiro_001_01",
+        "name_ko": "골수 뼈구이 (2인분)",
+        "price_krw": 39900,
+        "localizations": {
+          "en": {
+            "name": "Golsu Grilled Pork Bones (for 2)",
+            "description": "Boiled pork spine bones glazed in house red sauce, torch-seared at the table."
+          },
+          "ja": {
+            "name": "コルス骨焼き（2人前）",
+            "description": "特製赤ダレを絡めた豚背骨を卓上でバーナー炙り。"
+          },
+          "zh-TW": {
+            "name": "招牌烤豬骨（2人份）",
+            "description": "特調紅醬裹上燉煮豬脊骨，桌邊炙燒香氣十足。"
+          },
+          "th": {
+            "name": "กระดูกหมูปิ้งโกลซู (2 คน)",
+            "description": "กระดูกหมูตุ๋นคลุกซอสแดงรสเด็ด ย่างไฟฉายที่โต๊ะ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_euljiro_001_02",
+        "name_ko": "골수 감자탕 (소·2인분)",
+        "price_krw": 28000,
+        "localizations": {
+          "en": {
+            "name": "Golsu Gamjatang (Small, for 2)",
+            "description": "Clear pork-bone and potato soup; add the red paste for a spicy finish."
+          },
+          "ja": {
+            "name": "コルス カムジャタン（小・2人前）",
+            "description": "澄んだ豚背骨とじゃがいものスープ。赤ダレで辛口に。"
+          },
+          "zh-TW": {
+            "name": "馬鈴薯排骨湯（小・2人份）",
+            "description": "清燉豬脊骨與馬鈴薯湯，加入辣醬風味更濃。"
+          },
+          "th": {
+            "name": "คัมจาทังโกลซู (เล็ก 2 คน)",
+            "description": "ซุปกระดูกหมูและมันฝรั่งแบบใส เติมพริกแดงให้เผ็ดขึ้น"
+          }
+        }
+      },
+      {
+        "menu_id": "m_euljiro_001_03",
+        "name_ko": "뼈해장국",
+        "price_krw": 11000,
+        "localizations": {
+          "en": {
+            "name": "Pork Bone Hangover Soup",
+            "description": "Single-serving rich pork-bone soup for a quick solo meal."
+          },
+          "ja": {
+            "name": "骨ヘジャングク",
+            "description": "1人前サイズの濃厚な豚背骨スープ。"
+          },
+          "zh-TW": {
+            "name": "豬骨醒酒湯",
+            "description": "一人份濃郁豬骨湯，適合單人用餐。"
+          },
+          "th": {
+            "name": "ซุปกระดูกหมูแก้แฮงค์",
+            "description": "ซุปกะดูกหมูเข้มข้นแบบถ้วยเดี่ยว ทานคนเดียวสะดวก"
+          }
+        }
+      },
+      {
+        "menu_id": "m_euljiro_001_04",
+        "name_ko": "뼈칼국수",
+        "price_krw": 12000,
+        "localizations": {
+          "en": {
+            "name": "Pork Bone Kalguksu",
+            "description": "Knife-cut noodles in the same deep pork-bone broth."
+          },
+          "ja": {
+            "name": "骨カルグクス",
+            "description": "濃厚な骨スープの手打ち麺。"
+          },
+          "zh-TW": {
+            "name": "豬骨刀切麵",
+            "description": "濃郁豬骨湯搭配手工刀切麵。"
+          },
+          "th": {
+            "name": "คัลกุกซูกระดูกหมู",
+            "description": "เส้นสดในน้ำซุปกระดูกหมูเข้มข้น"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_euljiro_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "대동옥",
+      "category_ko": "한우곰탕·수육전골",
+      "category": "stew",
+      "area_code": "euljiro",
+      "address_ko": "서울 중구 을지로12길 8 1층",
+      "coordinates": {
+        "lat": 37.56593,
+        "lng": 126.99106
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 330,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "qr"
+    },
+    "localizations": {
+      "en": {
+        "name": "Daedongok (Hanwoo Gomtang & Hot Pot)",
+        "one_line_summary": "Long-running Euljiro house serving clear Hanwoo beef broth, raw-beef bibimbap and bubbling tripe hot pots.",
+        "how_to_eat_tips": [
+          "Order the Hanwoo gomtang for a mild, comforting solo bowl.",
+          "The suyuk daechang jeongol is ideal for sharing — add kalguksu noodles at the end."
+        ],
+        "ordering_tip": "Scan the QR code on the table to order from the photo menu."
+      },
+      "ja": {
+        "name": "デドンオク（韓牛コムタン・スユク寄せ鍋）",
+        "one_line_summary": "乙支路の老舗。澄んだ韓牛コムタンやユッケビビンバ、ホルモン寄せ鍋が名物。",
+        "how_to_eat_tips": [
+          "韓牛コムタンは優しい味わいで一人でも食べやすい。",
+          "スユク・デチャン寄せ鍋はシェア向け。〆にカルグクスを追加。"
+        ],
+        "ordering_tip": "卓上のQRコードを読み取って写真付きメニューから注文。"
+      },
+      "zh-TW": {
+        "name": "大東屋 Daedongok（韓牛牛骨湯・白切肉鍋）",
+        "one_line_summary": "乙支路老字號，以清燉韓牛牛骨湯、生牛肉拌飯與牛腸白切肉鍋聞名。",
+        "how_to_eat_tips": [
+          "想一個人吃可點韓牛牛骨湯，湯頭清甜不辣。",
+          "白切肉牛腸鍋適合多人分享，最後可加刀切麵。"
+        ],
+        "ordering_tip": "掃描桌上的 QR 碼即可看圖點餐。"
+      },
+      "th": {
+        "name": "แดดองอ๊ก (ซุปกระดูกวัวฮันอู & หม้อไฟเนื้อต้ม)",
+        "one_line_summary": "ร้านเก่าแก่ย่านอึลจีโร ซุปกระดูกวัวฮันอูใส ยำเนื้อสดราดข้าว และหม้อไฟไส้ตุ๋น",
+        "how_to_eat_tips": [
+          "ซุปกระดูกวัวฮันอูรสอ่อนทานคนเดียวได้สบาย",
+          "หม้อไฟเนื้อต้มไส้วัวเหมาะกับหลายคน ปิดท้ายด้วยเส้นคัลกุกซู"
+        ],
+        "ordering_tip": "สแกน QR บนโต๊ะเพื่อดูรูปและสั่งอาหาร"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_euljiro_002_01",
+        "name_ko": "한우곰탕",
+        "price_krw": 14000,
+        "localizations": {
+          "en": {
+            "name": "Hanwoo Beef Bone Soup",
+            "description": "Clear, slow-simmered Korean beef broth with tender meat — mild and comforting."
+          },
+          "ja": {
+            "name": "韓牛コムタン",
+            "description": "韓牛をじっくり煮出した澄んだスープ。優しい味わい。"
+          },
+          "zh-TW": {
+            "name": "韓牛牛骨湯",
+            "description": "清燉韓牛大骨湯，湯頭清甜、牛肉軟嫩。"
+          },
+          "th": {
+            "name": "ซุปกระดูกวัวฮันอู",
+            "description": "น้ำซุปกระดูกวัวเกาหลีแบบใส เคี่ยวจนหอม อ่อนโยนต่อลิ้น"
+          }
+        }
+      },
+      {
+        "menu_id": "m_euljiro_002_02",
+        "name_ko": "한우육회비빔밥",
+        "price_krw": 16000,
+        "localizations": {
+          "en": {
+            "name": "Hanwoo Raw Beef Bibimbap",
+            "description": "Fresh seasoned raw Hanwoo beef over rice with vegetables and sesame oil."
+          },
+          "ja": {
+            "name": "韓牛ユッケビビンバ",
+            "description": "新鮮な韓牛ユッケを野菜と混ぜて楽しむビビンバ。"
+          },
+          "zh-TW": {
+            "name": "韓牛生牛肉拌飯",
+            "description": "新鮮韓牛生牛肉搭配蔬菜與麻油拌飯。"
+          },
+          "th": {
+            "name": "ข้าวยำเนื้อสดฮันอู",
+            "description": "เนื้อวัวสดปรุงรสคลุกกับข้าว ผัก และน้ำมันงา"
+          }
+        }
+      },
+      {
+        "menu_id": "m_euljiro_002_03",
+        "name_ko": "한우 수육 대창 전골 (소)",
+        "price_krw": 63000,
+        "localizations": {
+          "en": {
+            "name": "Hanwoo Boiled Beef & Tripe Hot Pot (Small)",
+            "description": "Gently boiled Hanwoo beef and beef tripe with chives and mushrooms in savory broth."
+          },
+          "ja": {
+            "name": "韓牛スユク・デチャン寄せ鍋（小）",
+            "description": "茹でた韓牛と牛ホルモン、ニラとキノコの旨辛鍋。"
+          },
+          "zh-TW": {
+            "name": "韓牛白切肉牛腸鍋（小）",
+            "description": "燉煮韓牛與牛大腸，加韭菜、白菜與蕈菇的鮮美鍋物。"
+          },
+          "th": {
+            "name": "หม้อไฟเนื้อต้มและไส้วัวฮันอู (เล็ก)",
+            "description": "เนื้อวัวต้มและไส้วัวกับกุยช่ายและเห็ดในน้ำซุปร้อน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_euljiro_002_04",
+        "name_ko": "부추 스지 꼬리찜 (소)",
+        "price_krw": 58000,
+        "localizations": {
+          "en": {
+            "name": "Braised Beef Tendon & Oxtail with Chives (Small)",
+            "description": "Rich braised oxtail and tendon stewed with garlic chives."
+          },
+          "ja": {
+            "name": "ニラ牛スジ・テール煮込み（小）",
+            "description": "牛すじとテールをニラとじっくり煮込んだ濃厚料理。"
+          },
+          "zh-TW": {
+            "name": "韭菜牛筋牛尾鍋（小）",
+            "description": "牛尾與牛筋以韭菜慢火燉煮，膠質濃郁。"
+          },
+          "th": {
+            "name": "เนื้อเท้าและหางวัวตุ๋นใบกุยช่าย (เล็ก)",
+            "description": "หางวัวและเอ็นวัวตุ๋นกับกุยช่ายจนเปื่อยนุ่ม"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_euljiro_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "숙성도 을지로점",
+      "category_ko": "숙성 삼겹살",
+      "category": "bbq",
+      "area_code": "euljiro",
+      "address_ko": "서울 중구 삼일대로10길 36 2층",
+      "coordinates": {
+        "lat": 37.5656,
+        "lng": 126.98937
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 939,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "tablet"
+    },
+    "localizations": {
+      "en": {
+        "name": "Sukseongdo Euljiro (Aged Pork Belly)",
+        "one_line_summary": "Jeju-style dry-aged pork belly specialist; staff grill the 960-hour aged cuts for you near Euljiro 3-ga.",
+        "how_to_eat_tips": [
+          "Let staff grill the meat — it is served at the perfect doneness.",
+          "Finish with the galchi-sokjeot fried rice or dongchimi cold noodles."
+        ],
+        "ordering_tip": "Order by table tablet; each portion is 180g."
+      },
+      "ja": {
+        "name": "熟成道（スクソンド）乙支路店",
+        "one_line_summary": "済州発の熟成豚サムギョプサル専門店。スタッフが肉を焼いてくれる。",
+        "how_to_eat_tips": [
+          "肉はスタッフが最適な焼き加減に仕上げてくれます。",
+          "〆にカラシ漬け炒飯や同子美冷麺がおすすめ。"
+        ],
+        "ordering_tip": "卓上タブレットで注文。1人前180g単位。"
+      },
+      "zh-TW": {
+        "name": "熟成道 乙支路店（熟成五花肉）",
+        "one_line_summary": "源自濟州的熟成豬五花專門店，由店員代烤乾式熟成肉品。",
+        "how_to_eat_tips": [
+          "讓店員代烤，熟度剛剛好。",
+          "最後可加點帶魚醬炒飯或蘿蔔冷麵。"
+        ],
+        "ordering_tip": "使用桌邊平板點餐，每份 180g。"
+      },
+      "th": {
+        "name": "ซุกซองโด สาขาอึลจีโร (หมูสามชั้นบ่ม)",
+        "one_line_summary": "ร้านหมูสามชั้นบ่มสไตล์เชจู พนักงานย่างเนื้อให้ถึงโต๊ะ ใกล้สถานีอึลจีโรซัมกาอึล",
+        "how_to_eat_tips": [
+          "ให้พนักงานย่างให้ จะได้ความสุกกำลังดี",
+          "ปิดท้ายด้วยข้าวผัดปลากาลชิหรือบะหมี่เย็นดงชิมิ"
+        ],
+        "ordering_tip": "สั่งผ่านแท็บเล็ตบนโต๊ะ ปริมาณต่อที่ 180 กรัม"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_euljiro_003_01",
+        "name_ko": "960 숙성 뼈등심 (350g)",
+        "price_krw": 39000,
+        "localizations": {
+          "en": {
+            "name": "960-Hour Aged Bone-In Pork Loin (350g)",
+            "description": "Deeply aged pork loin attached to the rib, juicy and crisp-edged."
+          },
+          "ja": {
+            "name": "960時間熟成 骨付きロース（350g）",
+            "description": "960時間熟成させた骨付き豚ロース。ジューシーで香ばしい。"
+          },
+          "zh-TW": {
+            "name": "960小時熟成帶骨里肌（350g）",
+            "description": "熟成 960 小時的帶骨豬里肌，多汁且邊緣酥香。"
+          },
+          "th": {
+            "name": "หมูสันนอกติดกระดูกบ่ม 960 ชั่วโมง (350 กรัม)",
+            "description": "หมูสันนอกติดซี่โครงบ่ม 960 ชั่วโมง ฉ่ำและกรอบขอบ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_euljiro_003_02",
+        "name_ko": "720 숙성 삼겹살 (180g)",
+        "price_krw": 23000,
+        "localizations": {
+          "en": {
+            "name": "720-Hour Aged Pork Belly (180g)",
+            "description": "Firm, nutty aged belly that grills to a clean, crispy finish."
+          },
+          "ja": {
+            "name": "720時間熟成サムギョプサル（180g）",
+            "description": "720時間熟成の香ばしく歯ごたえのある豚バラ。"
+          },
+          "zh-TW": {
+            "name": "720小時熟成五花肉（180g）",
+            "description": "熟成 720 小時的五花肉，口感扎實、香氣濃郁。"
+          },
+          "th": {
+            "name": "หมูสามชั้นบ่ม 720 ชั่วโมง (180 กรัม)",
+            "description": "หมูสามชั้นบ่ม 720 ชั่วโมง เนื้อแน่น หอมมัน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_euljiro_003_03",
+        "name_ko": "갈치속젓 볶음밥",
+        "price_krw": 8000,
+        "localizations": {
+          "en": {
+            "name": "Galchi-Sokjeot Fried Rice",
+            "description": "Savory fried rice with salted hairtail innards and flying-fish roe."
+          },
+          "ja": {
+            "name": "太刀魚の内臓塩辛炒飯",
+            "description": "太刀魚の塩辛ととびこを使った旨味たっぷりの炒飯。"
+          },
+          "zh-TW": {
+            "name": "帶魚內臟醬炒飯",
+            "description": "白帶魚內臟鹽醬與飛魚卵拌炒的鹹香炒飯。"
+          },
+          "th": {
+            "name": "ข้าวผัดซอสไส้ปลาดาบ",
+            "description": "ข้าวผัดรสเค็มหอมกับไส้ปลาดาบดองและไข่ปลาบิน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_euljiro_003_04",
+        "name_ko": "시원한 동치미 열무냉면",
+        "price_krw": 9000,
+        "localizations": {
+          "en": {
+            "name": "Chilled Dongchimi Radish Noodles",
+            "description": "Cold noodles in tangy radish-water kimchi broth."
+          },
+          "ja": {
+            "name": "冷たい同子美・大根若菜冷麺",
+            "description": "さっぱりした大根水キムチの冷麺。"
+          },
+          "zh-TW": {
+            "name": "蘿蔔水泡菜冷麵",
+            "description": "以蘿蔔水泡菜湯頭製作的清爽冷麵。"
+          },
+          "th": {
+            "name": "บะหมี่เย็นดงชิมิ",
+            "description": "บะหมี่เย็นในน้ำซุปหัวไชเท้าดองเปรี้ยวหวาน"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_seongsu_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "이태리국시 성수",
+      "category_ko": "퓨전 파스타",
+      "category": "fusion",
+      "area_code": "seongsu",
+      "address_ko": "서울 성동구 왕십리로8길 18-1 3층",
+      "coordinates": {
+        "lat": 37.54605,
+        "lng": 127.04671
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 3601,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "tablet"
+    },
+    "localizations": {
+      "en": {
+        "name": "Italy Guksi Seongsu",
+        "one_line_summary": "Korean-Italian pasta bar where Korean ingredients like charcoal-grilled tripe meet stone-pot pasta.",
+        "how_to_eat_tips": [
+          "Mix the tripe pasta well and scrape the crispy rice at the bottom of the stone pot.",
+          "Lunch specials (Mon/Wed/Fri) are much cheaper."
+        ],
+        "ordering_tip": "Order from the table tablet; popular items can sell out late."
+      },
+      "ja": {
+        "name": "イタリーグクス 聖水",
+        "one_line_summary": "韓国食材を使った韓国風パスタの名店。炭火ホルモンの石焼きパスタが看板。",
+        "how_to_eat_tips": [
+          "石鍋パスタは底のぱりぱり部分まで混ぜて。",
+          "平日ランチ限定メニューはお得。"
+        ],
+        "ordering_tip": "卓上タブレットで注文。人気メニューは売り切れ注意。"
+      },
+      "zh-TW": {
+        "name": "義大利國數 聖水（韓義融合麵）",
+        "one_line_summary": "以韓式食材結合義大利麵的創意餐廳，石鍋烤牛腸義大利麵是招牌。",
+        "how_to_eat_tips": [
+          "石鍋義大利麵記得拌到鍋底焦香處。",
+          "平日午間限定餐點更划算。"
+        ],
+        "ordering_tip": "桌邊平板點餐，熱門品項容易售完。"
+      },
+      "th": {
+        "name": "Italy Guksi ซองซู",
+        "one_line_summary": "ร้านพาสต้าฟิวชันเกาหลี-อิตาลี วัตถุดิบเกาหลีอย่างไส้วัวย่างถ่านผสมพาสต้าในหม้อหิน",
+        "how_to_eat_tips": [
+          "คนพาสต้าด้านล่างให้เข้ากับข้าวกรอบติดหม้อหิน",
+          "เมนูมื้อกลางวันวันจันทร์/พุธ/ศุกร์ราคาถูกกว่า"
+        ],
+        "ordering_tip": "สั่งผ่านแท็บเล็ตบนโต๊ะ เมนูยอดนิยมอาจหมดก่อน"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_seongsu_001_01",
+        "name_ko": "숯불대창돌솥파스타",
+        "price_krw": 26500,
+        "localizations": {
+          "en": {
+            "name": "Charcoal Grilled Tripe Stone-Pot Pasta",
+            "description": "Signature: charcoal-grilled beef tripe, grilled green onion and spicy oil pasta kept hot in a stone pot."
+          },
+          "ja": {
+            "name": "炭火ホルモン石焼きパスタ",
+            "description": "炭火で焼いた大腸とネギ、ピリ辛オイルパスタを石鍋で。"
+          },
+          "zh-TW": {
+            "name": "炭烤牛大腸石鍋義大利麵",
+            "description": "炭火烤牛大腸搭配烤蔥與微辣油醋義大利麵，石鍋保溫。"
+          },
+          "th": {
+            "name": "พาสต้าหม้อหินไส้วัวย่างถ่าน",
+            "description": "ไส้วัวย่างถ่าน ต้นหอมย่าง และพาสต้าน้ำมันเผ็ดเล็กน้อยในหม้อหิน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_seongsu_001_02",
+        "name_ko": "바질해산물국물파스타",
+        "price_krw": 27000,
+        "localizations": {
+          "en": {
+            "name": "Basil Seafood Broth Pasta",
+            "description": "Basil pesto mixed with a clear, savory seafood and clam broth — a comforting hangover-style pasta."
+          },
+          "ja": {
+            "name": "バジル海鮮出汁パスタ",
+            "description": "バジルペーストと貝の出汁が効いたあっさりスープパスタ。"
+          },
+          "zh-TW": {
+            "name": "羅勒海鮮湯義大利麵",
+            "description": "羅勒青醬融入清爽海鮮蛤蜊高湯。"
+          },
+          "th": {
+            "name": "พาสต้าน้ำซุปซีฟู้ดเพสโต้โหระพา",
+            "description": "เพสโต้โหระพาในน้ำซุปซีฟู้ดและหอยลายรสกลมกล่อม"
+          }
+        }
+      },
+      {
+        "menu_id": "m_seongsu_001_03",
+        "name_ko": "숯불불고기쌈피자",
+        "price_krw": 25000,
+        "localizations": {
+          "en": {
+            "name": "Charcoal Bulgogi Wrap Pizza",
+            "description": "Thin crisp pizza topped with charcoal bulgogi and bocconcini, meant to be wrapped and eaten."
+          },
+          "ja": {
+            "name": "炭火プルコギ包みピザ",
+            "description": "薄焼き生地に炭火プルコギとモッツァレラをのせ包んで食べる。"
+          },
+          "zh-TW": {
+            "name": "炭烤牛五花包捲披薩",
+            "description": "薄脆餅皮鋪上炭烤牛五花與莫札瑞拉，像包生菜一樣捲著吃。"
+          },
+          "th": {
+            "name": "พิซซ่าห่อเนื้อบูลโกกิย่างถ่าน",
+            "description": "พิซซ่าแป้งบางกรอบหน้าเนื้อบูลโกกิย่างถ่านและชีสบอคโคนี ห่อทาน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_seongsu_001_04",
+        "name_ko": "반계마늘돌솥리조토",
+        "price_krw": 23500,
+        "localizations": {
+          "en": {
+            "name": "Sous-Vide Chicken Garlic Stone-Pot Risotto",
+            "description": "Charcoal-grilled sous-vide chicken thigh over creamy garlic risotto."
+          },
+          "ja": {
+            "name": "鶏モモ炭焼きガーリック石鍋リゾット",
+            "description": "炭火焼きの低温調理鶏とクリーミーなガーリックリゾット。"
+          },
+          "zh-TW": {
+            "name": "烤雞蒜香石鍋燉飯",
+            "description": "炭烤舒肥雞腿搭配濃郁蒜香燉飯。"
+          },
+          "th": {
+            "name": "รีซอตโต้หม้อหินกระเทียมไก่ซูวี",
+            "description": "เนื้อไก่ซูวีย่างถ่านบนรีซอตโต้ซอสครีมกระเทียม"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_seongsu_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "사위식당 성수",
+      "category_ko": "낙곱새 (부산식 전골)",
+      "category": "seafood",
+      "area_code": "seongsu",
+      "address_ko": "서울 성동구 연무장5길 9-16 블루스톤타워 지하 1층 B102호",
+      "coordinates": {
+        "lat": 37.54441,
+        "lng": 127.05263
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.8,
+      "review_count": 892,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 2,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Sawi Sikdang Seongsu",
+        "one_line_summary": "Busan-style nakgopsae — octopus, beef tripe and shrimp simmered in a sweet-spicy sauce, served with crab-leg fries.",
+        "how_to_eat_tips": [
+          "Ask to lower the spice if you are sensitive; the sauce is quite fiery.",
+          "Add ramyeon or udon noodles to the leftover sauce at the end."
+        ],
+        "ordering_tip": "Staff order; individual portions sizzle at 13,000 won."
+      },
+      "ja": {
+        "name": "サウィ食堂 聖水",
+        "one_line_summary": "プサン名物ナッコプセ（タコ・牛ホルモン・エビの辛味炒め煮）の人気店。",
+        "how_to_eat_tips": [
+          "辛さが強いので苦手なら注文時に相談を。",
+          "最後にラーメンやうどんの麺を追加して。"
+        ],
+        "ordering_tip": "スタッフ注文。1人前13,000ウォンから。"
+      },
+      "zh-TW": {
+        "name": "舍威食堂 聖水（釜山辣炒章魚腸蝦）",
+        "one_line_summary": "釜山名物 낙곱새：章魚、牛腸、蝦仁以甜辣醬拌煮，附蟹腳酥。",
+        "how_to_eat_tips": [
+          "醬汁偏辣，怕辣可先請店家調整。",
+          "最後可加泡麵或烏龍麵吸飽湯汁。"
+        ],
+        "ordering_tip": "由店員點餐，一人份 13,000 韓元起。"
+      },
+      "th": {
+        "name": "ซาวีชิกดัง ซองซู",
+        "one_line_summary": "ร้านนัคกบแซสไตล์ปูซาน ปลาหมึกยักษ์ ไส้วัว และกุ้งผัดซอสหวานเผ็ด เสิร์ฟพร้อมขาปูทอด",
+        "how_to_eat_tips": [
+          "ซอสค่อนข้างเผ็ด ถ้าไม่ชอบเผ็ดให้แจ้งตอนสั่ง",
+          "ปิดท้ายด้วยบะหมี่รามยอนหรืออุด้งในซอสที่เหลือ"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน ราคาต่อคนเริ่ม 13,000 วอน"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_seongsu_002_01",
+        "name_ko": "낙곱새",
+        "price_krw": 13000,
+        "localizations": {
+          "en": {
+            "name": "Nakgopsae (Octopus, Tripe & Shrimp)",
+            "description": "Busan-style spicy stir-fry stew of baby octopus, beef tripe and shrimp."
+          },
+          "ja": {
+            "name": "ナッコプセ",
+            "description": "タコ、牛ホルモン、エビのぷりぷり食感と旨辛ダレのプサン名物。"
+          },
+          "zh-TW": {
+            "name": "辣炒章魚腸蝦（낙곱새）",
+            "description": "章魚、牛大腸與蝦仁以特調甜辣醬拌炒。"
+          },
+          "th": {
+            "name": "นัคกบแซ",
+            "description": "ปลาหมึก ไส้วัว และกุ้งผัดซอสเผ็ดหวานสไตล์ปูซาน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_seongsu_002_02",
+        "name_ko": "한우대창덮밥",
+        "price_krw": 11000,
+        "localizations": {
+          "en": {
+            "name": "Hanwoo Tripe Rice Bowl",
+            "description": "Grilled Hanwoo beef tripe glazed in house sauce over rice."
+          },
+          "ja": {
+            "name": "韓牛大腸丼",
+            "description": "特製ダレで焼いた韓牛ホルモン丼。"
+          },
+          "zh-TW": {
+            "name": "韓牛牛大腸蓋飯",
+            "description": "特調醬汁烤韓牛大腸蓋飯。"
+          },
+          "th": {
+            "name": "ข้าวหน้าไส้วัวฮันอู",
+            "description": "ไส้วัวฮันอูย่างซอสสูตรพิเศษราดข้าว"
+          }
+        }
+      },
+      {
+        "menu_id": "m_seongsu_002_03",
+        "name_ko": "대게다릿살 튀김 (5pcs)",
+        "price_krw": 7000,
+        "localizations": {
+          "en": {
+            "name": "Fried Snow-Crab Leg Meat (5 pcs)",
+            "description": "Sweet crab leg meat in a crisp panko crust."
+          },
+          "ja": {
+            "name": "ズワイガニ脚の天ぷら（5本）",
+            "description": "甘いカニ脚肉をサクッと揚げた一品。"
+          },
+          "zh-TW": {
+            "name": "酥炸雪蟹腳（5支）",
+            "description": "鮮甜雪蟹腳裹麵包粉酥炸。"
+          },
+          "th": {
+            "name": "ขาปูหิมะชุบแป้งทอด (5 ชิ้น)",
+            "description": "เนื้อขาปูหิมะหวานชุบเกล็ดขนมปังทอดกรอบ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_seongsu_002_04",
+        "name_ko": "동래부추전",
+        "price_krw": 15000,
+        "localizations": {
+          "en": {
+            "name": "Dongnae Chive Pancake",
+            "description": "Busan-style chive pancake served with house vinegar soy sauce."
+          },
+          "ja": {
+            "name": "東莱ニラチヂミ",
+            "description": "プサン風ニラチヂミ。自家製酢醤油で。"
+          },
+          "zh-TW": {
+            "name": "東萊韭菜煎餅",
+            "description": "釜山風韭菜煎餅，沾自製醋醬油。"
+          },
+          "th": {
+            "name": "แพนเค้กกุยช่ายทงแน",
+            "description": "แพนเค้กกุยช่ายสไตล์ปูซาน เสิร์ฟกับน้ำส้มสายชูซีอิ๊ว"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_seongsu_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "홍익돈까스 성수직영점",
+      "category_ko": "돈까스",
+      "category": "fried",
+      "area_code": "seongsu",
+      "address_ko": "서울 성동구 상원1길 12 1층",
+      "coordinates": {
+        "lat": 37.54499,
+        "lng": 127.04903
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 591,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Hongik Donkatsu Seongsu",
+        "one_line_summary": "Huge, palm-sized crispy pork cutlets with a retro Korean-Western set option, steps from Ttukseom Station.",
+        "how_to_eat_tips": [
+          "Try a bite with salt first, then add the tangy katsu sauce.",
+          "The Gyeongyang-style sets pair a cutlet with mini udon — great value."
+        ],
+        "ordering_tip": "Order at the counter or table; side dishes and water are self-serve."
+      },
+      "ja": {
+        "name": "弘益とんかつ 聖水直営店",
+        "one_line_summary": "手のひらより大きいサクサクのロースカツが名物。レトロな韓国洋食セットも人気。",
+        "how_to_eat_tips": [
+          "まずは塩で肉の旨みを、次にソースで。",
+          "ミニうどんが付くセットはお得。"
+        ],
+        "ordering_tip": "カウンターまたは席で注文。惣菜と水はセルフ。"
+      },
+      "zh-TW": {
+        "name": "弘益豬排 聖水直營店",
+        "one_line_summary": "比手掌還大的酥炸豬排，還有復古韓式洋食套餐，鄰近纛島站。",
+        "how_to_eat_tips": [
+          "先沾鹽品嚐肉香，再淋豬排醬。",
+          "附迷你烏龍麵的套餐很划算。"
+        ],
+        "ordering_tip": "櫃檯或桌邊點餐，小菜與水自取。"
+      },
+      "th": {
+        "name": "ฮงอีกทงคัตสึ ซองซู",
+        "one_line_summary": "หมูทงคัตสึชิ้นใหญ่เท่าฝ่ามือ กรอบนอกนุ่มใน พร้อมเซ็ตสไตล์เกาหลี-ตะวันตกราคาคุ้ม",
+        "how_to_eat_tips": [
+          "ชิมเกลือก่อนแล้วค่อยราดซอสทงคัตสึ",
+          "เซ็ตคย็องยังซิกมาพร้อมอุด้งจานเล็ก คุ้มมาก"
+        ],
+        "ordering_tip": "สั่งที่เคาน์เตอร์หรือโต๊ะ อาหารเคียงและน้ำบริการตัวเอง"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_seongsu_003_01",
+        "name_ko": "홍익돈까스",
+        "price_krw": 14000,
+        "localizations": {
+          "en": {
+            "name": "Hongik Pork Loin Katsu",
+            "description": "Two-palm-sized crispy breaded pork loin with rice, salad and soup."
+          },
+          "ja": {
+            "name": "弘益ロースかつ",
+            "description": "手のひら2つ分の大きなサクサクロースかつ。"
+          },
+          "zh-TW": {
+            "name": "弘益里肌豬排",
+            "description": "足足兩個手掌大的酥炸里肌豬排，附飯、沙拉與湯。"
+          },
+          "th": {
+            "name": "หมูสันนอกทอดฮงอีก",
+            "description": "หมูสันนอกชุบเกล็ดขนมปังทอดชิ้นใหญ่ เสิร์ฟกับข้าว สลัด และซุป"
+          }
+        }
+      },
+      {
+        "menu_id": "m_seongsu_003_02",
+        "name_ko": "특등심까스",
+        "price_krw": 14000,
+        "localizations": {
+          "en": {
+            "name": "Premium Loin Katsu",
+            "description": "Thick-cut tender pork loin with a crisp golden crust."
+          },
+          "ja": {
+            "name": "特選ロースかつ",
+            "description": "厚切りで柔らかいロース肉。"
+          },
+          "zh-TW": {
+            "name": "特選里肌豬排",
+            "description": "厚切軟嫩里肌肉，外皮金黃酥脆。"
+          },
+          "th": {
+            "name": "หมูสันนอกพรีเมียม",
+            "description": "หมูสันนอกหนานุ่ม ชุบแป้งทอดสีทองกรอบ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_seongsu_003_03",
+        "name_ko": "치즈까스",
+        "price_krw": 13000,
+        "localizations": {
+          "en": {
+            "name": "Cheese Katsu",
+            "description": "Pork cutlet stuffed with generous mozzarella."
+          },
+          "ja": {
+            "name": "チーズかつ",
+            "description": "モッツァレラチーズがたっぷり入ったかつ。"
+          },
+          "zh-TW": {
+            "name": "起司豬排",
+            "description": "里肌肉裹入大量莫札瑞拉起司。"
+          },
+          "th": {
+            "name": "หมูทอดไส้ชีส",
+            "description": "หมูชุบเกล็ดขนมปังไส้โมซซาเรลล่าชีสยืด"
+          }
+        }
+      },
+      {
+        "menu_id": "m_seongsu_003_04",
+        "name_ko": "볶음짬뽕",
+        "price_krw": 13000,
+        "localizations": {
+          "en": {
+            "name": "Stir-Fried Jjamppong",
+            "description": "Spicy stir-fried seafood noodles with a deep wok-fire flavor."
+          },
+          "ja": {
+            "name": "焼きチャンポン",
+            "description": "海鮮の旨味と香ばしい辛味が効いた焼き麺。"
+          },
+          "zh-TW": {
+            "name": "炒碼麵（炒海鮮麵）",
+            "description": "香辣海鮮炒麵，鍋氣十足。"
+          },
+          "th": {
+            "name": "จัมปงผัด",
+            "description": "บะหมี่ผัดซีฟู้ดรสเผ็ดหอมกลิ่นกระทะ"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_myeongdong_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "효담칼국수 닭한마리 명동본점",
+      "category_ko": "닭한마리·칼국수",
+      "category": "chicken",
+      "area_code": "myeongdong",
+      "address_ko": "서울 중구 명동3길 12 B1층",
+      "coordinates": {
+        "lat": 37.56423,
+        "lng": 126.98353
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 1133,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Hyodam Kalguksu & Dakhanmari Myeongdong",
+        "one_line_summary": "Hearty chicken hot pot simmered in clear broth, finished with hand-cut noodles — a Myeongdong comfort-food staple.",
+        "how_to_eat_tips": [
+          "Let the chicken cook, dip it in the spicy soy-vinegar sauce, then add noodles at the end.",
+          "The half-chicken kalguksu is the ideal solo portion."
+        ],
+        "ordering_tip": "Staff order; say dak han mari 2-in for the two-person pot."
+      },
+      "ja": {
+        "name": "ヒョダム・カルグクス タッカンマリ 明洞本店",
+        "one_line_summary": "澄んだスープで鶏一羽を煮込む名物タッカンマリと手打ち麺の店。",
+        "how_to_eat_tips": [
+          "鶏はスパイシーな酢醤油ダレにつけて。〆に麺をどうぞ。",
+          "半羽タッカンマリのカルグクスがおひとりさま向け。"
+        ],
+        "ordering_tip": "スタッフ注文。「ダッカンマリ 2インブン」で2人前。"
+      },
+      "zh-TW": {
+        "name": "孝談刀切麵 一隻雞 明洞本店",
+        "one_line_summary": "明洞人氣一隻雞名店，清湯慢煮全雞，最後加入手工刀切麵。",
+        "how_to_eat_tips": [
+          "雞肉煮熟後沾辣醋醬油吃，最後再放麵條。",
+          "半隻雞刀切麵最適合一人享用。"
+        ],
+        "ordering_tip": "向店員點餐，說「닭한마리 2인」即雙人份。"
+      },
+      "th": {
+        "name": "ฮโยดัมคัลกุกซู ทักฮันมารี เมียงดง",
+        "one_line_summary": "หม้อไก่ตุ๋นทั้งตัวน้ำซุปใสร้อนๆ ปิดท้ายด้วยเส้นคัลกุกซูสด ใจกลางเมียงดง",
+        "how_to_eat_tips": [
+          "ต้มไก่จนสุก จิ้มน้ำจิ้มซีอิ๊วน้ำส้มสายชูรสเผ็ด แล้วค่อยใส่เส้นทีหลัง",
+          "เมนูไก่ครึ่งตัวคัลกุกซูเหมาะกับคนเดียว"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน บอก ทักฮันมารี 2 อิน สำหรับหม้อ 2 คน"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_myeongdong_001_01",
+        "name_ko": "닭반마리 칼국수",
+        "price_krw": 13000,
+        "localizations": {
+          "en": {
+            "name": "Half-Chicken Kalguksu (Solo)",
+            "description": "Half a chicken in clear broth with chewy hand-cut noodles — perfect for one."
+          },
+          "ja": {
+            "name": "半羽タッカンマリ カルグクス",
+            "description": "半羽の鶏と手打ち麺の澄んだスープ。一人にぴったり。"
+          },
+          "zh-TW": {
+            "name": "半隻雞刀切麵",
+            "description": "半隻雞清湯搭配Q彈手工刀切麵，一人份剛剛好。"
+          },
+          "th": {
+            "name": "ไก่ครึ่งตัวคัลกุกซู (1 คน)",
+            "description": "ไก่ครึ่งตัวในน้ำซุปใสกับเส้นสดหนึบ เหมาะกับคนเดียว"
+          }
+        }
+      },
+      {
+        "menu_id": "m_myeongdong_001_02",
+        "name_ko": "닭한마리 (2인)",
+        "price_krw": 30000,
+        "localizations": {
+          "en": {
+            "name": "Dakhanmari Whole Chicken Pot (for 2)",
+            "description": "Whole chicken simmered with potatoes, rice cakes and green onion in a mild clear broth."
+          },
+          "ja": {
+            "name": "タッカンマリ（2人前）",
+            "description": "鶏一羽をじゃがいも、餅、ネギと澄んだスープで。"
+          },
+          "zh-TW": {
+            "name": "一隻雞（2人份）",
+            "description": "全雞與馬鈴薯、年糕、蔥段清燉。"
+          },
+          "th": {
+            "name": "ทักฮันมารีทั้งตัว (2 คน)",
+            "description": "ไก่ทั้งตัวต้มกับมันฝรั่ง ต๊อก และต้นหอมในน้ำซุปใส"
+          }
+        }
+      },
+      {
+        "menu_id": "m_myeongdong_001_03",
+        "name_ko": "감자전",
+        "price_krw": 18000,
+        "localizations": {
+          "en": {
+            "name": "Potato Pancake",
+            "description": "Golden pan-fried grated potato pancake, crisp outside and chewy inside."
+          },
+          "ja": {
+            "name": "じゃがいもチヂミ",
+            "description": "外はカリッと中はもちもちのじゃがいもチヂミ。"
+          },
+          "zh-TW": {
+            "name": "馬鈴薯煎餅",
+            "description": "金黃酥脆、內裡軟糯的馬鈴薯煎餅。"
+          },
+          "th": {
+            "name": "แพนเค้กมันฝรั่ง",
+            "description": "แพนเค้กมันฝรั่งทอดกรอบนอกนุ่มใน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_myeongdong_001_04",
+        "name_ko": "효담 만두",
+        "price_krw": 10000,
+        "localizations": {
+          "en": {
+            "name": "Hyodam Dumplings",
+            "description": "Handmade Korean dumplings with pork and vegetables."
+          },
+          "ja": {
+            "name": "ヒョダム饅頭（マンドゥ）",
+            "description": "豚肉と野菜の手作り餃子。"
+          },
+          "zh-TW": {
+            "name": "孝談手工餃子",
+            "description": "豬肉蔬菜手工韓式餃子。"
+          },
+          "th": {
+            "name": "เกี๊ยวฮโยดัม",
+            "description": "เกี๊ยวเกาหลีทำมือไส้หมูและผัก"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_myeongdong_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "백옥 명동",
+      "category_ko": "돼지곰탕",
+      "category": "stew",
+      "area_code": "myeongdong",
+      "address_ko": "서울 중구 명동8길 8-23 지하1층, 1층",
+      "coordinates": {
+        "lat": 37.56288,
+        "lng": 126.98401
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.8,
+      "review_count": 773,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Baekok Myeongdong (Pork Gomtang)",
+        "one_line_summary": "Milky pork-bone soup specialist in Myeongdong with spicy yeolgam-tang and medicinal yakgam-tang variations.",
+        "how_to_eat_tips": [
+          "Start with the milky pork gomtang and add the cabbage dumplings on the side.",
+          "Choose yeolgam-tang if you want a spicy kick."
+        ],
+        "ordering_tip": "Staff order; sizes are medium or large."
+      },
+      "ja": {
+        "name": "ペグク（白玉）明洞 豚コムタン",
+        "one_line_summary": "明洞の豚骨スープ専門店。辛口の「熱コムタン」や薬膳「薬コムタン」も人気。",
+        "how_to_eat_tips": [
+          "まずはまろやかな豚コムタンから。白菜饅頭を添えて。",
+          "辛いのが好みなら「熱コムタン」を。"
+        ],
+        "ordering_tip": "スタッフ注文。サイズは中・大。"
+      },
+      "zh-TW": {
+        "name": "白玉 明洞 豬骨湯",
+        "one_line_summary": "明洞的豬骨湯專門店，另有辣味「熱骨湯」與藥膳「藥骨湯」。",
+        "how_to_eat_tips": [
+          "先嚐原味濃白豬骨湯，可搭配白菜餃子。",
+          "想吃辣可選熱骨湯。"
+        ],
+        "ordering_tip": "向店員點餐，份量分中、大。"
+      },
+      "th": {
+        "name": "แพกอก เมียงดง (ซุปกระดูกหมู)",
+        "one_line_summary": "ร้านซุปกระดูกหมูน้ำซุปสีขาวข้นใจกลางเมียงดง มีทั้งรสเผ็ดและสูตรสมุนไพร",
+        "how_to_eat_tips": [
+          "เริ่มจากซุปกระดูกหมูรสนุ่มกลมกล่อม เสิร์ฟคู่เกี๊ยวกะหล่ำปลี",
+          "ชอบเผ็ดเลือกเย็ลกอมทัง"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน มีขนาดกลางและใหญ่"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_myeongdong_002_01",
+        "name_ko": "돼지곰탕 (중)",
+        "price_krw": 11000,
+        "localizations": {
+          "en": {
+            "name": "Pork Gomtang (Medium)",
+            "description": "Rich milky broth from domestic pork shoulder with tender meat."
+          },
+          "ja": {
+            "name": "豚コムタン（中）",
+            "description": "国産豚の肩肉から取った白く濃厚なスープ。"
+          },
+          "zh-TW": {
+            "name": "豬骨湯（中）",
+            "description": "以國產豬前腿肉熬煮的濃白湯頭。"
+          },
+          "th": {
+            "name": "ซุปกระดูกหมู (กลาง)",
+            "description": "น้ำซุปกระดูกหมูสีขาวข้นจากเนื้อหมูหน้าแข้งเกาหลี"
+          }
+        }
+      },
+      {
+        "menu_id": "m_myeongdong_002_02",
+        "name_ko": "열곰탕 (중)",
+        "price_krw": 12000,
+        "localizations": {
+          "en": {
+            "name": "Spicy Pork Gomtang (Medium)",
+            "description": "Pork gomtang spiked with spicy green chili seasoning."
+          },
+          "ja": {
+            "name": "辛口豚コムタン（中）",
+            "description": "青唐辛子の辛味を効かせた豚コムタン。"
+          },
+          "zh-TW": {
+            "name": "辣味豬骨湯（中）",
+            "description": "加入青辣椒辣醬的濃郁豬骨湯。"
+          },
+          "th": {
+            "name": "ซุปกระดูกหมูรสเผ็ด (กลาง)",
+            "description": "ซุปกระดูกหมูน้ำข้นปรุงรสเผ็ดด้วยพริกเขียว"
+          }
+        }
+      },
+      {
+        "menu_id": "m_myeongdong_002_03",
+        "name_ko": "약곰탕 (중)",
+        "price_krw": 14000,
+        "localizations": {
+          "en": {
+            "name": "Medicinal Pork Gomtang (Medium)",
+            "description": "Pork gomtang enriched with neungi mushroom and astragalus herbs."
+          },
+          "ja": {
+            "name": "薬膳豚コムタン（中）",
+            "description": "霊芝菇と黄耆など漢方を加えたコムタン。"
+          },
+          "zh-TW": {
+            "name": "藥膳豬骨湯（中）",
+            "description": "加入桑黃菇與黃耆等藥材燉煮。"
+          },
+          "th": {
+            "name": "ซุปกระดูกหมูสมุนไพร (กลาง)",
+            "description": "ซุปกระดูกหมูใส่เห็ดนึงและสมุนไพรแอสตรากาลัส"
+          }
+        }
+      },
+      {
+        "menu_id": "m_myeongdong_002_04",
+        "name_ko": "배추만두 (4pc)",
+        "price_krw": 8000,
+        "localizations": {
+          "en": {
+            "name": "Cabbage Dumplings (4 pcs)",
+            "description": "Napa-cabbage dumplings stuffed with pork and kimchi."
+          },
+          "ja": {
+            "name": "白菜饅頭（4個）",
+            "description": "豚肉とキムチを白菜で包んだ饅頭。"
+          },
+          "zh-TW": {
+            "name": "白菜餃子（4顆）",
+            "description": "白菜包入豬肉與泡菜餡。"
+          },
+          "th": {
+            "name": "เกี๊ยวผักกาดขาว (4 ชิ้น)",
+            "description": "เกี๊ยวไส้หมูและกิมจิห่อผักกาดขาว"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_myeongdong_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "한식왕비집 명동점",
+      "category_ko": "비빔밥·한식",
+      "category": "rice",
+      "area_code": "myeongdong",
+      "address_ko": "서울 중구 명동6길 15 지하1층",
+      "coordinates": {
+        "lat": 37.56265,
+        "lng": 126.98455
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.8,
+      "review_count": 1174,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Hansik Wangbijib Myeongdong",
+        "one_line_summary": "All-day Korean house known for colorful traditional bibimbap, beef rib soup and breakfast porridge.",
+        "how_to_eat_tips": [
+          "Mix the bibimbap with the chili paste little by little to control heat.",
+          "Open early — a great breakfast spot in Myeongdong."
+        ],
+        "ordering_tip": "Staff order; lunch menu runs 11:30–17:00."
+      },
+      "ja": {
+        "name": "韓食ワンビチプ（王妃家）明洞店",
+        "one_line_summary": "彩り豊かな伝統ビビンバや牛カルビスープ、朝粥が楽しめる韓食店。",
+        "how_to_eat_tips": [
+          "コチュジャンは少しずつ混ぜて辛さ調整。",
+          "朝早くから営業。明洞の朝食にも便利。"
+        ],
+        "ordering_tip": "スタッフ注文。ランチメニューは11:30〜17:00。"
+      },
+      "zh-TW": {
+        "name": "韓食王妃家 明洞店",
+        "one_line_summary": "全天候韓食堂，招牌是色彩繽紛的傳統拌飯、牛排骨湯與早餐粥品。",
+        "how_to_eat_tips": [
+          "辣醬分次加入，依個人口味調整辣度。",
+          "早上就營業，是明洞吃早餐的好選擇。"
+        ],
+        "ordering_tip": "由店員點餐，午餐菜單供應時間 11:30–17:00。"
+      },
+      "th": {
+        "name": "ฮันซิกวังบีจิบ เมียงดง",
+        "one_line_summary": "ร้านอาหารเกาหลีเปิดทั้งวัน ขึ้นชื่อบิบิมบับแบบดั้งเดิม ซุปซี่โครงวัว และโจ๊กมื้อเช้า",
+        "how_to_eat_tips": [
+          "ใส่โคชูจังทีละนิดเพื่อควบคุมความเผ็ด",
+          "เปิดเช้า เหมาะกับมื้อเช้าในเมียงดง"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน เมนูมื้อกลางวัน 11:30–17:00"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_myeongdong_003_01",
+        "name_ko": "전통 비빔밥",
+        "price_krw": 13000,
+        "localizations": {
+          "en": {
+            "name": "Traditional Bibimbap",
+            "description": "Rice topped with seasoned vegetables, beef and a fried egg — add gochujang to taste."
+          },
+          "ja": {
+            "name": "伝統ビビンバ",
+            "description": "ナムルと牛肉、卵をのせた定番ビビンバ。"
+          },
+          "zh-TW": {
+            "name": "傳統拌飯",
+            "description": "白飯鋪上各式拌菜、牛肉與煎蛋。"
+          },
+          "th": {
+            "name": "บิบิมบับดั้งเดิม",
+            "description": "ข้าวราดผักปรุงรส เนื้อ และไข่ดาว เติมโคชูจังได้ตามใจ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_myeongdong_003_02",
+        "name_ko": "육회비빔밥",
+        "price_krw": 17000,
+        "localizations": {
+          "en": {
+            "name": "Raw Beef Bibimbap",
+            "description": "Fresh seasoned Hanwoo beef atop a colorful vegetable bibimbap."
+          },
+          "ja": {
+            "name": "ユッケビビンバ",
+            "description": "新鮮な韓牛ユッケをのせたビビンバ。"
+          },
+          "zh-TW": {
+            "name": "生牛肉拌飯",
+            "description": "新鮮韓牛生牛肉鋪在拌飯上。"
+          },
+          "th": {
+            "name": "บิบิมบับเนื้อสด",
+            "description": "เนื้อวัวสดปรุงรสโปะบนข้าวยำผักหลากสี"
+          }
+        }
+      },
+      {
+        "menu_id": "m_myeongdong_003_03",
+        "name_ko": "생왕갈비탕",
+        "price_krw": 18000,
+        "localizations": {
+          "en": {
+            "name": "Beef Rib Soup",
+            "description": "Slow-simmered clear beef short-rib soup with tender meat."
+          },
+          "ja": {
+            "name": "牛カルビスープ（タン）",
+            "description": "じっくり煮込んだ牛カルビの澄んだスープ。"
+          },
+          "zh-TW": {
+            "name": "牛排骨湯",
+            "description": "慢火燉煮的清爽牛排骨湯。"
+          },
+          "th": {
+            "name": "ซุปซี่โครงวัว",
+            "description": "ซุปซี่โครงวัวตุ๋นใส เนื้อเปื่อยนุ่ม"
+          }
+        }
+      },
+      {
+        "menu_id": "m_myeongdong_003_04",
+        "name_ko": "소고기 미역국",
+        "price_krw": 12000,
+        "localizations": {
+          "en": {
+            "name": "Beef Seaweed Soup",
+            "description": "Warm seaweed soup with shredded beef — mild and nourishing."
+          },
+          "ja": {
+            "name": "牛肉ワカメスープ",
+            "description": "牛肉入りの温かいワカメスープ。"
+          },
+          "zh-TW": {
+            "name": "牛肉海帶湯",
+            "description": "牛肉海帶湯，清甜滋補。"
+          },
+          "th": {
+            "name": "ซุปสาหร่ายเนื้อวัว",
+            "description": "ซุปสาหร่ายวักอาเมะใส่เนื้อวัว รสอ่อนกลมกล่อม"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_hongdae_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "홍대 육지",
+      "category_ko": "돼지갈비·숯불구이",
+      "category": "bbq",
+      "area_code": "hongdae",
+      "address_ko": "서울 마포구 독막로3길 34 1F",
+      "coordinates": {
+        "lat": 37.54969,
+        "lng": 126.91746
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 3208,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "tablet"
+    },
+    "localizations": {
+      "en": {
+        "name": "Hongdae Yukji",
+        "one_line_summary": "Cult pork BBQ spot near Hapjeong known for limited daily bone-in don-dae-galbi and self-grilled meat over charcoal.",
+        "how_to_eat_tips": [
+          "Reserve the don-dae-galbi early — only 30 portions a day.",
+          "Wrap the grilled meat with the ssam salad and ssamjang."
+        ],
+        "ordering_tip": "Tablet order; staff will set up the grill."
+      },
+      "ja": {
+        "name": "弘大 ユクジ",
+        "one_line_summary": "合井駅近くの行列必至の豚カルビ焼肉店。1日30食限定の骨付き豚カルビが名物。",
+        "how_to_eat_tips": [
+          "骨付き豚カルビ「トンデガルビ」は早めに注文を（1日30食限定）。",
+          "焼き肉はサムジャンとサラダに包んで。"
+        ],
+        "ordering_tip": "卓上タブレットで注文。スタッフが鉄板をセット。"
+      },
+      "zh-TW": {
+        "name": "弘大 肉地 Yukji",
+        "one_line_summary": "合井站旁的排隊豬烤肉名店，每日限量30份的帶骨豬排是招牌。",
+        "how_to_eat_tips": [
+          "帶骨豬排（돈대갈비）每天限量30份，要早點點。",
+          "烤肉可搭配包菜沙拉與包飯醬一起享用。"
+        ],
+        "ordering_tip": "桌邊平板點餐，店員會協助備好烤盤。"
+      },
+      "th": {
+        "name": "ยุกจี ฮงแด",
+        "one_line_summary": "ร้านหมูย่างชื่อดังใกล้สถานีฮับจ็อง เมนูกระดูกหมู ดนแดกัลบีจำกัดวันละ 30 จาน ย่างเองบนเตาถ่าน",
+        "how_to_eat_tips": [
+          "สั่ง ดนแดกัลบีแต่เนิ่นๆ เพราะมีจำกัดวันละ 30 จาน",
+          "ห่อเนื้อย่างกับผักและซัมจัง"
+        ],
+        "ordering_tip": "สั่งผ่านแท็บเล็ต พนักงานจะจัดการเตาให้"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_hongdae_001_01",
+        "name_ko": "돈대갈비",
+        "price_krw": 20000,
+        "localizations": {
+          "en": {
+            "name": "Don-dae-galbi (Bone-In Pork Rib)",
+            "description": "House signature bone-in pork rib grilled over charcoal — limited to 30 servings a day."
+          },
+          "ja": {
+            "name": "トンデガルビ（骨付き豚カルビ）",
+            "description": "1日30食限定の直火焼き骨付き豚カルビ。"
+          },
+          "zh-TW": {
+            "name": "帶骨豬排（돈대갈비）",
+            "description": "每日限量30份的炭火帶骨豬排。"
+          },
+          "th": {
+            "name": "ดนแดกัลบี (ซี่โครงหมูติดกระดูก)",
+            "description": "ซี่โครงหมูย่างถ่านสูตรเด็ด จำกัดวันละ 30 จาน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_hongdae_001_02",
+        "name_ko": "삼겹살",
+        "price_krw": 18000,
+        "localizations": {
+          "en": {
+            "name": "Samgyeopsal (Pork Belly)",
+            "description": "Thick-cut fresh pork belly grilled over charcoal."
+          },
+          "ja": {
+            "name": "サムギョプサル",
+            "description": "厚切り生豚バラの炭火焼き。"
+          },
+          "zh-TW": {
+            "name": "五花肉",
+            "description": "厚切新鮮五花肉炭火燒烤。"
+          },
+          "th": {
+            "name": "หมูสามชั้น",
+            "description": "หมูสามชั้นสดชิ้นหนาย่างถ่าน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_hongdae_001_03",
+        "name_ko": "꽃목살",
+        "price_krw": 18000,
+        "localizations": {
+          "en": {
+            "name": "Pork Collar (Flower Neck)",
+            "description": "Juicy, marbled pork collar with a sweet, tender bite."
+          },
+          "ja": {
+            "name": "豚トロ（花首肉）",
+            "description": "脂の甘みがある希少部位。"
+          },
+          "zh-TW": {
+            "name": "松阪豬（花脖）",
+            "description": "油花細緻、口感甜脆。"
+          },
+          "th": {
+            "name": "หมูคอ (ดอกมกซัล)",
+            "description": "หมูส่วนคอเนื้อนุ่ม มันแทรกสวย"
+          }
+        }
+      },
+      {
+        "menu_id": "m_hongdae_001_04",
+        "name_ko": "모둠 고기 한상",
+        "price_krw": 62000,
+        "localizations": {
+          "en": {
+            "name": "Assorted Meat Platter",
+            "description": "Chef's selection of pork cuts for two to share."
+          },
+          "ja": {
+            "name": "肉盛り合わせ（1皿）",
+            "description": "おすすめ豚肉の盛り合わせ。2人向け。"
+          },
+          "zh-TW": {
+            "name": "綜合肉盤",
+            "description": "主廚精選豬肉拼盤，適合雙人分享。"
+          },
+          "th": {
+            "name": "เซ็ตเนื้อรวม",
+            "description": "จานรวมหมูคัดสรรจากเชฟ เหมาะกับ 2 คน"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_hongdae_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "홍대 피지피지",
+      "category_ko": "화덕피자·파스타",
+      "category": "pizza",
+      "area_code": "hongdae",
+      "address_ko": "서울 마포구 와우산로17길 19-18 1층",
+      "coordinates": {
+        "lat": 37.54951,
+        "lng": 126.92142
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 1849,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "PZPZ Hongdae",
+        "one_line_summary": "Wood-fired pizza and fresh pasta in Hongdae — crisp Neapolitan crusts, truffle potato gnocchi and oven tiramisu.",
+        "how_to_eat_tips": [
+          "The pizzas are best shared; the marinara is a light start.",
+          "Save room for the wood-fired tiramisu."
+        ],
+        "ordering_tip": "Staff order; expect a short wait at peak dinner hours."
+      },
+      "ja": {
+        "name": "ピジピジ PZPZ 弘大",
+        "one_line_summary": "薪窯ピザと生パスタの店。ナポリ風の薄焼き生地とトリュフ芋ニョッキが人気。",
+        "how_to_eat_tips": [
+          "ピザはシェア向け。マリナーラは軽い前菜に。",
+          "薪窯ティラミスはデザートに必食。"
+        ],
+        "ordering_tip": "スタッフ注文。ディナーピークは待ち時間あり。"
+      },
+      "zh-TW": {
+        "name": "PZPZ 弘大（柴窯披薩・義大利麵）",
+        "one_line_summary": "弘大柴窯披薩與手工麵專賣，拿坡里薄脆餅皮、松露馬鈴薯麵疙瘩必點。",
+        "how_to_eat_tips": [
+          "披薩適合分享，瑪莉娜拉可當清爽前菜。",
+          "別錯過柴窯提拉米蘇。"
+        ],
+        "ordering_tip": "向店員點餐，晚餐尖峰時段可能需要候位。"
+      },
+      "th": {
+        "name": "PZPZ ฮงแด",
+        "one_line_summary": "ร้านพิซซ่าเตาฟืนและพาสต้าในฮงแด แป้งนุ่มกรอบสไตล์นาโปลี กุยช่ายมันฝรั่งทรัฟเฟิล และทิรามิสุอบเตา",
+        "how_to_eat_tips": [
+          "พิซซ่าเหมาะแบ่งกัน มารินาราเป็นเมนูเริ่มเบาๆ",
+          "อย่าลืมทิรามิสุอบเตาฟืน"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน ช่วงดินเนอร์พีคอาจต้องรอคิว"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_hongdae_002_01",
+        "name_ko": "마리나라",
+        "price_krw": 9900,
+        "localizations": {
+          "en": {
+            "name": "Marinara",
+            "description": "Wood-fired tomato, garlic and oregano pizza — no cheese, crisp and light."
+          },
+          "ja": {
+            "name": "マリナーラ",
+            "description": "トマト・ニンニク・オレガノのチーズなし薪窯ピザ。"
+          },
+          "zh-TW": {
+            "name": "瑪莉娜拉",
+            "description": "番茄、蒜香與奧勒岡的無起司柴窯披薩。"
+          },
+          "th": {
+            "name": "มารินารา",
+            "description": "พิซซ่าเตาฟืนซอสมะเขือเทศ กระเทียม ออริกาโน ไม่ใส่ชีส"
+          }
+        }
+      },
+      {
+        "menu_id": "m_hongdae_002_02",
+        "name_ko": "마르게리타",
+        "price_krw": 19000,
+        "localizations": {
+          "en": {
+            "name": "Margherita",
+            "description": "Tomato, mozzarella and basil on a blistered wood-fired crust."
+          },
+          "ja": {
+            "name": "マルゲリータ",
+            "description": "トマト、モッツァレラ、バジルの定番。"
+          },
+          "zh-TW": {
+            "name": "瑪格麗特",
+            "description": "番茄、莫札瑞拉與羅勒的經典口味。"
+          },
+          "th": {
+            "name": "มาร์เกอริตา",
+            "description": "มะเขือเทศ โมซซาเรลลา และใบโหระพา"
+          }
+        }
+      },
+      {
+        "menu_id": "m_hongdae_002_03",
+        "name_ko": "트러플 감자 뇨끼",
+        "price_krw": 25000,
+        "localizations": {
+          "en": {
+            "name": "Truffle Potato Gnocchi",
+            "description": "Pan-seared chewy potato gnocchi in truffle cream with fresh truffle shavings."
+          },
+          "ja": {
+            "name": "トリュフ芋ニョッキ",
+            "description": "香ばしく焼いた芋ニョッキにトリュフクリーム。"
+          },
+          "zh-TW": {
+            "name": "松露馬鈴薯麵疙瘩",
+            "description": "煎香馬鈴薯麵疙瘩拌松露奶油，現刨松露片。"
+          },
+          "th": {
+            "name": "กุยช่ายมันฝรั่งทรัฟเฟิล",
+            "description": "กุยช่ายมันฝรั่งผัดซอสครีมทรัฟเฟิล โปะทรัฟเฟิลสด"
+          }
+        }
+      },
+      {
+        "menu_id": "m_hongdae_002_04",
+        "name_ko": "화덕티라미슈",
+        "price_krw": 10000,
+        "localizations": {
+          "en": {
+            "name": "Wood-Fired Tiramisu",
+            "description": "Creamy tiramisu on a lightly wood-fired dough base."
+          },
+          "ja": {
+            "name": "薪窯ティラミス",
+            "description": "薪窯で焼いた生地の上に濃厚ティラミス。"
+          },
+          "zh-TW": {
+            "name": "柴窯提拉米蘇",
+            "description": "柴窯薄餅底搭配濃郁提拉米蘇。"
+          },
+          "th": {
+            "name": "ทิรามิสุอบเตาฟืน",
+            "description": "ทิรามิสุครีมเข้มข้นบนแป้งอบเตาฟืน"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_hongdae_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "오레노라멘 본점",
+      "category_ko": "라멘",
+      "category": "ramen",
+      "area_code": "hongdae",
+      "address_ko": "서울 마포구 독막로8길 16 1층",
+      "coordinates": {
+        "lat": 37.54726,
+        "lng": 126.91781
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.6,
+      "review_count": 2205,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "kiosk"
+    },
+    "localizations": {
+      "en": {
+        "name": "Oreno Ramen (Hapjeong Main)",
+        "one_line_summary": "Michelin Bib Gourmand chicken paitan ramen shop — creamy toripaitan or spicy karapaitan, both 13,000 won.",
+        "how_to_eat_tips": [
+          "Stir the broth well before the first slurp — chicken goodness settles at the bottom.",
+          "Add an egg or extra chashu from the topping menu."
+        ],
+        "ordering_tip": "Order at the kiosk by the entrance, then take a seat."
+      },
+      "ja": {
+        "name": "俺のラーメン 本店（合井）",
+        "one_line_summary": "ミシュラン・ビブグルマンの鶏白湯ラーメン店。トリパイタンと辛いカラパイタンが同額。",
+        "how_to_eat_tips": [
+          "スープはよく混ぜてから。鶏の旨味が底に沈んでいます。",
+          "味玉やチャーシューをトッピング追加。"
+        ],
+        "ordering_tip": "入口の券売機（キオスク）で注文してから着席。"
+      },
+      "zh-TW": {
+        "name": "俺の拉麵 本店（合井）",
+        "one_line_summary": "米其林必比登推薦雞白湯拉麵，濃郁雞白湯與香辣口味同價 13,000 韓元。",
+        "how_to_eat_tips": [
+          "喝之前先把湯攪勻，雞肉精華都沉在碗底。",
+          "可加點溏心蛋或叉燒。"
+        ],
+        "ordering_tip": "先在入口自助點餐機點餐再入座。"
+      },
+      "th": {
+        "name": "โอเรโนราเมน สาขาหลัก (ฮับจ็อง)",
+        "one_line_summary": "ร้านราเมนไก่ข้นติดมิชลินบิบกูร์มองด์ ทอริปาอิตังและคาราปาอิตังราคาเท่ากันที่ 13,000 วอน",
+        "how_to_eat_tips": [
+          "คนซุปก่อนชิมคำแรก เพราะเนื้อไก่ข้นตกตะกอนด้านล่าง",
+          "เพิ่มไข่ยางมะตูมหรือชาชูได้จากเมนูท็อปปิ้ง"
+        ],
+        "ordering_tip": "สั่งที่ตู้คีออสก์หน้าร้านแล้วจึงนั่ง"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_hongdae_003_01",
+        "name_ko": "토리빠이탄 라멘",
+        "price_krw": 13000,
+        "localizations": {
+          "en": {
+            "name": "Tori Paitan Ramen",
+            "description": "Creamy, rich chicken broth ramen with chashu and green onion."
+          },
+          "ja": {
+            "name": "鶏白湯ラーメン",
+            "description": "濃厚でまろやかな鶏白湯スープのラーメン。"
+          },
+          "zh-TW": {
+            "name": "雞白湯拉麵",
+            "description": "濃郁滑順的雞白湯拉麵，附叉燒與蔥花。"
+          },
+          "th": {
+            "name": "ราเมนซุปไก่ข้น (ทอริปาอิตัง)",
+            "description": "ราเมนน้ำซุปไก่ข้นกลมกล่อม ใส่ชาชูและต้นหอม"
+          }
+        }
+      },
+      {
+        "menu_id": "m_hongdae_003_02",
+        "name_ko": "카라빠이탄 라멘",
+        "price_krw": 13000,
+        "localizations": {
+          "en": {
+            "name": "Kara Paitan Ramen (Spicy)",
+            "description": "Spicy version of the creamy chicken paitan."
+          },
+          "ja": {
+            "name": "辛口鶏白湯ラーメン",
+            "description": "ピリ辛バージョンの鶏白湯。"
+          },
+          "zh-TW": {
+            "name": "辣味雞白湯拉麵",
+            "description": "香辣版的濃郁雞白湯。"
+          },
+          "th": {
+            "name": "ราเมนซุปไก่ข้นรสเผ็ด (คาราปาอิตัง)",
+            "description": "ซุปไก่ข้นสูตรเผ็ด"
+          }
+        }
+      },
+      {
+        "menu_id": "m_hongdae_003_03",
+        "name_ko": "쯔꾸네차슈 (2pcs)",
+        "price_krw": 5000,
+        "localizations": {
+          "en": {
+            "name": "Tsukune Chashu (2 pcs)",
+            "description": "Seasoned chicken meatball topping."
+          },
+          "ja": {
+            "name": "つくねチャーシュー（2個）",
+            "description": "鶏つくねのトッピング。"
+          },
+          "zh-TW": {
+            "name": "雞肉丸叉燒（2顆）",
+            "description": "入味雞肉丸配料。"
+          },
+          "th": {
+            "name": "ลูกชิ้นไก่ชาชู (2 ชิ้น)",
+            "description": "ท็อปปิ้งลูกชิ้นไก่ปรุงรส"
+          }
+        }
+      },
+      {
+        "menu_id": "m_hongdae_003_04",
+        "name_ko": "계란 추가",
+        "price_krw": 1000,
+        "localizations": {
+          "en": {
+            "name": "Extra Egg",
+            "description": "Add a soft-boiled seasoned egg to your ramen."
+          },
+          "ja": {
+            "name": "味玉追加",
+            "description": "半熟味玉を追加。"
+          },
+          "zh-TW": {
+            "name": "加點溏心蛋",
+            "description": "加一顆半熟入味雞蛋。"
+          },
+          "th": {
+            "name": "เพิ่มไข่ยางมะตูม",
+            "description": "เพิ่มไข่ต้มยางมะตูมหมักรส"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_gwanghwamun_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "무탄 광화문점",
+      "category_ko": "프리미엄 중식",
+      "category": "chinese",
+      "area_code": "gwanghwamun",
+      "address_ko": "서울 종로구 새문안로 68 지하 1층",
+      "coordinates": {
+        "lat": 37.56973,
+        "lng": 126.97229
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 2854,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 2,
+      "solo_dining_ok": false,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Mutan Gwanghwamun",
+        "one_line_summary": "Upscale Korean-Chinese dining below Heungkuk Life Building — signature steak truffle jajangmyeon and crispy menbosha.",
+        "how_to_eat_tips": [
+          "Order the half-size steak truffle jajangmyeon if you want to try more dishes.",
+          "Great for business dinners — book ahead."
+        ],
+        "ordering_tip": "Staff order; set courses require advance reservation."
+      },
+      "ja": {
+        "name": "無坦（ムタン）光化門店",
+        "one_line_summary": "高級中華レストラン。名物はステーキとトリュフのジャージャー麺。",
+        "how_to_eat_tips": [
+          "ハーフサイズのトリュフジャージャー麺なら他の料理も楽しめます。",
+          "ビジネス会食向き。事前予約がおすすめ。"
+        ],
+        "ordering_tip": "スタッフ注文。コースは事前予約制。"
+      },
+      "zh-TW": {
+        "name": "無坦 光化門店（高級中餐）",
+        "one_line_summary": "光化門的高級韓式中餐廳，招牌是牛排松露炸醬麵與酥脆蝦多士。",
+        "how_to_eat_tips": [
+          "想多試幾道菜可點半份牛排松露炸醬麵。",
+          "適合商務聚餐，建議事先訂位。"
+        ],
+        "ordering_tip": "由店員點餐，套餐需提前預約。"
+      },
+      "th": {
+        "name": "มูทัน ควางฮวามุน",
+        "one_line_summary": "ภัตตาคารจีนหรูในควางฮวามุน ขึ้นชื่อบะหมี่ดำราดซอสเนื้อสเต็กทรัฟเฟิลและขนมปังกุ้งทอด",
+        "how_to_eat_tips": [
+          "ลองจาจังมยอนสเต็กทรัฟเฟิลไซส์ครึ่ง ถ้าอยากชิมหลายเมนู",
+          "เหมาะกับมื้อธุรกิจ ควรจองล่วงหน้า"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน คอร์สต้องจองล่วงหน้า"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_gwanghwamun_001_01",
+        "name_ko": "스테이크 트러플 자장면",
+        "price_krw": 37000,
+        "localizations": {
+          "en": {
+            "name": "Steak Truffle Jajangmyeon",
+            "description": "House signature black-bean noodles topped with tender steak and truffle aroma."
+          },
+          "ja": {
+            "name": "ステーキトリュフジャージャー麺",
+            "description": "柔らかなステーキとトリュフ香る名物ジャージャー麺。"
+          },
+          "zh-TW": {
+            "name": "牛排松露炸醬麵",
+            "description": "招牌黑豆炸醬麵鋪上軟嫩牛排，香氣十足。"
+          },
+          "th": {
+            "name": "จาจังมยอนเนื้อสเต็กทรัฟเฟิล",
+            "description": "บะหมี่ดำราดซอสขึ้นชื่อ โปะเนื้อสเต็กนุ่มหอมทรัฟเฟิล"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gwanghwamun_001_02",
+        "name_ko": "농후한 대파 차돌짬뽕",
+        "price_krw": 35000,
+        "localizations": {
+          "en": {
+            "name": "Rich Green Onion & Beef Brisket Jjamppong",
+            "description": "Deep, spicy seafood-brisket noodle soup loaded with sweet green onion."
+          },
+          "ja": {
+            "name": "濃厚ネギと牛バラのチャンポン",
+            "description": "牛バラと甘いネギの旨みが詰まった辛口スープ麺。"
+          },
+          "zh-TW": {
+            "name": "濃郁青蔥牛五花炒碼麵",
+            "description": "牛五花與大量青蔥熬出的濃郁香辣湯麵。"
+          },
+          "th": {
+            "name": "จัมปงต้นหอมเนื้อวัว",
+            "description": "บะหมี่น้ำซุปเผ็ดเข้มข้น เนื้อวัวสไลซ์ และต้นหอมเยอะ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gwanghwamun_001_03",
+        "name_ko": "마카롱 멘보샤 (2P)",
+        "price_krw": 22000,
+        "localizations": {
+          "en": {
+            "name": "Macaron Menbosha (2 pcs)",
+            "description": "Crisp shrimp toast sandwiched like a macaron with rich shrimp filling."
+          },
+          "ja": {
+            "name": "マカロン風メンボシャ（2個）",
+            "description": "エビの旨味たっぷりのサクサク揚げパン。"
+          },
+          "zh-TW": {
+            "name": "馬卡龍蝦多士（2顆）",
+            "description": "酥脆吐司夾滿鮮蝦餡。"
+          },
+          "th": {
+            "name": "ขนมปังกุ้งทอด (2 ชิ้น)",
+            "description": "ขนมปังกรอบสอดไส้กุ้งแน่น"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gwanghwamun_001_04",
+        "name_ko": "투뿔한우 볶음자장면+후라이",
+        "price_krw": 21000,
+        "localizations": {
+          "en": {
+            "name": "1++ Hanwoo Fried Jajangmyeon with Fried Egg",
+            "description": "Wok-fried black-bean noodles with premium Hanwoo beef and a fried egg."
+          },
+          "ja": {
+            "name": "1++韓牛炒めジャージャー麺＋卵",
+            "description": "最高級韓牛を使った炒めジャージャー麺に目玉焼き。"
+          },
+          "zh-TW": {
+            "name": "1++韓牛炒炸醬麵＋煎蛋",
+            "description": "頂級韓牛炒炸醬麵，附一顆煎蛋。"
+          },
+          "th": {
+            "name": "จาจังมยอนผัดเนื้อฮันอู 1++ + ไข่ดาว",
+            "description": "บะหมี่ดำผัดเนื้อวัวฮันอูพรีเมียม เสิร์ฟพร้อมไข่ดาว"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_gwanghwamun_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "육즙당 광화문점",
+      "category_ko": "숙성 삼겹살·한우구이",
+      "category": "bbq",
+      "area_code": "gwanghwamun",
+      "address_ko": "서울 종로구 새문안로5길 10-1 2층",
+      "coordinates": {
+        "lat": 37.57125,
+        "lng": 126.97504
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 334,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "tablet"
+    },
+    "localizations": {
+      "en": {
+        "name": "Yukjeupdang Gwanghwamun",
+        "one_line_summary": "Aged pork and 1++ Hanwoo grilled over charcoal, with free soft-tofu stew and six dipping sauces.",
+        "how_to_eat_tips": [
+          "Order a set to sample three pork cuts at once.",
+          "The lunch sets include rice and soup at a friendly price."
+        ],
+        "ordering_tip": "Tablet order; staff will grill to order."
+      },
+      "ja": {
+        "name": "ユクジュプダン 光化門店",
+        "one_line_summary": "熟成豚と1++韓牛の炭火焼肉店。肉を頼むと豆腐チゲと6種のタレが付く。",
+        "how_to_eat_tips": [
+          "セットなら3種類の豚肉を少しずつ楽しめます。",
+          "ランチ定食はご飯とスープ付きでお得。"
+        ],
+        "ordering_tip": "卓上タブレットで注文。焼きはスタッフにお任せ。"
+      },
+      "zh-TW": {
+        "name": "Yukjeupdang 光化門店",
+        "one_line_summary": "熟成豬肉與1++韓牛炭火烤肉，點肉即送嫩豆腐鍋與六種沾醬。",
+        "how_to_eat_tips": [
+          "點套餐可一次品嚐三種豬肉部位。",
+          "午間定食附飯與湯，價格親民。"
+        ],
+        "ordering_tip": "桌邊平板點餐，店員會協助燒烤。"
+      },
+      "th": {
+        "name": "ยุกจึบดัง ควางฮวามุน",
+        "one_line_summary": "ร้านปิ้งย่างหมูบ่มและเนื้อฮันอู 1++ บนเตาถ่าน สั่งเนื้อแถมซุปเต้าหู้อ่อนและน้ำจิ้ม 6 ชนิด",
+        "how_to_eat_tips": [
+          "สั่งเซ็ตจะได้ลองหมู 3 ส่วนในจานเดียว",
+          "เซ็ตมื้อกลางวันคุ้ม มีข้าวและซุป"
+        ],
+        "ordering_tip": "สั่งผ่านแท็บเล็ตบนโต๊ะ พนักงานย่างให้"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_gwanghwamun_002_01",
+        "name_ko": "한돈 숙성 삼겹살 (150g)",
+        "price_krw": 18000,
+        "localizations": {
+          "en": {
+            "name": "Aged Pork Belly (150g)",
+            "description": "Thick, aged Korean pork belly with a clean, sweet finish."
+          },
+          "ja": {
+            "name": "熟成サムギョプサル（150g）",
+            "description": "熟成させた韓豚の厚切りバラ肉。"
+          },
+          "zh-TW": {
+            "name": "熟成五花肉（150g）",
+            "description": "熟成韓豬五花肉，厚切甘甜。"
+          },
+          "th": {
+            "name": "หมูสามชั้นบ่มเกาหลี (150 กรัม)",
+            "description": "หมูสามชั้นเกาหลีบ่มชิ้นหนา รสหวานสะอาด"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gwanghwamun_002_02",
+        "name_ko": "한돈 숙성 통목살 (150g)",
+        "price_krw": 18000,
+        "localizations": {
+          "en": {
+            "name": "Aged Pork Neck (150g)",
+            "description": "Thick-cut aged pork neck, juicy with a nice chew."
+          },
+          "ja": {
+            "name": "熟成豚肩ロース（150g）",
+            "description": "厚切り熟成豚肩。ジューシーで歯ごたえ良し。"
+          },
+          "zh-TW": {
+            "name": "熟成梅花豬（150g）",
+            "description": "厚切熟成豬肩肉，多汁有嚼勁。"
+          },
+          "th": {
+            "name": "หมูคอบ่ม (150 กรัม)",
+            "description": "หมูคอบ่มชิ้นหนา ฉ่ำและเคี้ยวเพลิน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gwanghwamun_002_03",
+        "name_ko": "세트메뉴1",
+        "price_krw": 54000,
+        "localizations": {
+          "en": {
+            "name": "Set 1 (Samgyeopsal, Neck & Gabrisal)",
+            "description": "150g each of three pork cuts plus king oyster mushrooms — feeds two to three."
+          },
+          "ja": {
+            "name": "セット1（サムギョプ・肩・ガブリ）",
+            "description": "3種の豚肉150gずつ＋エリンギ。2〜3人向け。"
+          },
+          "zh-TW": {
+            "name": "套餐1（五花、梅花、蓋肉）",
+            "description": "三種豬肉各150g，另附杏鮑菇，適合2–3人。"
+          },
+          "th": {
+            "name": "เซ็ต 1 (หมูสามชั้น คอ แก๊บซัล)",
+            "description": "หมู 3 ส่วน ส่วนละ 150 กรัม พร้อมเห็ดออรินจิ เหมาะ 2–3 คน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gwanghwamun_002_04",
+        "name_ko": "한우 육회 (200g)",
+        "price_krw": 30000,
+        "localizations": {
+          "en": {
+            "name": "Hanwoo Beef Tartare (200g)",
+            "description": "Fresh raw Hanwoo beef seasoned with sesame oil, pear and yolk."
+          },
+          "ja": {
+            "name": "韓牛ユッケ（200g）",
+            "description": "ごま油と梨で和えた新鮮な韓牛ユッケ。"
+          },
+          "zh-TW": {
+            "name": "韓牛生牛肉（200g）",
+            "description": "新鮮韓牛生牛肉拌麻油與梨。"
+          },
+          "th": {
+            "name": "เนื้อวัวสดปรุงรสฮันอู (200 กรัม)",
+            "description": "เนื้อวัวสดคลุกน้ำมันงาและสาลี่ หอมมัน"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_gwanghwamun_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "쌤쌤쌤 광화문점",
+      "category_ko": "양식 (스테이크·파스타)",
+      "category": "fusion",
+      "area_code": "gwanghwamun",
+      "address_ko": "서울 종로구 종로3길 17 1층",
+      "coordinates": {
+        "lat": 37.5707,
+        "lng": 126.97866
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.8,
+      "review_count": 251,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Ssaem Ssaem Ssaem Gwanghwamun",
+        "one_line_summary": "Modern Western bistro at D-Tower serving house steak, soft pumpkin gnocchi and baked lasagna.",
+        "how_to_eat_tips": [
+          "The house steak and pumpkin gnocchi are the most-loved dishes.",
+          "No corkage fee for wine — bring your own bottle."
+        ],
+        "ordering_tip": "Staff order; book ahead for dinner."
+      },
+      "ja": {
+        "name": "セムセムセム 光化門店",
+        "one_line_summary": "Dタワーのモダン洋食ビストロ。看板はハウスステーキと南瓜のニョッキ。",
+        "how_to_eat_tips": [
+          "ハウスステーキと南瓜ニョッキが人気。",
+          "ワインはコルク料無料。"
+        ],
+        "ordering_tip": "スタッフ注文。ディナーは予約推奨。"
+      },
+      "zh-TW": {
+        "name": "Ssaem Ssaem Ssaem 光化門店",
+        "one_line_summary": "位於 D-Tower 的現代西餐小館，招牌是自家牛排、南瓜麵疙瘩與烤千層麵。",
+        "how_to_eat_tips": [
+          "最受歡迎的是自家牛排與南瓜麵疙瘩。",
+          "自帶葡萄酒免開瓶費。"
+        ],
+        "ordering_tip": "由店員點餐，晚餐建議事先訂位。"
+      },
+      "th": {
+        "name": "แซมแซมแซม ควางฮวามุน",
+        "one_line_summary": "ไบสโตรตะวันตกสมัยใหม่ในดีทาวเวอร์ ขึ้นชื่อสเต็กเนื้อ กุยช่ายฟักทองนุ่ม และลาซานญ่าอบ",
+        "how_to_eat_tips": [
+          "เมนูยอดนิยมคือสเต็กเนื้อและกุยช่ายฟักทอง",
+          "นำไวน์มาเองได้ ไม่มีค่าเปิดขวด"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน มื้อเย็นควรจองล่วงหน้า"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_gwanghwamun_003_01",
+        "name_ko": "쌤 하우스 스테이크",
+        "price_krw": 46000,
+        "localizations": {
+          "en": {
+            "name": "House Steak",
+            "description": "Signature grilled steak with house sauce, vegetables and fries."
+          },
+          "ja": {
+            "name": "ハウスステーキ",
+            "description": "特製ソースを添えた看板グリルステーキ。"
+          },
+          "zh-TW": {
+            "name": "自家牛排",
+            "description": "招牌現烤牛排搭配特調醬汁與配菜。"
+          },
+          "th": {
+            "name": "สเต็กเนื้อสูตรบ้าน",
+            "description": "สเต็กย่างสูตรเด็ด เสิร์ฟพร้อมซอสและผักเคียง"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gwanghwamun_003_02",
+        "name_ko": "단호박 뇨끼",
+        "price_krw": 23000,
+        "localizations": {
+          "en": {
+            "name": "Sweet Pumpkin Gnocchi",
+            "description": "Pillowy gnocchi in a velvety sweet pumpkin cream."
+          },
+          "ja": {
+            "name": "南瓜のニョッキ",
+            "description": "甘い南瓜のクリームソースともちもちニョッキ。"
+          },
+          "zh-TW": {
+            "name": "南瓜麵疙瘩",
+            "description": "軟糯麵疙瘩裹上香甜南瓜奶油醬。"
+          },
+          "th": {
+            "name": "กุยช่ายฟักทองหวาน",
+            "description": "กุยช่ายนุ่มในซอสครีมฟักทองหวานมัน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gwanghwamun_003_03",
+        "name_ko": "잠봉뵈르 파스타",
+        "price_krw": 26000,
+        "localizations": {
+          "en": {
+            "name": "Jambon Beurre Pasta",
+            "description": "Pasta in a rich butter and ham cream inspired by the French sandwich."
+          },
+          "ja": {
+            "name": "ジャンボンブールパスタ",
+            "description": "フランスのサンドイッチをパスタに。バターとハムの濃厚クリーム。"
+          },
+          "zh-TW": {
+            "name": "法式火腿奶油麵",
+            "description": "以法國火腿奶油三明治為靈感的濃郁奶油麵。"
+          },
+          "th": {
+            "name": "พาสต้าซอสเนยแฮม",
+            "description": "พาสต้าในซอสครีมเนยและแฮมสไตล์ฝรั่งเศส"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gwanghwamun_003_04",
+        "name_ko": "미 서부 라자냐",
+        "price_krw": 26000,
+        "localizations": {
+          "en": {
+            "name": "Western US Lasagna",
+            "description": "Fresh-pasta lasagna baked in a rich meat sauce."
+          },
+          "ja": {
+            "name": "米国西部ラザニア",
+            "description": "生パスタを使った濃厚ミートソースのラザニア。"
+          },
+          "zh-TW": {
+            "name": "美西千層麵",
+            "description": "手工生麵千層麵搭配濃郁肉醬烘烤。"
+          },
+          "th": {
+            "name": "ลาซานญ่าเนื้ออบ",
+            "description": "ลาซานญ่าเส้นสดอบซอสเนื้อเข้มข้น"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_itaewon_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "보광정 이태원점",
+      "category_ko": "삼겹살·목살",
+      "category": "bbq",
+      "area_code": "itaewon",
+      "address_ko": "서울 용산구 보광로 118 1층",
+      "coordinates": {
+        "lat": 37.53332,
+        "lng": 126.99455
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 3530,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Bogwangjeong Itaewon",
+        "one_line_summary": "Charcoal pork BBQ in Itaewon with award-winning kimchi, a six-sauce spread and a celebrated stew.",
+        "how_to_eat_tips": [
+          "Wrap the grilled pork with the ssam salad and the award-winning kimchi.",
+          "Try the legendary Bogwangjeong stew as a side."
+        ],
+        "ordering_tip": "Staff order; the signature course (43,000 won) helps first-timers."
+      },
+      "ja": {
+        "name": "ポクァンジョン 梨泰院店",
+        "one_line_summary": "炭火豚焼肉の名店。大統領賞受賞のキムチと6種のタレ、名物チゲが楽しみ。",
+        "how_to_eat_tips": [
+          "焼き肉はキムチとサムジャンで包んで。",
+          "名物のポクァンジョンチゲは必食。"
+        ],
+        "ordering_tip": "スタッフ注文。シグネチャーコース（43,000ウォン）がおすすめ。"
+      },
+      "zh-TW": {
+        "name": "Bogwangjeong 梨泰院店",
+        "one_line_summary": "梨泰院炭火烤豬肉名店，以獲獎泡菜、六種沾醬與招牌鍋物聞名。",
+        "how_to_eat_tips": [
+          "烤肉可包生菜並夾獲獎泡菜一起吃。",
+          "別忘了招牌 Bogwangjeong 鍋。"
+        ],
+        "ordering_tip": "由店員點餐，初訪可點 43,000 韓元的招牌套餐。"
+      },
+      "th": {
+        "name": "โพกวังจอง อิแทวอน",
+        "one_line_summary": "ร้านหมูย่างถ่านในอิแทวอน ขึ้นชื่อกิมจิรางวัลมากมาย น้ำจิ้ม 6 ชนิด และชิลจีกึก",
+        "how_to_eat_tips": [
+          "ห่อหมูย่างกับผักและกิมจิร้านนี้อร่อยมาก",
+          "ลองชิลจีโบกวางจองราคาเพียง 8,000 วอน"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน คอร์สซิกเนเจอร์ 43,000 วอนช่วยให้เลือกง่าย"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_itaewon_001_01",
+        "name_ko": "좋은 삼겹살 (160g)",
+        "price_krw": 19000,
+        "localizations": {
+          "en": {
+            "name": "Good Samgyeopsal (160g)",
+            "description": "Thick-cut pork belly grilled over charcoal."
+          },
+          "ja": {
+            "name": "良いサムギョプサル（160g）",
+            "description": "炭火で焼く厚切り豚バラ。"
+          },
+          "zh-TW": {
+            "name": "好五花肉（160g）",
+            "description": "炭火厚切五花肉。"
+          },
+          "th": {
+            "name": "หมูสามชั้นอย่างดี (160 กรัม)",
+            "description": "หมูสามชั้นชิ้นหนาย่างถ่าน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_itaewon_001_02",
+        "name_ko": "산야초 숙성 돼지목심본갈비 (250g)",
+        "price_krw": 26000,
+        "localizations": {
+          "en": {
+            "name": "Herb-Aged Pork Neck Rib (250g)",
+            "description": "Pork neck ribs aged with mountain herbs for a deep, savory flavor."
+          },
+          "ja": {
+            "name": "山野草熟成 豚肩カルビ（250g）",
+            "description": "山菜ハーブで熟成させた豚肩カルビ。"
+          },
+          "zh-TW": {
+            "name": "山野草熟成豬肩排（250g）",
+            "description": "以山野草本熟成的豬肩排，風味濃郁。"
+          },
+          "th": {
+            "name": "ซี่โครงหมูคอบ่มสมุนไพร (250 กรัม)",
+            "description": "ซี่โครงหมูคอบ่มด้วยสมุนไพรภูเขา รสเข้มข้น"
+          }
+        }
+      },
+      {
+        "menu_id": "m_itaewon_001_03",
+        "name_ko": "보광정 찌개",
+        "price_krw": 8000,
+        "localizations": {
+          "en": {
+            "name": "Bogwangjeong Stew",
+            "description": "Rich pork and kimchi stew that pairs perfectly with grilled meat."
+          },
+          "ja": {
+            "name": "ポグァンジョン・チゲ",
+            "description": "焼肉にぴったりの濃厚キムチチゲ。"
+          },
+          "zh-TW": {
+            "name": "Bogwangjeong 鍋",
+            "description": "濃郁豬肉泡菜鍋，配烤肉最對味。"
+          },
+          "th": {
+            "name": "ซุปชิลจีโบกวางจอง",
+            "description": "ซุปกิมจิหมูเข้มข้น เข้ากับหมูย่างมาก"
+          }
+        }
+      },
+      {
+        "menu_id": "m_itaewon_001_04",
+        "name_ko": "숯불철판볶음밥 (2~3인분)",
+        "price_krw": 11000,
+        "localizations": {
+          "en": {
+            "name": "Charcoal Iron-Plate Fried Rice (for 2–3)",
+            "description": "Kimchi fried rice finished on the hot grill plate."
+          },
+          "ja": {
+            "name": "炭火鉄板チャーハン（2〜3人前）",
+            "description": "焼き台で仕上げるキムチチャーハン。"
+          },
+          "zh-TW": {
+            "name": "炭火鐵板炒飯（2–3人份）",
+            "description": "在烤盤上收尾拌炒的泡菜炒飯。"
+          },
+          "th": {
+            "name": "ข้าวผัดกระทะเหล็กถ่าน (2–3 คน)",
+            "description": "ข้าวผัดกิมจิผัดบนกระทะร้อน"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_itaewon_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "숄로 타코",
+      "category_ko": "멕시칸·타코",
+      "category": "mexican",
+      "area_code": "itaewon",
+      "address_ko": "서울 용산구 이태원로27가길 43 1층",
+      "coordinates": {
+        "lat": 37.53484,
+        "lng": 126.99289
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 557,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 2,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Xolo Taco Itaewon",
+        "one_line_summary": "Lively Itaewon taqueria and pub known for birria tacos, chimichanga and cilantro highballs.",
+        "how_to_eat_tips": [
+          "Dip the birria tacos in the consommé for the full experience.",
+          "The cilantro highball is the signature drink — 11,000 won."
+        ],
+        "ordering_tip": "Staff order; tacos come in pairs (2 pcs)."
+      },
+      "ja": {
+        "name": "ショロ・タコス 梨泰院",
+        "one_line_summary": "梨泰院の人気タコス＆パブ。ビリアタコスとチミチャンガが名物。",
+        "how_to_eat_tips": [
+          "ビリアタコスはスープに浸してどうぞ。",
+          "名物のパクチーハイボールも人気。"
+        ],
+        "ordering_tip": "スタッフ注文。タコスは2個単位。"
+      },
+      "zh-TW": {
+        "name": "Xolo Taco 梨泰院",
+        "one_line_summary": "梨泰院熱鬧的墨西哥塔可餐酒館，招牌是燉肉塔可與起司捲餅。",
+        "how_to_eat_tips": [
+          "燉肉塔可（Birria）可沾附湯汁一起吃。",
+          "招牌香菜 Highball 只要 11,000 韓元。"
+        ],
+        "ordering_tip": "由店員點餐，塔可每份 2 入。"
+      },
+      "th": {
+        "name": "โซโล ทาโก อิแทวอน",
+        "one_line_summary": "ร้านทาโกเม็กซิกันบรรยากาศสนุกในอิแทวอน ขึ้นชื่อบีเรียทาโก ชิมิชังก้า และไฮบอลผักชี",
+        "how_to_eat_tips": [
+          "จุ่มบีเรียทาโกในน้ำซุปก่อนทาน",
+          "ไฮบอลผักชีสูตรเด่นราคา 11,000 วอน"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน ทาโกเสิร์ฟครั้งละ 2 ชิ้น"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_itaewon_002_01",
+        "name_ko": "비리아타코 (2pcs)",
+        "price_krw": 14000,
+        "localizations": {
+          "en": {
+            "name": "Birria Tacos (2 pcs)",
+            "description": "Slow-braised beef tacos with melted cheese and rich dipping consommé."
+          },
+          "ja": {
+            "name": "ビリアタコス（2個）",
+            "description": "煮込み牛肉とチーズのタコス。スープに浸して。"
+          },
+          "zh-TW": {
+            "name": "燉肉塔可（2入）",
+            "description": "慢燉牛肉與起司塔可，附濃郁沾湯。"
+          },
+          "th": {
+            "name": "บีเรียทาโก (2 ชิ้น)",
+            "description": "ทาโกเนื้อตุ๋นกับชีสยืด เสิร์ฟพร้อมน้ำซุปสำหรับจิ้ม"
+          }
+        }
+      },
+      {
+        "menu_id": "m_itaewon_002_02",
+        "name_ko": "타코 (2pcs)",
+        "price_krw": 12000,
+        "localizations": {
+          "en": {
+            "name": "Tacos (2 pcs)",
+            "description": "Choose beef, pork ragu, fish or chicken on house-made tortillas."
+          },
+          "ja": {
+            "name": "タコス（2個）",
+            "description": "ビーフ・ポークラグー・魚・チキンから選択。"
+          },
+          "zh-TW": {
+            "name": "塔可（2入）",
+            "description": "可選牛肉、豬肉醬、魚或雞肉。"
+          },
+          "th": {
+            "name": "ทาโก (2 ชิ้น)",
+            "description": "เลือกเนื้อวัว หมูตุ๋น ปลา หรือไก่ บนแป้งทำเอง"
+          }
+        }
+      },
+      {
+        "menu_id": "m_itaewon_002_03",
+        "name_ko": "치미창가",
+        "price_krw": 17000,
+        "localizations": {
+          "en": {
+            "name": "Chimichanga",
+            "description": "Deep-fried burrito packed with meat, vegetables and rice."
+          },
+          "ja": {
+            "name": "チミチャンガ",
+            "description": "肉と野菜、ご飯を包んで揚げたブリトー。"
+          },
+          "zh-TW": {
+            "name": "炸起司捲餅（Chimichanga）",
+            "description": "包入肉、蔬菜與米飯後酥炸的墨西哥捲餅。"
+          },
+          "th": {
+            "name": "ชิมิชังก้า",
+            "description": "บุรีโต้ไส้เนื้อ ผัก และข้าว ทอดกรอบ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_itaewon_002_04",
+        "name_ko": "퀘사디야",
+        "price_krw": 17000,
+        "localizations": {
+          "en": {
+            "name": "Quesadilla",
+            "description": "Grilled tortilla stuffed with beef birria, pork ragu or chicken."
+          },
+          "ja": {
+            "name": "ケサディーヤ",
+            "description": "ビリア牛肉、ポークラグー、チキンから選べる焼きチーズトルティーヤ。"
+          },
+          "zh-TW": {
+            "name": "起司薄餅（Quesadilla）",
+            "description": "烤玉米餅夾滿牛肉、豬肉醬或雞肉。"
+          },
+          "th": {
+            "name": "เคซาดีย่า",
+            "description": "แป้งตอร์ติญ่าย่างไส้เนื้อ หมูตุ๋น หรือไก่ กับชีสละลาย"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_itaewon_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "핏제리아오 경리단길점",
+      "category_ko": "화덕피자",
+      "category": "pizza",
+      "area_code": "itaewon",
+      "address_ko": "서울 용산구 회나무로25길 1 2층",
+      "coordinates": {
+        "lat": 37.53983,
+        "lng": 126.9915
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 825,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Pizzeria O Gyeongnidan",
+        "one_line_summary": "Naples-style wood-fired pizzeria on Gyeongnidan-gil with blistered crusts and house pasta.",
+        "how_to_eat_tips": [
+          "Share a pizza and add a pasta — portions are generous.",
+          "Try the Margherita to judge the dough, then the Quattro Funghi."
+        ],
+        "ordering_tip": "Staff order; pizzas are baked to order, allow 15 minutes."
+      },
+      "ja": {
+        "name": "ピッツェリア・オ 経理団通り店",
+        "one_line_summary": "経理団通りの薪窯ナポリピザ店。香ばしい生地とパスタが人気。",
+        "how_to_eat_tips": [
+          "ピザをシェアしてパスタを追加するのがおすすめ。",
+          "まずはマルゲリータで生地を味わって。"
+        ],
+        "ordering_tip": "スタッフ注文。ピザは焼きたて提供まで約15分。"
+      },
+      "zh-TW": {
+        "name": "Pizzeria O 經理團街店",
+        "one_line_summary": "經理團街的拿坡里柴窯披薩專賣，餅皮酥香、附自製義大利麵。",
+        "how_to_eat_tips": [
+          "披薩份量足，建議分享再加一道義大利麵。",
+          "先點瑪格麗特品嚐餅皮，再試四種菇披薩。"
+        ],
+        "ordering_tip": "由店員點餐，披薩現烤約需 15 分鐘。"
+      },
+      "th": {
+        "name": "พิซเซเรียโอ เกียงนิดัน",
+        "one_line_summary": "ร้านพิซซ่าเตาฟืนสไตล์นาโปลีบนถนนคย็องนิดัน แป้งกรอบหอม พร้อมพาสต้าทำเอง",
+        "how_to_eat_tips": [
+          "พิซซ่าจานใหญ่ แนะนำแบ่งกันแล้วเพิ่มพาสต้า",
+          "ลองมาการิตาก่อนเพื่อชิมแป้ง แล้วค่อยลองควอตโตรฟองกี"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน พิซซ่าอบสดใช้เวลาประมาณ 15 นาที"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_itaewon_003_01",
+        "name_ko": "마르게리따",
+        "price_krw": 17900,
+        "localizations": {
+          "en": {
+            "name": "Margherita",
+            "description": "Tomato, mozzarella and fresh basil on a Neapolitan crust."
+          },
+          "ja": {
+            "name": "マルゲリータ",
+            "description": "トマト、モッツァレラ、バジル定番。"
+          },
+          "zh-TW": {
+            "name": "瑪格麗特",
+            "description": "番茄、莫札瑞拉與新鮮羅勒。"
+          },
+          "th": {
+            "name": "มาการิต้า",
+            "description": "มะเขือเทศ มอสซาเรลลา และใบโหระพาสด บนแป้งนาโปลี"
+          }
+        }
+      },
+      {
+        "menu_id": "m_itaewon_003_02",
+        "name_ko": "콰트로 풍기",
+        "price_krw": 19900,
+        "localizations": {
+          "en": {
+            "name": "Quattro Funghi",
+            "description": "Four mushroom pizza with truffle oil."
+          },
+          "ja": {
+            "name": "クアトロ・フンギ",
+            "description": "4種のキノコとトリュフオイル。"
+          },
+          "zh-TW": {
+            "name": "四種菇披薩",
+            "description": "四種蕈菇搭配松露油。"
+          },
+          "th": {
+            "name": "ควอตโตรฟองกี",
+            "description": "พิซซ่าเห็ด 4 ชนิด น้ำมันทรัฟเฟิล"
+          }
+        }
+      },
+      {
+        "menu_id": "m_itaewon_003_03",
+        "name_ko": "부라티나",
+        "price_krw": 28900,
+        "localizations": {
+          "en": {
+            "name": "Buratina",
+            "description": "Tomato, buffalo mozzarella, bocconcini and creamy burrata."
+          },
+          "ja": {
+            "name": "ブラティーナ",
+            "description": "トマトとブッラータチーズの濃厚な味わい。"
+          },
+          "zh-TW": {
+            "name": "布拉塔起司披薩",
+            "description": "番茄、水牛莫札瑞拉與布拉塔起司。"
+          },
+          "th": {
+            "name": "บูราตินา",
+            "description": "มะเขือเทศ มอสซาเรลล่าควาย และบูราต้าเนื้อครีม"
+          }
+        }
+      },
+      {
+        "menu_id": "m_itaewon_003_04",
+        "name_ko": "라구파스타",
+        "price_krw": 29900,
+        "localizations": {
+          "en": {
+            "name": "Ragù Pasta",
+            "description": "Fresh pasta with slow-cooked meat ragù by Michelin-star chef Lee Jun."
+          },
+          "ja": {
+            "name": "ラグーパスタ",
+            "description": "ミシュランスターシェフの煮込み肉ラグーの生パスタ。"
+          },
+          "zh-TW": {
+            "name": "肉醬義大利麵",
+            "description": "米其林主廚慢燉肉醬手工生麵。"
+          },
+          "th": {
+            "name": "พาสต้ารากู",
+            "description": "พาสต้าเส้นสดกับซอสเนื้อตุ๋นของเชฟมิชลิน อี จุน"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_cheongdam_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "아베크 청담",
+      "category_ko": "한식·이태리 퓨전",
+      "category": "fusion",
+      "area_code": "cheongdam",
+      "address_ko": "서울 강남구 선릉로 823 한양타운빌딩 1층",
+      "coordinates": {
+        "lat": 37.52583,
+        "lng": 127.03915
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 1611,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Avecque Cheongdam",
+        "one_line_summary": "K-Italian fusion all-day dining in Cheongdam with uni cream pasta, Hanwoo LA galbi and a French-style dining room.",
+        "how_to_eat_tips": [
+          "Try the sea urchin cream pasta and the LA galbi butter sauce.",
+          "Bar seating makes it easy to dine solo."
+        ],
+        "ordering_tip": "Staff order; Beef Wellington dinner needs advance booking."
+      },
+      "ja": {
+        "name": "アベック 清潭",
+        "one_line_summary": "清潭のK-イタリアン・フュージョン。ウニクリームパスタと韓牛LAカルビが名物。",
+        "how_to_eat_tips": [
+          "ウニクリームパスタとLAカルビをぜひ。",
+          "バー席なら一人でも入りやすい。"
+        ],
+        "ordering_tip": "スタッフ注文。ビーフウェリントンは事前予約制。"
+      },
+      "zh-TW": {
+        "name": "Avecque 清潭（韓義融合）",
+        "one_line_summary": "清潭的韓義融合全天候餐廳，招牌是海膽奶油義大利麵與韓牛 LA 排骨。",
+        "how_to_eat_tips": [
+          "必試海膽奶油義大利麵與韓牛 LA 排骨。",
+          "吧檯座位一個人用餐也自在。"
+        ],
+        "ordering_tip": "由店員點餐，威靈頓牛排需提前預約。"
+      },
+      "th": {
+        "name": "อาแบก ชองดัม",
+        "one_line_summary": "ร้านฟิวชันเกาหลี-อิตาลีในชองดัม เปิดทั้งวัน ขึ้นชื่อพาสต้าซีอิฮูนครีมและซี่โครง LA ฮันอู",
+        "how_to_eat_tips": [
+          "ลองพาสต้าซีอิฮูนครีมกับซี่โครง LA ฮันอู",
+          "นั่งบาร์ได้ สะดวกสำหรับคนเดียว"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน บีฟเวลลิงตันต้องจองล่วงหน้า"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_cheongdam_001_01",
+        "name_ko": "우니 크림 파스타",
+        "price_krw": 38000,
+        "localizations": {
+          "en": {
+            "name": "Uni Cream Pasta",
+            "description": "Sea urchin cream pasta with a salted kelp base and rich uni topping."
+          },
+          "ja": {
+            "name": "ウニクリームパスタ",
+            "description": "塩昆布ベースのソースにウニを贅沢に。"
+          },
+          "zh-TW": {
+            "name": "海膽奶油義大利麵",
+            "description": "鹽昆布底醬拌入大量海膽的奶油麵。"
+          },
+          "th": {
+            "name": "พาสต้าซีอิฮูนครีม",
+            "description": "พาสต้าซอสครีมซีอิฮูนเค็มหวานหอมมัน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_cheongdam_001_02",
+        "name_ko": "봉골레 파스타",
+        "price_krw": 26000,
+        "localizations": {
+          "en": {
+            "name": "Vongole Pasta",
+            "description": "Oil-based clam pasta with zucchini, cherry tomato and lemon."
+          },
+          "ja": {
+            "name": "ボンゴレパスタ",
+            "description": "アサリとズッキーニ、レモンのオイルパスタ。"
+          },
+          "zh-TW": {
+            "name": "蛤蜊義大利麵",
+            "description": "蛤蜊、節瓜、小番茄與檸檬的清炒風味。"
+          },
+          "th": {
+            "name": "พาสต้าหอยลาย",
+            "description": "พาสต้าน้ำมันมะกอกหอยลาย บวบ มะเขือเทศ และเลมอน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_cheongdam_001_03",
+        "name_ko": "아베크 LA갈비",
+        "price_krw": 65000,
+        "localizations": {
+          "en": {
+            "name": "Avecque LA Galbi",
+            "description": "Hanwoo LA galbi with neungi mushroom butter sauce and wasabi gremolata."
+          },
+          "ja": {
+            "name": "LAカルビ",
+            "description": "韓牛LAカルビに霊芝菇バターソース。"
+          },
+          "zh-TW": {
+            "name": "LA 牛小排",
+            "description": "韓牛 LA 排骨佐桑黃菇奶油醬。"
+          },
+          "th": {
+            "name": "ซี่โครง LA อาแบก",
+            "description": "ซี่โครงวัวฮันอู LA กับซอสเนยเห็ดนึงและวาซาบิ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_cheongdam_001_04",
+        "name_ko": "랍스터 플래터",
+        "price_krw": 67000,
+        "localizations": {
+          "en": {
+            "name": "Lobster Platter",
+            "description": "Lobster tail, house mac and cheese, fries and butter bun."
+          },
+          "ja": {
+            "name": "ロブスタープラッター",
+            "description": "ロブスターの尾、マック＆チーズ、ポテト。"
+          },
+          "zh-TW": {
+            "name": "龍蝦拼盤",
+            "description": "龍蝦尾、起司通心麵、薯條與奶油麵包。"
+          },
+          "th": {
+            "name": "ถาดล็อบสเตอร์",
+            "description": "หางล็อบสเตอร์ มักแอนด์ชีสสูตรร้าน เฟรนช์ฟรายส์ และขนมปังเนย"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_cheongdam_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "청담 백송",
+      "category_ko": "한우 구이",
+      "category": "bbq",
+      "area_code": "cheongdam",
+      "address_ko": "서울 강남구 도산대로100길 13 1층, 2층",
+      "coordinates": {
+        "lat": 37.52391,
+        "lng": 127.05201
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 482,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": false,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Cheongdam Baeksong",
+        "one_line_summary": "Premium Hanwoo beef barbecue tucked away on Dosan-daero 100-gil, with lunch sets and valet parking.",
+        "how_to_eat_tips": [
+          "Ask for the weekday lunch set (until 3pm) for a 15% meat discount.",
+          "The Hanwoo yukhoe and beef rib soup are great starters."
+        ],
+        "ordering_tip": "Staff order; meat portions are 120–150g each."
+      },
+      "ja": {
+        "name": "清潭ペクソン（白松）",
+        "one_line_summary": "清潭のプレミアム韓牛焼肉店。ランチ定食とバレットパーキングあり。",
+        "how_to_eat_tips": [
+          "平日ランチタイム（15時まで）は肉15%オフ。",
+          "韓牛ユッケやカルビタンもおすすめ。"
+        ],
+        "ordering_tip": "スタッフ注文。肉は1人前120〜150g。"
+      },
+      "zh-TW": {
+        "name": "清潭 白松（韓牛燒肉）",
+        "one_line_summary": "清潭高級韓牛燒肉店，提供午間定食與代客泊車。",
+        "how_to_eat_tips": [
+          "平日下午 3 點前午餐時段肉品 85 折。",
+          "韓牛生牛肉與牛排骨湯也很推薦。"
+        ],
+        "ordering_tip": "由店員點餐，肉品每份 120–150g。"
+      },
+      "th": {
+        "name": "ชองดัม แพกซง",
+        "one_line_summary": "ร้านปิ้งย่างเนื้อฮันอูพรีเมียมในซอยโทซันแดโร 100-gil มีเซ็ตมื้อกลางวันและบริการวาเลต์",
+        "how_to_eat_tips": [
+          "เซ็ตมื้อกลางวันวันธรรมดาถึงบ่าย 3 โมง เนื้อลด 15%",
+          "ลองเนื้อสดฮันอูและซุปซี่โครงวัว"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน เนื้อชิ้นละ 120–150 กรัม"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_cheongdam_002_01",
+        "name_ko": "백송 프리미엄 서대살 (150g)",
+        "price_krw": 38000,
+        "localizations": {
+          "en": {
+            "name": "Baeksong Premium Seodae-sal (150g)",
+            "description": "Rare premium Hanwoo cut with deep marbling, grilled over charcoal."
+          },
+          "ja": {
+            "name": "特選ソデ살（150g）",
+            "description": "希少な韓牛の霜降り部位を炭火で。"
+          },
+          "zh-TW": {
+            "name": "特選韓牛서대살（150g）",
+            "description": "稀有油花部位，炭火現烤。"
+          },
+          "th": {
+            "name": "เนื้อฮันอูพรีเมียมซอแดซัล (150 กรัม)",
+            "description": "เนื้อฮันอูส่วนหายากมันแทรกสวย ย่างถ่าน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_cheongdam_002_02",
+        "name_ko": "백송 특등심 (120g)",
+        "price_krw": 48000,
+        "localizations": {
+          "en": {
+            "name": "Baeksong Special Sirloin (120g)",
+            "description": "Thick-cut Hanwoo sirloin with rich beef flavor."
+          },
+          "ja": {
+            "name": "特選ロース（120g）",
+            "description": "厚切り韓牛ロース。"
+          },
+          "zh-TW": {
+            "name": "特選韓牛里肌（120g）",
+            "description": "厚切韓牛里肌，肉香濃郁。"
+          },
+          "th": {
+            "name": "สันนอกฮันอูพิเศษ (120 กรัม)",
+            "description": "สันนอกฮันอูชิ้นหนา รสเนื้อเข้มข้น"
+          }
+        }
+      },
+      {
+        "menu_id": "m_cheongdam_002_03",
+        "name_ko": "한우 육회 (150g)",
+        "price_krw": 28000,
+        "localizations": {
+          "en": {
+            "name": "Hanwoo Beef Tartare (150g)",
+            "description": "Fresh Hanwoo raw beef with pear and sesame oil."
+          },
+          "ja": {
+            "name": "韓牛ユッケ（150g）",
+            "description": "梨とごま油で和えた新鮮な韓牛。"
+          },
+          "zh-TW": {
+            "name": "韓牛生牛肉（150g）",
+            "description": "韓牛生牛肉拌梨與麻油。"
+          },
+          "th": {
+            "name": "เนื้อสดฮันอู (150 กรัม)",
+            "description": "เนื้อฮันอูสดคลุกน้ำมันงาและสาลี่"
+          }
+        }
+      },
+      {
+        "menu_id": "m_cheongdam_002_04",
+        "name_ko": "백송 왕 갈비탕",
+        "price_krw": 17000,
+        "localizations": {
+          "en": {
+            "name": "Baeksong King Beef Rib Soup",
+            "description": "Generous clear beef short-rib soup simmered for hours."
+          },
+          "ja": {
+            "name": "王カルビタン",
+            "description": "じっくり煮込んだ具だくさんのカルビスープ。"
+          },
+          "zh-TW": {
+            "name": "白松牛排骨湯",
+            "description": "長時間燉煮、肉量十足的牛排骨湯。"
+          },
+          "th": {
+            "name": "ซุปซี่โครงวัวจัมโบ้",
+            "description": "ซุปซี่โครงวัวใสตุ๋นนาน เนื้อเยอะ"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_cheongdam_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "먼데이투선데이",
+      "category_ko": "브런치·와인바",
+      "category": "brunch",
+      "area_code": "cheongdam",
+      "address_ko": "서울 강남구 도산대로67길 13-3 EMPRESS빌딩 B1층",
+      "coordinates": {
+        "lat": 37.52468,
+        "lng": 127.04416
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.8,
+      "review_count": 755,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Monday to Sunday Cheongdam",
+        "one_line_summary": "All-day brunch and wine bar with French toast, kimchi fried rice and beef bourguignon in a garden terrace.",
+        "how_to_eat_tips": [
+          "The original French toast and kimchi fried rice are the signature plates.",
+          "Pet-friendly terrace seats are available."
+        ],
+        "ordering_tip": "Staff order; brunch plates are served until 5pm."
+      },
+      "ja": {
+        "name": "マンデートゥサンデー 清潭",
+        "one_line_summary": "テラスのあるオールデイ・ブランチ＆ワインバー。フレンチトーストとキムチ炒飯が看板。",
+        "how_to_eat_tips": [
+          "オリジナル・フレンチトーストとキムチ炒飯は必食。",
+          "ペット同伴OKのテラス席あり。"
+        ],
+        "ordering_tip": "スタッフ注文。ブランチプレートは17時まで。"
+      },
+      "zh-TW": {
+        "name": "Monday to Sunday 清潭",
+        "one_line_summary": "全天候早午餐與葡萄酒吧，招牌是法式吐司與泡菜炒飯，附花園露台。",
+        "how_to_eat_tips": [
+          "原味法式吐司與泡菜炒飯是招牌。",
+          "露台座位歡迎攜帶寵物。"
+        ],
+        "ordering_tip": "由店員點餐，早午餐供應至下午 5 點。"
+      },
+      "th": {
+        "name": "มันเดย์ทูซันเดย์ ชองดัม",
+        "one_line_summary": "บรันช์และไวน์บาร์เปิดทั้งวันในชองดัม ขึ้นชื่อเฟรนช์โทสต์ ข้าวผัดกิมจิ และเนื้อบอร์กีญง มีระเบียงสวน",
+        "how_to_eat_tips": [
+          "เฟรนช์โทสต์สูตรออริจินัลและข้าวผัดกิมจิเป็นซิกเนเจอร์",
+          "มีที่นั่งระเบียงให้สัตว์เลี้ยง"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน เมนูบรันช์เสิร์ฟถึง 17:00"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_cheongdam_003_01",
+        "name_ko": "오리지널 프렌치 토스트",
+        "price_krw": 28000,
+        "localizations": {
+          "en": {
+            "name": "Original French Toast",
+            "description": "Thick brioche soaked in egg and butter, served with cream and fruit."
+          },
+          "ja": {
+            "name": "オリジナル・フレンチトースト",
+            "description": "卵とバターに浸した厚切りブリオッシュ。"
+          },
+          "zh-TW": {
+            "name": "原味法式吐司",
+            "description": "厚切布里歐吸入蛋奶與奶油香。"
+          },
+          "th": {
+            "name": "เฟรนช์โทสต์สูตรออริจินัล",
+            "description": "ขนมปังบริยอชชิ้นหนาชุบไข่และเนย เสิร์ฟกับครีมและผลไม้"
+          }
+        }
+      },
+      {
+        "menu_id": "m_cheongdam_003_02",
+        "name_ko": "고슬고슬 인생 김치 볶음밥",
+        "price_krw": 25000,
+        "localizations": {
+          "en": {
+            "name": "Kimchi Fried Rice",
+            "description": "Pork belly kimchi fried rice cooked to a fluffy finish."
+          },
+          "ja": {
+            "name": "キムチ炒飯",
+            "description": "サムギョプサル入りのふわふわキムチ炒飯。"
+          },
+          "zh-TW": {
+            "name": "泡菜炒飯",
+            "description": "五花肉泡菜炒飯，粒粒分明。"
+          },
+          "th": {
+            "name": "ข้าวผัดกิมจิ",
+            "description": "ข้าวผัดกิมจิใส่หมูสามชั้น เม็ดข้าวร่วน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_cheongdam_003_03",
+        "name_ko": "비프 브루기뇽",
+        "price_krw": 46000,
+        "localizations": {
+          "en": {
+            "name": "Beef Bourguignon",
+            "description": "French-style beef rib stew slow-cooked in Pinot Noir."
+          },
+          "ja": {
+            "name": "ブフ・ブルギニョン",
+            "description": "ピノノワールでじっくり煮込んだ牛肉の赤ワイン煮。"
+          },
+          "zh-TW": {
+            "name": "紅酒燉牛肉",
+            "description": "以黑皮諾紅酒慢燉的牛肉。"
+          },
+          "th": {
+            "name": "เนื้อบอร์กีญง",
+            "description": "เนื้อตุ๋นสไตล์ฝรั่งเศสในไวน์ปีโนนัวร์"
+          }
+        }
+      },
+      {
+        "menu_id": "m_cheongdam_003_04",
+        "name_ko": "우삼겹 카므라이스",
+        "price_krw": 26000,
+        "localizations": {
+          "en": {
+            "name": "Beef Brisket Omurice",
+            "description": "Curry and omurice fusion topped with grilled beef brisket."
+          },
+          "ja": {
+            "name": "牛バラオムカレー",
+            "description": "牛バラをのせたカレーオムライス。"
+          },
+          "zh-TW": {
+            "name": "牛五花咖哩蛋包飯",
+            "description": "咖哩與蛋包飯的結合，鋪上烤牛五花。"
+          },
+          "th": {
+            "name": "ออมุไรซ์แกงกะหรี่เนื้อวัวสไลซ์",
+            "description": "ข้าวห่อไข่ราดแกงกะหรี่โปะเนื้อวัวสไลซ์ย่าง"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_apgujeong_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "지강한식당 압구정본점",
+      "category_ko": "낙지·낙곱새",
+      "category": "seafood",
+      "area_code": "apgujeong",
+      "address_ko": "서울 강남구 압구정로30길 17 111호, 112호, 104-1호",
+      "coordinates": {
+        "lat": 37.52635,
+        "lng": 127.02935
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.7,
+      "review_count": 1708,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 2,
+      "solo_dining_ok": true,
+      "order_method": "tablet"
+    },
+    "localizations": {
+      "en": {
+        "name": "Jigang Hansikdang Apgujeong",
+        "one_line_summary": "Korean stir-fry house famous for nakgopsae and sizzling iron-plate octopus with cheese.",
+        "how_to_eat_tips": [
+          "Order the iron-plate cheese octopus stir-fry and add rice to the plate at the end.",
+          "The lunch han-sang bibimbap is an easy solo option."
+        ],
+        "ordering_tip": "Tablet order; some dishes cannot be made milder."
+      },
+      "ja": {
+        "name": "チガン韓食堂 狎鴎亭本店",
+        "one_line_summary": "ナッコプセと鉄板タコ炒めの名店。モッツァレラチーズの鉄板タコが人気。",
+        "how_to_eat_tips": [
+          "鉄板チーズタコ炒めは最後にご飯を混ぜて。",
+          "ランチのビビンバはおひとりさま向け。"
+        ],
+        "ordering_tip": "卓上タブレットで注文。"
+      },
+      "zh-TW": {
+        "name": "Jigang 韓食堂 狎鷗亭本店",
+        "one_line_summary": "以辣炒章魚腸蝦與鐵板起司章魚聞名的韓食店。",
+        "how_to_eat_tips": [
+          "鐵板起司章魚炒到最後可加飯拌炒。",
+          "午間拌飯套餐適合一人用餐。"
+        ],
+        "ordering_tip": "桌邊平板點餐。"
+      },
+      "th": {
+        "name": "จีกัง ฮันซิกดัง อัพกูจอง",
+        "one_line_summary": "ร้านอาหารเกาหลีขึ้นชื่อนัคกบแซและปลาหมึกผัดกระทะร้อนใส่ชีส",
+        "how_to_eat_tips": [
+          "ปลาหมึกผัดกระทะชีสค่อยผสมข้าวตอนท้าย",
+          "มื้อกลางวันมีข้าวยำเซ็ตเหมาะกับคนเดียว"
+        ],
+        "ordering_tip": "สั่งผ่านแท็บเล็ตบนโต๊ะ"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_apgujeong_001_01",
+        "name_ko": "차돌낙곱새",
+        "price_krw": 20000,
+        "localizations": {
+          "en": {
+            "name": "Chadol Nakgopsae",
+            "description": "Signature octopus, beef brisket, tripe and shrimp stir-fry."
+          },
+          "ja": {
+            "name": "チャドル・ナッコプセ",
+            "description": "牛バラ、タコ、ホルモン、エビの旨辛炒め。"
+          },
+          "zh-TW": {
+            "name": "牛五花辣炒章魚腸蝦",
+            "description": "牛五花、章魚、牛腸與蝦的香辣拌炒。"
+          },
+          "th": {
+            "name": "ชาดลนัคกบแซ",
+            "description": "ปลาหมึก เนื้อวัวสไลซ์ ไส้วัว และกุ้งผัดซอสเผ็ด"
+          }
+        }
+      },
+      {
+        "menu_id": "m_apgujeong_001_02",
+        "name_ko": "낙곱새",
+        "price_krw": 17000,
+        "localizations": {
+          "en": {
+            "name": "Nakgopsae",
+            "description": "Classic octopus, tripe and shrimp stir-fry."
+          },
+          "ja": {
+            "name": "ナッコプセ",
+            "description": "タコ、牛ホルモン、エビの定番。"
+          },
+          "zh-TW": {
+            "name": "辣炒章魚腸蝦",
+            "description": "經典章魚、牛腸與蝦的辣炒。"
+          },
+          "th": {
+            "name": "นัคกบแซ",
+            "description": "ปลาหมึก ไส้วัว และกุ้งผัดรสเผ็ดคลาสสิก"
+          }
+        }
+      },
+      {
+        "menu_id": "m_apgujeong_001_03",
+        "name_ko": "철판 구룡포 오곱새",
+        "price_krw": 21000,
+        "localizations": {
+          "en": {
+            "name": "Iron-Plate Guryongpo Squid Ojingeo-gopsae",
+            "description": "Whole Guryongpo squid with Hanwoo tripe and shrimp on a sizzling plate."
+          },
+          "ja": {
+            "name": "鉄板九龍浦イカ・オコプセ",
+            "description": "九龍浦のイカ、韓牛ホルモン、エビの旨辛鉄板。"
+          },
+          "zh-TW": {
+            "name": "鐵板九龍浦魷魚腸蝦",
+            "description": "九龍浦整隻魷魚搭配韓牛腸與蝦。"
+          },
+          "th": {
+            "name": "หมึกกูรยงโปกระทะร้อน",
+            "description": "หมึกทั้งตัวจากกูรยงโป ไส้วัวฮันอู และกุ้งบนกระทะร้อน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_apgujeong_001_04",
+        "name_ko": "철판 차돌 임실치즈낙지볶음",
+        "price_krw": 25500,
+        "localizations": {
+          "en": {
+            "name": "Iron-Plate Brisket Cheese Octopus Stir-Fry",
+            "description": "Tender octopus and beef brisket topped with melted Imsil mozzarella."
+          },
+          "ja": {
+            "name": "鉄板牛バラ・任実チーズタコ炒め",
+            "description": "タコと牛バラに任実モッツァレラをとろかせて。"
+          },
+          "zh-TW": {
+            "name": "鐵板牛五花任實起司章魚",
+            "description": "章魚與牛五花裹上融化的任實莫札瑞拉。"
+          },
+          "th": {
+            "name": "ปลาหมึกผัดชีสอิมชิลกับเนื้อวัวกระทะร้อน",
+            "description": "ปลาหมึกและเนื้อวัวสไลซ์โปะโมซซาเรลล่าอิมชิลละลาย"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_apgujeong_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "압구정미역",
+      "category_ko": "미역국",
+      "category": "stew",
+      "area_code": "apgujeong",
+      "address_ko": "서울 강남구 압구정로30길 17 105호",
+      "coordinates": {
+        "lat": 37.52645,
+        "lng": 127.02942
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 459,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Apgujeong Miyeok",
+        "one_line_summary": "Neighborhood seaweed-soup specialist serving flounder and oyster miyeok-guk with stone-pot rice.",
+        "how_to_eat_tips": [
+          "Pair the seaweed soup with the hot stone-pot rice for a comforting meal.",
+          "The boneless flounder miyeok-guk is the signature — mild and clean."
+        ],
+        "ordering_tip": "Staff order; comes with a hot stone pot of rice."
+      },
+      "ja": {
+        "name": "狎鴎亭ワカメ（アックジョン・ミヨク）",
+        "one_line_summary": "ワカメスープ専門店。カレイや牡蠣のミヨククを石釜ご飯と一緒に。",
+        "how_to_eat_tips": [
+          "熱々の石釜ご飯と一緒に楽しんで。",
+          "骨なしカレイのミヨククが看板。"
+        ],
+        "ordering_tip": "スタッフ注文。石釜ご飯付き。"
+      },
+      "zh-TW": {
+        "name": "狎鷗亭海帶湯",
+        "one_line_summary": "海帶湯專門店，提供比目魚與牡蠣海帶湯配石鍋飯。",
+        "how_to_eat_tips": [
+          "搭配熱騰騰的石鍋飯一起吃最暖心。",
+          "招牌是去骨比目魚海帶湯，清甜不辣。"
+        ],
+        "ordering_tip": "由店員點餐，附熱石鍋飯。"
+      },
+      "th": {
+        "name": "อัพกูจองมียอค",
+        "one_line_summary": "ร้านซุปสาหร่ายเกาหลี เชี่ยวชาญปลาลิ้นหมาและหอยนางรม เสิร์ฟพร้อมข้าวหม้อหินร้อน",
+        "how_to_eat_tips": [
+          "ทานคู่ข้าวหม้อหินร้อนๆ อุ่นท้องมาก",
+          "ซุปสาหร่ายปลาลิ้นหมาไม่มีก้างเป็นซิกเนเจอร์"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน เสิร์ฟพร้อมข้าวหม้อหิน"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_apgujeong_002_01",
+        "name_ko": "순살가자미 미역국",
+        "price_krw": 15000,
+        "localizations": {
+          "en": {
+            "name": "Boneless Flounder Seaweed Soup",
+            "description": "Mild clear seaweed soup with tender boneless flounder."
+          },
+          "ja": {
+            "name": "骨なしカレイのワカメスープ",
+            "description": "骨なしカレイとワカメの優しいスープ。"
+          },
+          "zh-TW": {
+            "name": "去骨比目魚海帶湯",
+            "description": "去骨比目魚與海帶的清甜湯品。"
+          },
+          "th": {
+            "name": "ซุปสาหร่ายปลาลิ้นหมาไม่มีก้าง",
+            "description": "ซุปสาหร่ายรสอ่อนกับเนื้อปลาลิ้นหมาไม่มีก้าง"
+          }
+        }
+      },
+      {
+        "menu_id": "m_apgujeong_002_02",
+        "name_ko": "통영굴 미역국+솥밥",
+        "price_krw": 22000,
+        "localizations": {
+          "en": {
+            "name": "Tongyeong Oyster Seaweed Soup + Stone-Pot Rice",
+            "description": "Briny Tongyeong oysters in seaweed soup with a stone pot of rice."
+          },
+          "ja": {
+            "name": "統営カキのワカメスープ＋石釜ご飯",
+            "description": "統営産カキの旨みたっぷりなスープ。"
+          },
+          "zh-TW": {
+            "name": "統營牡蠣海帶湯＋石鍋飯",
+            "description": "統營牡蠣入海帶湯，附石鍋飯。"
+          },
+          "th": {
+            "name": "ซุปสาหร่ายหอยนางรมทงยอง + ข้าวหม้อหิน",
+            "description": "หอยนางรมทงยองในซุปสาหร่าย เสิร์ฟกับข้าวหม้อหิน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_apgujeong_002_03",
+        "name_ko": "가자미 미역국+솥밥",
+        "price_krw": 17000,
+        "localizations": {
+          "en": {
+            "name": "Flounder Seaweed Soup + Stone-Pot Rice",
+            "description": "Clean flounder seaweed soup with stone-pot rice."
+          },
+          "ja": {
+            "name": "カレイのワカメスープ＋石釜ご飯",
+            "description": "カレイの旨みが広がるあっさりスープ。"
+          },
+          "zh-TW": {
+            "name": "比目魚海帶湯＋石鍋飯",
+            "description": "比目魚海帶湯搭配石鍋飯。"
+          },
+          "th": {
+            "name": "ซุปสาหร่ายปลาลิ้นหมา + ข้าวหม้อหิน",
+            "description": "ซุปสาหร่ายปลาลิ้นหมาแบบใส เสิร์ฟพร้อมข้าวหม้อหิน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_apgujeong_002_04",
+        "name_ko": "보리새우 애호박전",
+        "price_krw": 18000,
+        "localizations": {
+          "en": {
+            "name": "Barley Shrimp & Zucchini Pancake",
+            "description": "Pan-fried zucchini slices studded with tiny barley shrimp."
+          },
+          "ja": {
+            "name": "アミエビとズッキーニのチヂミ",
+            "description": "ズッキーニにアミエビをのせた香ばしいチヂミ。"
+          },
+          "zh-TW": {
+            "name": "櫻蝦櫛瓜煎餅",
+            "description": "厚切櫛瓜裹上櫻蝦香煎。"
+          },
+          "th": {
+            "name": "แพนเค้กบวบกับกุ้งฝอย",
+            "description": "บวบชิ้นหนาทอดกับกุ้งฝอยหอมมัน"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_apgujeong_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "야키토리 잔잔 압구정로데오점",
+      "category_ko": "야키토리·이자카야",
+      "category": "izakaya",
+      "area_code": "apgujeong",
+      "address_ko": "서울 강남구 언주로170길 37 1층 102호",
+      "coordinates": {
+        "lat": 37.52659,
+        "lng": 127.03675
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 522,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Yakitori Zan-Zan Apgujeong Rodeo",
+        "one_line_summary": "Charcoal-grilled yakitori izakaya with a chef's 5- or 7-skewer omakase and creative small plates.",
+        "how_to_eat_tips": [
+          "Start with the 7-skewer chef's selection and add a highball or sake.",
+          "The charcoal-grilled fish and fresh pasta are surprisingly good."
+        ],
+        "ordering_tip": "Staff order; open late into the night."
+      },
+      "ja": {
+        "name": "焼き鳥 ザンザン 狎鴎亭ロデオ店",
+        "one_line_summary": "備長炭焼き鳥のイザカヤ。5本・7本のシェフおまかせ串が名物。",
+        "how_to_eat_tips": [
+          "まずは7本おまかせ串とサワーから。",
+          "炭火焼き魚や生パスタも意外な人気。"
+        ],
+        "ordering_tip": "スタッフ注文。深夜1時頃まで営業。"
+      },
+      "zh-TW": {
+        "name": "Yakitori Zan-Zan 狎鷗亭羅德奧店",
+        "one_line_summary": "炭火烤雞串居酒屋，主廚 5 串或 7 串精選套餐與創意小菜。",
+        "how_to_eat_tips": [
+          "先點 7 串主廚精選，再配沙瓦或清酒。",
+          "炭烤魚與手工生麵也很驚喜。"
+        ],
+        "ordering_tip": "由店員點餐，營業至深夜。"
+      },
+      "th": {
+        "name": "ยากิโทริ ซังซัง อัพกูจองโรดีโอ",
+        "one_line_summary": "อิซากายะยากิโทริย่างถ่าน มีเซ็ตไม้เสียบของเชฟ 5 หรือ 7 ไม้ พร้อมเมนูเล็กๆ สร้างสรรค์",
+        "how_to_eat_tips": [
+          "เริ่มจากเซ็ต 7 ไม้ของเชฟ แล้วสั่งซาวะหรือสาเก",
+          "ปลาย่างถ่านและพาสต้าเส้นสดอร่อยเกินคาด"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน เปิดถึงดึก"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_apgujeong_003_01",
+        "name_ko": "수제꼬치 5종",
+        "price_krw": 23000,
+        "localizations": {
+          "en": {
+            "name": "Chef's 5 Skewer Selection",
+            "description": "Five seasonal charcoal-grilled skewers chosen by the chef."
+          },
+          "ja": {
+            "name": "特製串5本",
+            "description": "季節の素材を使ったおまかせ串5本。"
+          },
+          "zh-TW": {
+            "name": "主廚精選5串",
+            "description": "主廚依當日食材烤製的5串。"
+          },
+          "th": {
+            "name": "เซ็ตไม้เสียบ 5 ไม้",
+            "description": "ไม้เสียบย่างถ่านคัดสรร 5 ไม้ในวันนั้น"
+          }
+        }
+      },
+      {
+        "menu_id": "m_apgujeong_003_02",
+        "name_ko": "수제꼬치 7종",
+        "price_krw": 28000,
+        "localizations": {
+          "en": {
+            "name": "Chef's 7 Skewer Selection",
+            "description": "Seven seasonal charcoal-grilled skewers — the most popular set."
+          },
+          "ja": {
+            "name": "特製串7本",
+            "description": "おまかせ串7本の人気セット。"
+          },
+          "zh-TW": {
+            "name": "主廚精選7串",
+            "description": "七串當日精選炭火串燒。"
+          },
+          "th": {
+            "name": "เซ็ตไม้เสียบ 7 ไม้",
+            "description": "ไม้เสียบย่างถ่านคัดสรร 7 ไม้ เซ็ตยอดนิยม"
+          }
+        }
+      },
+      {
+        "menu_id": "m_apgujeong_003_03",
+        "name_ko": "채끝살타다끼",
+        "price_krw": 27000,
+        "localizations": {
+          "en": {
+            "name": "Seared Beef Tenderloin Tataki",
+            "description": "Seared beef tenderloin, charred outside and juicy inside."
+          },
+          "ja": {
+            "name": "牛ヒレのたたき",
+            "description": "表面を炙ったジューシーな牛ヒレ。"
+          },
+          "zh-TW": {
+            "name": "炙燒牛菲力",
+            "description": "外層炙燒香、內裡多汁的牛菲力薄片。"
+          },
+          "th": {
+            "name": "เนื้อสันในย่างทาทากิ",
+            "description": "เนื้อสันในย่างผิวเกรียม ภายในฉ่ำ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_apgujeong_003_04",
+        "name_ko": "오꼬노미야끼",
+        "price_krw": 24000,
+        "localizations": {
+          "en": {
+            "name": "Okonomiyaki",
+            "description": "Japanese savory cabbage pancake topped with sauce and bonito flakes."
+          },
+          "ja": {
+            "name": "お好み焼き",
+            "description": "キャベツたっぷりの日本風お好み焼き。"
+          },
+          "zh-TW": {
+            "name": "大阪燒",
+            "description": "高麗菜日式鹹煎餅，淋上醬汁與柴魚。"
+          },
+          "th": {
+            "name": "โอโคโนมิยากิ",
+            "description": "แพนเค้กกะหล่ำปลีญี่ปุ่น ราดซอสและเกล็ดปลาโบนีโต"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_gangnam_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "전설의 우대갈비 강남",
+      "category_ko": "우대갈비·소갈비",
+      "category": "bbq",
+      "area_code": "gangnam",
+      "address_ko": "서울 강남구 강남대로94길 10 3층 1호",
+      "coordinates": {
+        "lat": 37.49916,
+        "lng": 127.02819
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 2930,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Legend of Udaegalbi Gangnam",
+        "one_line_summary": "Gangnam beef rib specialist grilling thick woo-dae-galbi to tender, smoky perfection.",
+        "how_to_eat_tips": [
+          "Order the 370g woo-dae-galbi and let staff cut it off the bone.",
+          "The weekday lunch beef-rib set (28,000 won) is great value."
+        ],
+        "ordering_tip": "Staff order; staff grill each table's beef ribs."
+      },
+      "ja": {
+        "name": "伝説の牛大カルビ 江南",
+        "one_line_summary": "江南の牛カルビ専門店。370gの巨大ウデカルビをスタッフが焼き上げる。",
+        "how_to_eat_tips": [
+          "名物ウデカルビ（370g）はスタッフが骨から切り離して。",
+          "平日ランチのカルビ定食（28,000ウォン）がお得。"
+        ],
+        "ordering_tip": "スタッフ注文。焼きはスタッフが担当。"
+      },
+      "zh-TW": {
+        "name": "傳說中的牛大排骨 江南",
+        "one_line_summary": "江南牛肋排專門店，370g 超大份牛大排骨由店員代烤。",
+        "how_to_eat_tips": [
+          "招牌牛大排骨（370g）由店員去骨分切。",
+          "平日午間牛肋排定食 28,000 韓元很划算。"
+        ],
+        "ordering_tip": "由店員點餐並代烤。"
+      },
+      "th": {
+        "name": "ตำนานอูแดกัลบี คังนัม",
+        "one_line_summary": "ร้านซี่โครงวัวในคังนัม ย่างซี่โครงวัวชิ้นใหญ่ 370 กรัม โดยพนักงาน",
+        "how_to_eat_tips": [
+          "สั่งอูแดกัลบี 370 กรัม พนักงานจะเลาะกระดูกและตัดให้",
+          "เซ็ตมื้อกลางวันวันธรรมดา 28,000 วอนคุ้มมาก"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน พนักงานย่างให้ทุกโต๊ะ"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_gangnam_001_01",
+        "name_ko": "전설우대갈비 (370g, 1대)",
+        "price_krw": 42000,
+        "localizations": {
+          "en": {
+            "name": "Legend Woo-dae-galbi (370g)",
+            "description": "Thick-cut beef rib grilled over charcoal — enough for one to share."
+          },
+          "ja": {
+            "name": "伝説ウデカルビ（370g）",
+            "description": "炭火で焼き上げる厚切り牛カルビ。"
+          },
+          "zh-TW": {
+            "name": "傳說牛大排骨（370g）",
+            "description": "厚切牛肋排，炭火現烤。"
+          },
+          "th": {
+            "name": "อูแดกัลบี 370 กรัม",
+            "description": "ซี่โครงวัวชิ้นหนาย่างถ่าน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gangnam_001_02",
+        "name_ko": "전설 소갈비살 (200g)",
+        "price_krw": 26000,
+        "localizations": {
+          "en": {
+            "name": "Beef Rib Finger (200g)",
+            "description": "Tender, deeply marbled beef rib finger meat."
+          },
+          "ja": {
+            "name": "牛カルビ肉（200g）",
+            "description": "柔らかく脂の甘い牛カルビ肉。"
+          },
+          "zh-TW": {
+            "name": "牛肋條肉（200g）",
+            "description": "帶油花的牛肋條肉，軟嫩香甜。"
+          },
+          "th": {
+            "name": "เนื้อซี่โครงวัว (200 กรัม)",
+            "description": "เนื้อซี่โครงวัวนุ่ม มันแทรก"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gangnam_001_03",
+        "name_ko": "전설 삼겹살 (200g)",
+        "price_krw": 22000,
+        "localizations": {
+          "en": {
+            "name": "Legend Samgyeopsal (200g)",
+            "description": "Thick-cut pork belly for those who want both beef and pork."
+          },
+          "ja": {
+            "name": "伝説サムギョプサル（200g）",
+            "description": "厚切り豚バラ。"
+          },
+          "zh-TW": {
+            "name": "傳說五花肉（200g）",
+            "description": "厚切五花肉。"
+          },
+          "th": {
+            "name": "หมูสามชั้นตำนาน (200 กรัม)",
+            "description": "หมูสามชั้นชิ้นหนา"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gangnam_001_04",
+        "name_ko": "물냉면",
+        "price_krw": 12000,
+        "localizations": {
+          "en": {
+            "name": "Cold Buckwheat Noodles",
+            "description": "Chilled broth noodles to finish after barbecue."
+          },
+          "ja": {
+            "name": "水冷麺",
+            "description": "焼肉の〆にさっぱり冷麺。"
+          },
+          "zh-TW": {
+            "name": "水冷麵",
+            "description": "烤肉後清爽收尾的冷麵。"
+          },
+          "th": {
+            "name": "บะหมี่เย็นน้ำซุป",
+            "description": "บะหมี่เย็นซุปใส ปิดท้ายหลังปิ้งย่าง"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_gangnam_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "농민백암순대 본점",
+      "category_ko": "순대국밥",
+      "category": "stew",
+      "area_code": "gangnam",
+      "address_ko": "서울 강남구 선릉로86길 40-4 1층",
+      "coordinates": {
+        "lat": 37.50371,
+        "lng": 127.05304
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.5,
+      "review_count": 2875,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "Nongmin Baegam Sundae (Main)",
+        "one_line_summary": "Cult sundae-gukbap in Gangnam with generous pork offal, mild broth and long lunch queues.",
+        "how_to_eat_tips": [
+          "Season with saeu-jeot (salted shrimp) and chili paste to taste.",
+          "Ask for sundae only if you do not want offal."
+        ],
+        "ordering_tip": "Staff order; pay at the counter."
+      },
+      "ja": {
+        "name": "ノンミン・ペガムスンデ 本店",
+        "one_line_summary": "江南の行列必至スンデクッパ店。豚の内臓がたっぷり入った優しいスープ。",
+        "how_to_eat_tips": [
+          "アミの塩辛とコチュジャンで好みの味に調整。",
+          "ホルモンが苦手ならスンデのみで注文も可能。"
+        ],
+        "ordering_tip": "スタッフ注文。会計はカウンターで。"
+      },
+      "zh-TW": {
+        "name": "農民白岩米腸 本店",
+        "one_line_summary": "江南人氣米腸湯飯，豬內臟份量十足、湯頭清爽，午餐時段常排隊。",
+        "how_to_eat_tips": [
+          "可用蝦醬與辣椒醬自行調味。",
+          "不吃內臟可請店員只要米腸。"
+        ],
+        "ordering_tip": "由店員點餐，櫃檯結帳。"
+      },
+      "th": {
+        "name": "นงมิน แพกัม ซุนแด สาขาหลัก",
+        "one_line_summary": "ร้านซุปซุนแดข้าวดังในคังนัม เครื่องในหมูแน่น น้ำซุปกลมกล่อม มื้อเที่ยงคิวยาว",
+        "how_to_eat_tips": [
+          "ปรุงรสด้วยกะปิกุ้งและโคชูจังตามชอบ",
+          "ถ้าไม่กินเครื่องใน สั่งเฉพาะซุนแดได้"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน จ่ายเงินที่เคาน์เตอร์"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_gangnam_002_01",
+        "name_ko": "국밥",
+        "price_krw": 11000,
+        "localizations": {
+          "en": {
+            "name": "Sundae Gukbap",
+            "description": "Rich pork-broth soup with sundae, offal and rice."
+          },
+          "ja": {
+            "name": "スンデクッパ",
+            "description": "スンデと豚ホルモン、ご飯入りの熱いスープ。"
+          },
+          "zh-TW": {
+            "name": "米腸湯飯",
+            "description": "米腸、豬內臟與白飯的熱湯。"
+          },
+          "th": {
+            "name": "ซุปซุนแดกับข้าว",
+            "description": "ซุปกระดูกหมูใส่ซุนแด เครื่องใน และข้าว"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gangnam_002_02",
+        "name_ko": "토종순대",
+        "price_krw": 13000,
+        "localizations": {
+          "en": {
+            "name": "Traditional Sundae",
+            "description": "Chunky Korean blood sausage served with dipping salt."
+          },
+          "ja": {
+            "name": "伝統スンデ",
+            "description": "昔ながらの韓国式スンデ。"
+          },
+          "zh-TW": {
+            "name": "傳統米腸",
+            "description": "古法韓式米腸，附沾鹽。"
+          },
+          "th": {
+            "name": "ซุนแดแบบดั้งเดิม",
+            "description": "ไส้กรอกเลือดเกาหลีโบราณ เสิร์ฟกับเกลือ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gangnam_002_03",
+        "name_ko": "모둠 수육",
+        "price_krw": 39000,
+        "localizations": {
+          "en": {
+            "name": "Assorted Boiled Pork Platter",
+            "description": "Sliced boiled pork head meat, tongue and offal for sharing."
+          },
+          "ja": {
+            "name": "茹で肉の盛り合わせ",
+            "description": "茹でた豚肉とホルモンの盛り合わせ。"
+          },
+          "zh-TW": {
+            "name": "綜合白切豬肉",
+            "description": "白切豬頭肉、豬舌與內臟拼盤。"
+          },
+          "th": {
+            "name": "จานรวมเนื้อหมูต้ม",
+            "description": "เนื้อหมูต้ม เครื่องใน และลิ้นหมูรวมกัน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gangnam_002_04",
+        "name_ko": "국밥 정식",
+        "price_krw": 17000,
+        "localizations": {
+          "en": {
+            "name": "Gukbap Set Meal",
+            "description": "Gukbap plus sundae and boiled meat on a full tray."
+          },
+          "ja": {
+            "name": "クッパ定食",
+            "description": "クッパにスンデと茹で肉が付く定食。"
+          },
+          "zh-TW": {
+            "name": "湯飯定食",
+            "description": "湯飯附米腸與白切肉。"
+          },
+          "th": {
+            "name": "เซ็ตซุปซุนแดครบชุด",
+            "description": "ซุปซุนแดพร้อมซุนแดและเนื้อต้มในถาดเดียว"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_gangnam_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "육미안 강남점",
+      "category_ko": "한우 갈비·숯불구이",
+      "category": "bbq",
+      "area_code": "gangnam",
+      "address_ko": "서울 강남구 강남대로106길 9 1층",
+      "coordinates": {
+        "lat": 37.50303,
+        "lng": 127.02635
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 1482,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "tablet"
+    },
+    "localizations": {
+      "en": {
+        "name": "Yukmian Gangnam",
+        "one_line_summary": "Dam-yang style grilled beef ribs and Hanwoo tartare, with truffle rib stone-pot rice and crab-innards fried rice.",
+        "how_to_eat_tips": [
+          "Order the XL set to try both rib cuts and pork ribs.",
+          "Finish with the cheese-bomb rib fried rice."
+        ],
+        "ordering_tip": "Tablet order; staff grill the meat for you."
+      },
+      "ja": {
+        "name": "ユクミアン 江南店",
+        "one_line_summary": "潭陽風牛カルビと韓牛ユッケの店。トリュフカルビ釜飯やカニ味噌炒飯も人気。",
+        "how_to_eat_tips": [
+          "「XLセット」で複数のカルビを少しずつ楽しめます。",
+          "〆はチーズ爆弾カルビ炒飯がおすすめ。"
+        ],
+        "ordering_tip": "卓上タブレットで注文。焼きはスタッフが担当。"
+      },
+      "zh-TW": {
+        "name": "Yukmian 江南店",
+        "one_line_summary": "潭陽風味牛肋排與韓牛生牛肉專賣，另有松露排骨石鍋飯與蟹膏炒飯。",
+        "how_to_eat_tips": [
+          "點「XL 套餐」可一次吃到多種肋排。",
+          "最後推薦加點起司爆漿排骨炒飯。"
+        ],
+        "ordering_tip": "桌邊平板點餐，店員會協助燒烤。"
+      },
+      "th": {
+        "name": "ยุกเมียน คังนัม",
+        "one_line_summary": "ร้านซี่โครงวัวย่างสไตล์ทัมยังและเนื้อสดฮันอู พร้อมข้าวหม้อหินซี่โครงทรัฟเฟิลและข้าวผัดมันปู",
+        "how_to_eat_tips": [
+          "สั่งเซ็ต XL จะได้ลองซี่โครงหลายแบบ",
+          "ปิดท้ายด้วยข้าวผัดซี่โครงชีสระเบิด"
+        ],
+        "ordering_tip": "สั่งผ่านแท็บเล็ตบนโต๊ะ พนักงานย่างให้"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_gangnam_003_01",
+        "name_ko": "담양식 안창갈비 (250g)",
+        "price_krw": 27000,
+        "localizations": {
+          "en": {
+            "name": "Dam-yang Style Beef Rib Finger (250g)",
+            "description": "Signature marinated rib finger meat, juicy and sweet."
+          },
+          "ja": {
+            "name": "潭陽風カルビ肉（250g）",
+            "description": "甘めのタレで漬けた名物カルビ肉。"
+          },
+          "zh-TW": {
+            "name": "潭陽風牛肋條（250g）",
+            "description": "招牌醃製牛肋條，多汁帶甜。"
+          },
+          "th": {
+            "name": "เนื้อซี่โครงสไตล์ทัมยัง (250 กรัม)",
+            "description": "เนื้อซี่โครงหมักสูตรทัมยัง ฉ่ำหวาน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gangnam_003_02",
+        "name_ko": "담양식 본갈비 (250g)",
+        "price_krw": 27000,
+        "localizations": {
+          "en": {
+            "name": "Dam-yang Style Beef Short Rib (250g)",
+            "description": "Traditional-style beef short rib grilled over fire."
+          },
+          "ja": {
+            "name": "潭陽風本カルビ（250g）",
+            "description": "直火で焼く本カルビ。"
+          },
+          "zh-TW": {
+            "name": "潭陽風牛排骨（250g）",
+            "description": "直火燒烤的牛排骨。"
+          },
+          "th": {
+            "name": "ซี่โครงวัวสไตล์ทัมยัง (250 กรัม)",
+            "description": "ซี่โครงวัวย่างไฟสไตล์ทัมยัง"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gangnam_003_03",
+        "name_ko": "1++ 한우 육회",
+        "price_krw": 28000,
+        "localizations": {
+          "en": {
+            "name": "1++ Hanwoo Beef Tartare",
+            "description": "Top-grade Hanwoo raw beef with egg yolk and nori."
+          },
+          "ja": {
+            "name": "1++韓牛ユッケ",
+            "description": "最高級韓牛のユッケ。卵黄と海苔で。"
+          },
+          "zh-TW": {
+            "name": "1++韓牛生牛肉",
+            "description": "頂級韓牛生牛肉，配蛋黃與海苔。"
+          },
+          "th": {
+            "name": "เนื้อสดฮันอู 1++",
+            "description": "เนื้อวัวสดฮันอูเกรดสูงสุด เสิร์ฟกับไข่แดงและสาหร่าย"
+          }
+        }
+      },
+      {
+        "menu_id": "m_gangnam_003_04",
+        "name_ko": "트러플 갈비 솥밥",
+        "price_krw": 15000,
+        "localizations": {
+          "en": {
+            "name": "Truffle Rib Stone-Pot Rice",
+            "description": "Fragrant stone-pot rice with rib meat and truffle."
+          },
+          "ja": {
+            "name": "トリュフカルビ釜飯",
+            "description": "カルビとトリュフ香る釜飯。"
+          },
+          "zh-TW": {
+            "name": "松露排骨石鍋飯",
+            "description": "排骨與松露香氣的釜飯。"
+          },
+          "th": {
+            "name": "ข้าวหม้อหินซี่โครงทรัฟเฟิล",
+            "description": "ข้าวหม้อหินหอมทรัฟเฟิลกับเนื้อซี่โครง"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_anguk_001",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "헤비스테이크 안국역점",
+      "category_ko": "스테이크",
+      "category": "steak",
+      "area_code": "anguk",
+      "address_ko": "서울 종로구 율곡로 67 1층",
+      "coordinates": {
+        "lat": 37.57734,
+        "lng": 126.98658
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 2680,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "kiosk"
+    },
+    "localizations": {
+      "en": {
+        "name": "Heavy Steak Anguk",
+        "one_line_summary": "Value-priced sizzling beef and chicken steaks with rice, soup and sides — steps from Anguk Station.",
+        "how_to_eat_tips": [
+          "Pick the set for rice, corn and soup — very filling.",
+          "The cheese-coated steaks are best eaten hot off the plate."
+        ],
+        "ordering_tip": "Order at the kiosk near the entrance."
+      },
+      "ja": {
+        "name": "ヘビーステーキ 安国駅店",
+        "one_line_summary": "安国駅近くのコスパ最強ステーキ店。ビーフ・チキンステーキを手頃に。",
+        "how_to_eat_tips": [
+          "セットにするとご飯・スープ・コーン付きで満腹。",
+          "チーズステーキは熱々のうちに。"
+        ],
+        "ordering_tip": "入口の券売機（キオスク）で注文。"
+      },
+      "zh-TW": {
+        "name": "Heavy Steak 安國站店",
+        "one_line_summary": "安國站旁的高 CP 值牛排店，提供平價牛排與雞排。",
+        "how_to_eat_tips": [
+          "點套餐附飯、玉米與湯，份量十足。",
+          "起司牛排趁熱吃最棒。"
+        ],
+        "ordering_tip": "在入口自助點餐機點餐。"
+      },
+      "th": {
+        "name": "เฮฟวี่สเต็ก อันกุก",
+        "one_line_summary": "ร้านสเต็กเนื้อและไก่ราคาคุ้มใกล้สถานีอันกุก เสิร์ฟพร้อมข้าว ซุป และเครื่องเคียง",
+        "how_to_eat_tips": [
+          "สั่งเซ็ตจะได้ข้าว ข้าวโพด และซุป อิ่มมาก",
+          "สเต็กชีสควรทานร้อนๆ"
+        ],
+        "ordering_tip": "สั่งที่ตู้คีออสก์หน้าร้าน"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_anguk_001_01",
+        "name_ko": "비프 스테이크",
+        "price_krw": 15900,
+        "localizations": {
+          "en": {
+            "name": "Beef Steak",
+            "description": "Grilled beef steak with corn, onion and soup."
+          },
+          "ja": {
+            "name": "ビーフステーキ",
+            "description": "牛ステーキにコーン、玉ねぎ、スープ付き。"
+          },
+          "zh-TW": {
+            "name": "牛排",
+            "description": "烤牛排搭配玉米、洋蔥與湯。"
+          },
+          "th": {
+            "name": "สเต็กเนื้อวัว",
+            "description": "สเต็กเนื้อวัวย่าง เสิร์ฟกับข้าวโพด หัวหอม และซุป"
+          }
+        }
+      },
+      {
+        "menu_id": "m_anguk_001_02",
+        "name_ko": "치킨 스테이크 (BBQ)",
+        "price_krw": 11900,
+        "localizations": {
+          "en": {
+            "name": "Chicken Steak (BBQ)",
+            "description": "Grilled chicken thigh with barbecue sauce."
+          },
+          "ja": {
+            "name": "チキンステーキ（BBQ）",
+            "description": "鶏もも肉のグリルにBBQソース。"
+          },
+          "zh-TW": {
+            "name": "雞排（BBQ 醬）",
+            "description": "烤雞腿排淋上烤肉醬。"
+          },
+          "th": {
+            "name": "สเต็กไก่ (บาร์บีคิว)",
+            "description": "เนื้อไก่ย่างซอสบาร์บีคิว"
+          }
+        }
+      },
+      {
+        "menu_id": "m_anguk_001_03",
+        "name_ko": "헤비매니아 스테이크 세트",
+        "price_krw": 19900,
+        "localizations": {
+          "en": {
+            "name": "Heavy Mania Steak Set",
+            "description": "Beef steak with crispy onions, rice, kimchi and soup."
+          },
+          "ja": {
+            "name": "ヘビーマニア・ステーキセット",
+            "description": "牛ステーキにクリスピーオニオン、ご飯、スープ。"
+          },
+          "zh-TW": {
+            "name": "Heavy Mania 牛排套餐",
+            "description": "牛排附酥炸洋蔥、飯、泡菜與湯。"
+          },
+          "th": {
+            "name": "เซ็ตสเต็ก Heavy Mania",
+            "description": "สเต็กเนื้อพร้อมหอมทอด ข้าว กิมจิ และซุป"
+          }
+        }
+      },
+      {
+        "menu_id": "m_anguk_001_04",
+        "name_ko": "BTS (Beef Tosi Steak)",
+        "price_krw": 33000,
+        "localizations": {
+          "en": {
+            "name": "BTS (Beef Tosi Steak)",
+            "description": "Tosi-sal steak with sweet potato mousse, mozzarella and kimchi fried rice."
+          },
+          "ja": {
+            "name": "BTS（牛トシサルステーキ）",
+            "description": "トシサルステーキにサツマイモムース、チーズ、キムチ炒飯。"
+          },
+          "zh-TW": {
+            "name": "BTS 牛肩肉牛排",
+            "description": "肩胛牛排搭配地瓜慕斯、莫札瑞拉與泡菜炒飯。"
+          },
+          "th": {
+            "name": "BTS (สเต็กเนื้อโทซี่)",
+            "description": "สเต็กเนื้อส่วนโทซี่ กับมูสหวานมัน โมซซาเรลลา และข้าวผัดกิมจิ"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_anguk_002",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "유소바 안국역점",
+      "category_ko": "소바·일식",
+      "category": "noodles",
+      "area_code": "anguk",
+      "address_ko": "서울 종로구 창덕궁1길 32 1층",
+      "coordinates": {
+        "lat": 37.57942,
+        "lng": 126.98748
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 922,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 0,
+      "solo_dining_ok": true,
+      "order_method": "tablet"
+    },
+    "localizations": {
+      "en": {
+        "name": "Yusoba Anguk",
+        "one_line_summary": "Handmade soba and tendon near Changdeokgung Palace, with tuna tataki zaru soba and grilled rockfish rice bowls.",
+        "how_to_eat_tips": [
+          "Dip the cold soba into the tsuyu and add a little wasabi.",
+          "The tuna zaru soba is the most popular order."
+        ],
+        "ordering_tip": "Tablet order; soba is made to order."
+      },
+      "ja": {
+        "name": "ユソバ 安国駅店",
+        "one_line_summary": "昌徳宮近くの手打ちそば店。マグロのたたきざるそばや焼き魚丼が名物。",
+        "how_to_eat_tips": [
+          "冷たいそばはつゆにつけて、わさびを少し。",
+          "マグロざるそばが一番人気。"
+        ],
+        "ordering_tip": "卓上タブレットで注文。"
+      },
+      "zh-TW": {
+        "name": "Yusoba 安國站店",
+        "one_line_summary": "昌德宮旁的手工蕎麥麵店，招牌是炙燒鮪魚沾麵與烤石斑魚丼。",
+        "how_to_eat_tips": [
+          "冷蕎麥沾醬汁吃，可加少許芥末。",
+          "最受歡迎的是鮪魚沾麵。"
+        ],
+        "ordering_tip": "桌邊平板點餐，現點現做。"
+      },
+      "th": {
+        "name": "ยูโซบะ อันกุก",
+        "one_line_summary": "ร้านโซบะทำมือใกล้พระราชวังชังด็อกกุง ขึ้นชื่อโซบะเย็นทูน่าย่างเทรียกิและข้าวหน้าปลากะพงย่าง",
+        "how_to_eat_tips": [
+          "จิ้มโซบะเย็นในน้ำซุป เติมวาซาบินิดหน่อย",
+          "เมนูยอดนิยมคือโซบะเย็นทูน่า"
+        ],
+        "ordering_tip": "สั่งผ่านแท็บเล็ตบนโต๊ะ ทำสดต่อออเดอร์"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_anguk_002_01",
+        "name_ko": "마구로자루소바",
+        "price_krw": 15000,
+        "localizations": {
+          "en": {
+            "name": "Tuna Zaru Soba",
+            "description": "Cold soba with seared tuna tataki, served with dipping tsuyu."
+          },
+          "ja": {
+            "name": "マグロざるそば",
+            "description": "軽く炙ったマグロをのせた冷たいざるそば。"
+          },
+          "zh-TW": {
+            "name": "鮪魚沾麵",
+            "description": "炙燒鮪魚搭配冷蕎麥與沾醬。"
+          },
+          "th": {
+            "name": "มาโงโระซารุโซบะ",
+            "description": "โซบะเย็นหน้าเนื้อทูน่าย่าง เสิร์ฟกับน้ำจิ้มสึยุ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_anguk_002_02",
+        "name_ko": "덴푸라자루소바",
+        "price_krw": 14000,
+        "localizations": {
+          "en": {
+            "name": "Tempura Zaru Soba",
+            "description": "Cold soba with crispy shrimp and vegetable tempura."
+          },
+          "ja": {
+            "name": "天ぷらざるそば",
+            "description": "エビと野菜の天ぷら付きざるそば。"
+          },
+          "zh-TW": {
+            "name": "天婦羅沾麵",
+            "description": "冷蕎麥搭配酥脆蝦與蔬菜天婦羅。"
+          },
+          "th": {
+            "name": "เท็มปุระซารุโซบะ",
+            "description": "โซบะเย็นพร้อมเท็มปุระกุ้งและผักทอดกรอบ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_anguk_002_03",
+        "name_ko": "자루소바",
+        "price_krw": 11000,
+        "localizations": {
+          "en": {
+            "name": "Zaru Soba",
+            "description": "Simple cold buckwheat noodles with tsuyu dipping sauce."
+          },
+          "ja": {
+            "name": "ざるそば",
+            "description": "シンプルな冷たいそば。"
+          },
+          "zh-TW": {
+            "name": "原味沾麵",
+            "description": "簡單經典的冷蕎麥沾麵。"
+          },
+          "th": {
+            "name": "ซารุโซบะ",
+            "description": "โซบะเย็นแบบดั้งเดิม เสิร์ฟกับน้ำจิ้มสึยุ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_anguk_002_04",
+        "name_ko": "텐동",
+        "price_krw": 15000,
+        "localizations": {
+          "en": {
+            "name": "Tendon",
+            "description": "Rice bowl topped with shrimp and vegetable tempura and sweet sauce."
+          },
+          "ja": {
+            "name": "天丼",
+            "description": "エビと野菜の天ぷらに甘タレをかけた丼。"
+          },
+          "zh-TW": {
+            "name": "天丼",
+            "description": "蝦與蔬菜天婦羅淋上甜醬的蓋飯。"
+          },
+          "th": {
+            "name": "เท็นด้ง",
+            "description": "ข้าวหน้าเท็มปุระกุ้งและผักราดซอสหวาน"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "restaurant_id": "rest_anguk_003",
+    "status": "active",
+    "basic_info": {
+      "name_ko": "플롭 안국",
+      "category_ko": "피자",
+      "category": "pizza",
+      "area_code": "anguk",
+      "address_ko": "서울 종로구 북촌로2길 5",
+      "coordinates": {
+        "lat": 37.5779,
+        "lng": 126.98606
+      }
+    },
+    "verification_metrics": {
+      "rating": 4.9,
+      "review_count": 2033,
+      "verified_at": "2026-12-20"
+    },
+    "foreigner_ux_flags": {
+      "spice_level": 1,
+      "solo_dining_ok": true,
+      "order_method": "staff"
+    },
+    "localizations": {
+      "en": {
+        "name": "PLOP Anguk",
+        "one_line_summary": "Neighborhood pizza joint near Anguk with creative Korean-topped pizzas, oven-baked pasta and buffalo wings.",
+        "how_to_eat_tips": [
+          "Try the half-and-half pizza to sample two flavors.",
+          "The green-onion cream oven pasta is a hidden favorite."
+        ],
+        "ordering_tip": "Staff order; takeout and delivery available."
+      },
+      "ja": {
+        "name": "プロップ 安国",
+        "one_line_summary": "安国駅近くのピザ店。韓国風トッピングのピザやオーブンパスタが人気。",
+        "how_to_eat_tips": [
+          "ハーフ＆ハーフで2種の味を楽しめます。",
+          "ネギクリームのオーブンパスタも隠れた人気。"
+        ],
+        "ordering_tip": "スタッフ注文。テイクアウト・配達可。"
+      },
+      "zh-TW": {
+        "name": "PLOP 安國店",
+        "one_line_summary": "安國站附近的披薩店，有韓式創意配料披薩、窯烤筆管麵與辣雞翅。",
+        "how_to_eat_tips": [
+          "可點雙拼一次吃到兩種口味。",
+          "青蔥奶油烤筆管麵是隱藏人氣款。"
+        ],
+        "ordering_tip": "由店員點餐，可外帶外送。"
+      },
+      "th": {
+        "name": "PLOP อันกุก",
+        "one_line_summary": "ร้านพิซซ่าใกล้สถานีอันกุก มีท็อปปิ้งสไตล์เกาหลี พาสต้าอบ และปีกไก่บัฟฟาโล",
+        "how_to_eat_tips": [
+          "สั่งฮาล์ฟแอนด์ฮาล์ฟเพื่อลอง 2 รสชาติ",
+          "พาสต้าอบครีมต้นหอมเป็นเมนูลับยอดนิยม"
+        ],
+        "ordering_tip": "สั่งกับพนักงาน มีบริการห่อกลับและส่ง"
+      }
+    },
+    "signature_menus": [
+      {
+        "menu_id": "m_anguk_003_01",
+        "name_ko": "플롭 마르게리타 (S)",
+        "price_krw": 21000,
+        "localizations": {
+          "en": {
+            "name": "PLOP Margherita (Small)",
+            "description": "House margherita with fresh basil and tomato sauce."
+          },
+          "ja": {
+            "name": "プロップ・マルゲリータ（S）",
+            "description": "自家製マルゲリータ。"
+          },
+          "zh-TW": {
+            "name": "PLOP 瑪格麗特（小）",
+            "description": "店內招牌瑪格麗特披薩。"
+          },
+          "th": {
+            "name": "PLOP มาร์เกอริตา (เล็ก)",
+            "description": "พิซซ่ามาร์เกอริตาสูตรร้าน"
+          }
+        }
+      },
+      {
+        "menu_id": "m_anguk_003_02",
+        "name_ko": "두 가지 맛 하프앤하프 (S)",
+        "price_krw": 23000,
+        "localizations": {
+          "en": {
+            "name": "Half & Half Pizza (Small)",
+            "description": "Choose two flavors on one pizza."
+          },
+          "ja": {
+            "name": "ハーフ＆ハーフ（S）",
+            "description": "2種類の味を1枚で楽しめる。"
+          },
+          "zh-TW": {
+            "name": "雙拼披薩（小）",
+            "description": "一張披薩任選兩種口味。"
+          },
+          "th": {
+            "name": "พิซซ่าฮาล์ฟแอนด์ฮาล์ฟ (เล็ก)",
+            "description": "เลือกได้ 2 รสในถาดเดียว"
+          }
+        }
+      },
+      {
+        "menu_id": "m_anguk_003_03",
+        "name_ko": "투머치페퍼로니 (S)",
+        "price_krw": 19000,
+        "localizations": {
+          "en": {
+            "name": "Too Much Pepperoni (Small)",
+            "description": "Loaded pepperoni pizza with extra cheese."
+          },
+          "ja": {
+            "name": "トゥーマッチ・ペパロニ（S）",
+            "description": "ペパロニたっぷりのピザ。"
+          },
+          "zh-TW": {
+            "name": "滿滿臘腸（小）",
+            "description": "鋪滿義式臘腸與起司。"
+          },
+          "th": {
+            "name": "ทูมัชเปปเปอโรนี (เล็ก)",
+            "description": "พิซซ่าเปปเปอโรนีแน่นๆ ชีสเยอะ"
+          }
+        }
+      },
+      {
+        "menu_id": "m_anguk_003_04",
+        "name_ko": "대파 크림 오븐 파스타",
+        "price_krw": 13500,
+        "localizations": {
+          "en": {
+            "name": "Green Onion Cream Oven Pasta",
+            "description": "Penna pasta baked in a rich green-onion cream sauce."
+          },
+          "ja": {
+            "name": "ネギクリームのオーブンパスタ",
+            "description": "ネギの甘みが効いた濃厚クリームパスタ。"
+          },
+          "zh-TW": {
+            "name": "青蔥奶油烤筆管麵",
+            "description": "青蔥香氣融入濃郁奶油醬的烤筆管麵。"
+          },
+          "th": {
+            "name": "พาสต้าอบครีมต้นหอม",
+            "description": "เพนเน่อบซอสครีมต้นหอมเข้มข้น"
+          }
+        }
+      }
+    ]
+  }
+];
 
     const state = {
       lang: "en",
@@ -649,8 +5099,8 @@
       category: "all",
       soloOnly: false,
       mildOnly: false,
-      restaurants: SAMPLE_RESTAURANTS,
-      sourceLabel: "Sample (5)",
+      restaurants: VERIFIED_RESTAURANTS,
+      sourceLabel: "Verified (30)",
       selectedRestaurantId: null,
       mapSelectedId: null,
       savedMap: {}, // restaurant_id -> { restaurant_id, list_id, is_visited, planned_date, personal_note }
@@ -756,7 +5206,7 @@
 
     function renderAreaPills() {
       const t = I18N[state.lang] || I18N.en;
-      const areas = ["all", "euljiro", "seongsu", "myeongdong", "hongdae", "gwanghwamun"];
+      const areas = ["all", ...Object.keys(AREA_LABELS)];
       const html = areas.map((code) => {
         const label = code === "all" ? t.allAreas : ((AREA_LABELS[code] && AREA_LABELS[code][state.lang]) || code);
         const active = state.area === code;
@@ -1326,13 +5776,13 @@
     document.getElementById("close-source-btn").addEventListener("click", () => document.getElementById("source-modal").classList.add("hidden"));
 
     document.getElementById("load-sample-btn").addEventListener("click", () => {
-      state.restaurants = SAMPLE_RESTAURANTS;
-      state.sourceLabel = `Sample (${SAMPLE_RESTAURANTS.length})`;
+      state.restaurants = VERIFIED_RESTAURANTS;
+      state.sourceLabel = `Sample (${VERIFIED_RESTAURANTS.length})`;
       document.getElementById("source-badge-text").textContent = state.sourceLabel;
       document.getElementById("source-modal").classList.add("hidden");
       renderCategorySelect();
       renderExplore();
-      showToast("Sample data loaded");
+      showToast("Built-in data loaded");
     });
 
     function ingestJsonList(arr) {
