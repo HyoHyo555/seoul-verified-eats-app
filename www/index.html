@@ -293,11 +293,32 @@
         <button id="close-spot-btn" class="p-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">✕</button>
       </div>
 
-      <!-- Place search (OpenStreetMap Nominatim) + Pick on Map -->
+      <!-- Place search (Kakao Local when key set, else OpenStreetMap Nominatim) + Pick on Map -->
       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span id="spot-search-label" class="font-bold text-slate-800">Search Place (OpenStreetMap)</span>
-          <button id="spot-pick-map-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 shrink-0">📍 Pick on Map</button>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+            <span id="spot-search-label" class="font-bold text-slate-800">Search Place (OpenStreetMap)</span>
+            <span id="spot-search-provider-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 border border-slate-300">OpenStreetMap</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="spot-kakao-toggle-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-semibold hover:bg-amber-100 shrink-0">🔑 Kakao API Key</button>
+            <button id="spot-pick-map-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 shrink-0">📍 Pick on Map</button>
+          </div>
+        </div>
+        <div id="spot-kakao-panel" class="hidden p-2.5 rounded-lg bg-amber-50 border border-amber-200 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="spot-kakao-panel-title" class="font-bold text-amber-900">🔑 Kakao Local REST API Key</span>
+            <span id="spot-kakao-panel-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-800">Not set</span>
+          </div>
+          <p id="spot-kakao-panel-hint" class="text-[11px] text-amber-900/80 leading-snug">Paste your Kakao REST API key to search Korean places with Kakao Local. Stored only on this device.</p>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <input id="spot-kakao-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Kakao REST API key"
+              class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            <button id="spot-kakao-show-btn" type="button" class="px-2 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 font-semibold shrink-0">Show</button>
+            <button id="spot-kakao-save-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-bold hover:bg-amber-700 shrink-0">Save Key</button>
+            <button id="spot-kakao-clear-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold shrink-0">Clear</button>
+          </div>
+          <p id="spot-kakao-panel-status" class="hidden text-[11px] font-medium rounded-lg px-2 py-1 border"></p>
         </div>
         <div class="flex items-center gap-1.5">
           <input id="spot-search-input" type="text" maxlength="80" placeholder="e.g. Gwanghwamun Toast, Euljiro"
@@ -305,6 +326,9 @@
           <button id="spot-search-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-900 text-white font-bold hover:bg-slate-800 shrink-0">Search</button>
         </div>
         <p id="spot-search-status" class="hidden text-[11px] font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 bg-white text-slate-600"></p>
+        <div id="spot-search-fallback" class="hidden">
+          <button id="spot-search-fallback-btn" type="button" class="w-full py-1.5 px-2.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 text-[11px]">Search with OpenStreetMap instead</button>
+        </div>
         <div id="spot-search-results" class="hidden space-y-1.5 max-h-56 overflow-y-auto"></div>
         <div id="spot-coords-box" class="hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px]">
           <span id="spot-coords-text" class="font-semibold text-emerald-800 truncate"></span>
@@ -410,6 +434,24 @@
         <input id="sb-anon-input" type="password" placeholder="Supabase anon public key" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white" />
         <button id="fetch-supabase-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Fetch from Supabase</button>
       </div>
+
+      <div class="space-y-2 p-3 rounded-xl bg-amber-50 border border-amber-200">
+        <div class="flex items-center justify-between gap-2">
+          <div id="source-kakao-title" class="font-bold text-slate-800">3. Kakao Local API (Korean Restaurant Search)</div>
+          <span id="source-kakao-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 border border-slate-300">Not set</span>
+        </div>
+        <p id="source-kakao-hint" class="text-[11px] text-slate-600 leading-snug">Optional. Paste your Kakao REST API key to search Korean places with Kakao Local keyword search and reverse-geocode map taps. Stored only on this device.</p>
+        <div class="flex items-center gap-1.5">
+          <input id="kakao-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Kakao REST API key"
+            class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white font-mono text-[11px]" />
+          <button id="kakao-key-show-btn" type="button" class="px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold shrink-0">Show</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="kakao-key-save-btn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-semibold hover:bg-amber-700">Save Key</button>
+          <button id="kakao-key-clear-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100">Clear</button>
+        </div>
+        <p id="source-kakao-status" class="hidden text-[11px] font-medium rounded-lg px-2.5 py-1.5 border"></p>
+      </div>
     </div>
   </div>
 
@@ -508,7 +550,30 @@
         reverseFailed: "Couldn't look up the address — coordinates are kept. You can type the address.",
         addSpotHere: "＋ Add My Spot Here",
         mapTapArea: "Area: {area}",
-        mapTapHint: "Tap an empty spot on the map to add your own restaurant there."
+        mapTapHint: "Tap an empty spot on the map to add your own restaurant there.",
+        searchPlaceLabelKakao: "Search Place (Kakao Local)",
+        searchingKakao: "Searching Kakao Local…",
+        searchKakaoNoResults: "No places found on Kakao Local. Try a Korean or English name.",
+        searchKakaoAuthError: "Kakao API rejected the key (HTTP 401/403). Check your REST API key and turn ON KakaoMap [사용 설정] in Kakao Developers.",
+        searchKakaoQuotaError: "Kakao API quota exceeded (-10). Check your REST API key and KakaoMap [사용 설정] ON in Kakao Developers, or search with OpenStreetMap instead.",
+        searchKakaoError: "Kakao search failed — check your connection or search with OpenStreetMap instead.",
+        searchFallbackOsm: "Search with OpenStreetMap instead",
+        kakaoSectionTitle: "3. Kakao Local API (Korean Restaurant Search)",
+        kakaoHint: "Optional. Paste your Kakao REST API key to search Korean places with Kakao Local keyword search and reverse-geocode map taps. Stored only on this device.",
+        kakaoPanelTitle: "🔑 Kakao Local REST API Key",
+        kakaoPanelToggle: "🔑 Kakao API Key",
+        kakaoPanelHint: "Paste your Kakao REST API key to search Korean places with Kakao Local. Stored only on this device.",
+        kakaoKeyPlaceholder: "Kakao REST API key",
+        kakaoSaveKey: "Save Key",
+        kakaoClear: "Clear",
+        kakaoShow: "Show",
+        kakaoHide: "Hide",
+        kakaoBadgeActive: "Kakao Local",
+        kakaoBadgeInactive: "OpenStreetMap",
+        kakaoBadgeNotSet: "Not set",
+        kakaoStatusSaved: "Key saved — Kakao Local search is active.",
+        kakaoStatusCleared: "Key cleared — using OpenStreetMap.",
+        kakaoStatusEmpty: "Enter a Kakao REST API key first."
       },
       ja: {
         title: "ソウル厳選グルメ",
@@ -582,7 +647,30 @@
         reverseFailed: "住所を取得できませんでした — 座標は保持されます。住所は手入力できます。",
         addSpotHere: "＋ ここに訪問店を追加",
         mapTapArea: "エリア：{area}",
-        mapTapHint: "地図の何もない場所をタップすると、そこに自分のお店を追加できます。"
+        mapTapHint: "地図の何もない場所をタップすると、そこに自分のお店を追加できます。",
+        searchPlaceLabelKakao: "場所を検索（Kakao Local）",
+        searchingKakao: "Kakao Local で検索中…",
+        searchKakaoNoResults: "Kakao Local で場所が見つかりませんでした。韓国語または英語の名前でお試しください。",
+        searchKakaoAuthError: "Kakao API にキーが拒否されました（HTTP 401/403）。REST API キーを確認し、Kakao Developers で KakaoMap の［사용 설정］を ON にしてください。",
+        searchKakaoQuotaError: "Kakao API の利用上限に達しました（-10）。REST API キーと Kakao Developers の KakaoMap［사용 설정］ON を確認するか、OpenStreetMap で検索してください。",
+        searchKakaoError: "Kakao 検索に失敗しました。通信環境を確認するか、OpenStreetMap で検索してください。",
+        searchFallbackOsm: "代わりに OpenStreetMap で検索",
+        kakaoSectionTitle: "3. Kakao Local API（韓国レストラン検索）",
+        kakaoHint: "任意。Kakao REST API キーを入力すると、Kakao Local のキーワード検索と地図タップの住所取得が使えます。この端末にのみ保存されます。",
+        kakaoPanelTitle: "🔑 Kakao Local REST API キー",
+        kakaoPanelToggle: "🔑 Kakao API キー",
+        kakaoPanelHint: "Kakao REST API キーを貼り付けると、Kakao Local で韓国の場所を検索できます。この端末にのみ保存されます。",
+        kakaoKeyPlaceholder: "Kakao REST API キー",
+        kakaoSaveKey: "キーを保存",
+        kakaoClear: "クリア",
+        kakaoShow: "表示",
+        kakaoHide: "隠す",
+        kakaoBadgeActive: "Kakao Local",
+        kakaoBadgeInactive: "OpenStreetMap",
+        kakaoBadgeNotSet: "未設定",
+        kakaoStatusSaved: "キーを保存しました — Kakao Local 検索が有効です。",
+        kakaoStatusCleared: "キーを削除しました — OpenStreetMap を使用します。",
+        kakaoStatusEmpty: "先に Kakao REST API キーを入力してください。"
       },
       "zh-TW": {
         title: "首爾嚴選美食",
@@ -656,7 +744,30 @@
         reverseFailed: "無法查詢地址 — 已保留座標，地址可自行輸入。",
         addSpotHere: "＋ 在這裡新增我的店",
         mapTapArea: "區域：{area}",
-        mapTapHint: "點選地圖上的空白處，就能在那裡新增自己的餐廳。"
+        mapTapHint: "點選地圖上的空白處，就能在那裡新增自己的餐廳。",
+        searchPlaceLabelKakao: "搜尋地點（Kakao Local）",
+        searchingKakao: "正在搜尋 Kakao Local…",
+        searchKakaoNoResults: "Kakao Local 找不到地點，請改用韓文或英文名稱試試。",
+        searchKakaoAuthError: "Kakao API 拒絕了金鑰（HTTP 401/403）。請確認 REST API 金鑰，並在 Kakao Developers 開啟 KakaoMap 的［사용 설정］。",
+        searchKakaoQuotaError: "Kakao API 已達使用上限（-10）。請確認 REST API 金鑰與 Kakao Developers 的 KakaoMap［사용 설정］ON，或改用 OpenStreetMap 搜尋。",
+        searchKakaoError: "Kakao 搜尋失敗 — 請檢查網路連線，或改用 OpenStreetMap 搜尋。",
+        searchFallbackOsm: "改用 OpenStreetMap 搜尋",
+        kakaoSectionTitle: "3. Kakao Local API（韓國餐廳搜尋）",
+        kakaoHint: "選填。貼上 Kakao REST API 金鑰即可用 Kakao Local 關鍵字搜尋韓國地點，並將地圖點選位置反查地址。金鑰只儲存在此裝置。",
+        kakaoPanelTitle: "🔑 Kakao Local REST API 金鑰",
+        kakaoPanelToggle: "🔑 Kakao API 金鑰",
+        kakaoPanelHint: "貼上 Kakao REST API 金鑰即可用 Kakao Local 搜尋韓國地點，金鑰只儲存在此裝置。",
+        kakaoKeyPlaceholder: "Kakao REST API 金鑰",
+        kakaoSaveKey: "儲存金鑰",
+        kakaoClear: "清除",
+        kakaoShow: "顯示",
+        kakaoHide: "隱藏",
+        kakaoBadgeActive: "Kakao Local",
+        kakaoBadgeInactive: "OpenStreetMap",
+        kakaoBadgeNotSet: "未設定",
+        kakaoStatusSaved: "已儲存金鑰 — Kakao Local 搜尋已啟用。",
+        kakaoStatusCleared: "已清除金鑰 — 改用 OpenStreetMap。",
+        kakaoStatusEmpty: "請先輸入 Kakao REST API 金鑰。"
       },
       th: {
         title: "ร้านเด็ดโซลที่คัดกรองแล้ว",
@@ -730,7 +841,30 @@
         reverseFailed: "ค้นหาที่อยู่ไม่สำเร็จ — ยังคงพิกัดไว้ พิมพ์ที่อยู่เองได้",
         addSpotHere: "＋ เพิ่มร้านของฉันตรงนี้",
         mapTapArea: "ย่าน: {area}",
-        mapTapHint: "แตะพื้นที่ว่างบนแผนที่เพื่อเพิ่มร้านของคุณที่นั่น"
+        mapTapHint: "แตะพื้นที่ว่างบนแผนที่เพื่อเพิ่มร้านของคุณที่นั่น",
+        searchPlaceLabelKakao: "ค้นหาสถานที่ (Kakao Local)",
+        searchingKakao: "กำลังค้นหาใน Kakao Local…",
+        searchKakaoNoResults: "ไม่พบสถานที่ใน Kakao Local ลองค้นด้วยชื่อภาษาเกาหลีหรืออังกฤษ",
+        searchKakaoAuthError: "Kakao API ปฏิเสธคีย์ (HTTP 401/403) โปรดตรวจสอบ REST API key และเปิด KakaoMap [사용 설정] ON ใน Kakao Developers",
+        searchKakaoQuotaError: "เกินโควตาของ Kakao API (-10) โปรดตรวจสอบ REST API key และ KakaoMap [사용 설정] ON ใน Kakao Developers หรือค้นหาด้วย OpenStreetMap แทน",
+        searchKakaoError: "ค้นหาด้วย Kakao ไม่สำเร็จ — ตรวจสอบการเชื่อมต่อหรือค้นหาด้วย OpenStreetMap แทน",
+        searchFallbackOsm: "ค้นหาด้วย OpenStreetMap แทน",
+        kakaoSectionTitle: "3. Kakao Local API (ค้นหาร้านอาหารเกาหลี)",
+        kakaoHint: "ไม่บังคับ วาง Kakao REST API key เพื่อค้นหาสถานที่ในเกาหลีด้วย Kakao Local และแปลงพิกัดที่แตะบนแผนที่เป็นที่อยู่ เก็บไว้ในเครื่องนี้เท่านั้น",
+        kakaoPanelTitle: "🔑 Kakao Local REST API Key",
+        kakaoPanelToggle: "🔑 Kakao API Key",
+        kakaoPanelHint: "วาง Kakao REST API key เพื่อค้นหาสถานที่เกาหลีด้วย Kakao Local เก็บไว้ในเครื่องนี้เท่านั้น",
+        kakaoKeyPlaceholder: "Kakao REST API key",
+        kakaoSaveKey: "บันทึกคีย์",
+        kakaoClear: "ล้าง",
+        kakaoShow: "แสดง",
+        kakaoHide: "ซ่อน",
+        kakaoBadgeActive: "Kakao Local",
+        kakaoBadgeInactive: "OpenStreetMap",
+        kakaoBadgeNotSet: "ยังไม่ได้ตั้งค่า",
+        kakaoStatusSaved: "บันทึกคีย์แล้ว — เปิดใช้การค้นหาผ่าน Kakao Local",
+        kakaoStatusCleared: "ล้างคีย์แล้ว — ใช้ OpenStreetMap แทน",
+        kakaoStatusEmpty: "กรุณากรอก Kakao REST API key ก่อน"
       }
     };
 
@@ -16366,7 +16500,8 @@
       spotSearchToken: 0,
       spotReverseToken: 0,
       mapTap: null,
-      mapTapToken: 0
+      mapTapToken: 0,
+      kakaoRestKey: (localStorage.getItem("sve_kakao_rest_key_v1") || "").trim()
     };
 
     let mapInstance = null;
@@ -16475,6 +16610,12 @@
     const NOMINATIM_REVERSE_URL = "https://nominatim.openstreetmap.org/reverse";
     const SEOUL_VIEWBOX = "126.76,37.70,127.18,37.42";
     const NEAREST_AREA_MAX_KM = 2.5;
+    const KAKAO_REST_KEY_STORAGE = "sve_kakao_rest_key_v1";
+    const KAKAO_KEYWORD_SEARCH_URL = "https://dapi.kakao.com/v2/local/search/keyword.json";
+    const KAKAO_COORD2ADDRESS_URL = "https://dapi.kakao.com/v2/local/geo/coord2address.json";
+    const KAKAO_SEARCH_SIZE = 8;
+    const KAKAO_TIMEOUT_MS = 10000;
+    const EXTRA_SPOT_CATEGORIES = ["sushi", "italian"];
 
     function haversineKm(lat1, lng1, lat2, lng2) {
       const R = 6371;
@@ -16588,6 +16729,326 @@
 
     function buildNominatimReverseUrl(lat, lng) {
       return `${NOMINATIM_REVERSE_URL}?format=jsonv2&addressdetails=1&accept-language=ko,en&lat=${encodeURIComponent(Number(lat).toFixed(6))}&lon=${encodeURIComponent(Number(lng).toFixed(6))}`;
+    }
+
+    // ---------- Kakao Local REST API (keyword search + reverse geocoding) ----------
+    function normalizeKakaoKey(raw) {
+      return String(raw === undefined || raw === null ? "" : raw).trim();
+    }
+
+    function getKakaoRestKey() {
+      return normalizeKakaoKey(state.kakaoRestKey);
+    }
+
+    function hasKakaoRestKey() {
+      return getKakaoRestKey().length > 0;
+    }
+
+    function buildKakaoKeywordSearchUrl(query) {
+      return `${KAKAO_KEYWORD_SEARCH_URL}?query=${encodeURIComponent(query)}&size=${KAKAO_SEARCH_SIZE}`;
+    }
+
+    function buildKakaoReverseUrl(lat, lng) {
+      return `${KAKAO_COORD2ADDRESS_URL}?x=${encodeURIComponent(String(lng))}&y=${encodeURIComponent(String(lat))}`;
+    }
+
+    function guessCategoryFromKakaoCategory(categoryName) {
+      const hay = String(categoryName || "");
+      if (!hay) return "";
+      const rules = [
+        [/고기|삼겹살|등심|갈비|한우|육류|구이|곱창|막창|대창|차돌|숯불|바비큐|정육|불고기|족발|보쌈/i, "bbq"],
+        [/라멘/i, "ramen"],
+        [/초밥|스시|사시미/i, "sushi"],
+        [/중식|중화|짜장|짬뽕|탕수육|마라|딤섬|만두|중국/i, "chinese"],
+        [/카페|커피|디저트|브런치|베이커리|제과|빵|케이크|와플|도넛|마카롱/i, "brunch"],
+        [/스테이크/i, "steak"],
+        [/피자|파스타|양식|이탈리안|스파게티|리조또/i, "italian"],
+        [/찌개|국밥|감자탕|전골|설렁탕|해장국|순대|부대|매운탕|삼계탕|추어탕|곰탕|육개장|탕/i, "stew"],
+        [/치킨|닭/i, "chicken"],
+        [/국수|우동|소바|칼국수|냉면|쫄면|라면/i, "noodles"],
+        [/해산물|해물|생선|조개|장어|게장|복어|수산/i, "seafood"],
+        [/멕시|타코|부리토|퀘사디아/i, "mexican"],
+        [/이자카야|사케|일식|일본|돈카츠|카츠|야키토리/i, "izakaya"],
+        [/튀김|햄버거|버거|패스트푸드/i, "fried"],
+        [/비빔밥|김밥|덮밥|백반|한정식|죽|밥/i, "rice"],
+        [/퓨전/i, "fusion"]
+      ];
+      for (let i = 0; i < rules.length; i++) {
+        if (rules[i][0].test(hay)) return rules[i][1];
+      }
+      return "";
+    }
+
+    function normalizeKakaoDocument(doc) {
+      const name = String((doc && doc.place_name) || "").replace(/\s+/g, " ").trim().slice(0, 80);
+      const address = String((doc && (doc.road_address_name || doc.address_name)) || "").replace(/\s+/g, " ").trim().slice(0, 160);
+      const lat = parseFloat(doc && doc.y);
+      const lng = parseFloat(doc && doc.x);
+      const hint = String((doc && doc.category_name) || "").replace(/\s+/g, " ").trim().slice(0, 80);
+      return {
+        source: "kakao",
+        id: doc && doc.id !== undefined && doc.id !== null ? String(doc.id) : "",
+        name,
+        address,
+        lat: Number.isFinite(lat) ? lat : NaN,
+        lng: Number.isFinite(lng) ? lng : NaN,
+        hint,
+        categoryGuess: guessCategoryFromKakaoCategory(hint)
+      };
+    }
+
+    function kakaoErrorCode(data) {
+      if (!data || typeof data !== "object") return null;
+      const fields = ["code", "errorCode", "error_code", "status"];
+      for (let i = 0; i < fields.length; i++) {
+        const raw = data[fields[i]];
+        if (raw === undefined || raw === null || raw === "") continue;
+        const num = Number(raw);
+        if (Number.isFinite(num)) return num;
+      }
+      return null;
+    }
+
+    function kakaoReverseAddress(data) {
+      const docs = data && Array.isArray(data.documents) ? data.documents : [];
+      for (let i = 0; i < docs.length; i++) {
+        const d = docs[i] || {};
+        const road = d.road_address && d.road_address.address_name ? String(d.road_address.address_name) : "";
+        const jibun = d.address && d.address.address_name ? String(d.address.address_name) : "";
+        const addr = (road || jibun).replace(/\s+/g, " ").trim();
+        if (addr) return addr.slice(0, 160);
+      }
+      return "";
+    }
+
+    function kakaoRequestJson(url, timeoutMs) {
+      const ms = timeoutMs || KAKAO_TIMEOUT_MS;
+      let raceTimer = null;
+      let abortTimer = null;
+      let controller = null;
+      const opts = {
+        headers: {
+          Accept: "application/json",
+          Authorization: `KakaoAK ${getKakaoRestKey()}`
+        }
+      };
+      try {
+        if (typeof AbortController !== "undefined") {
+          controller = new AbortController();
+          if (controller && controller.signal) opts.signal = controller.signal;
+        }
+      } catch (_) {
+        controller = null;
+      }
+      if (controller) {
+        abortTimer = setTimeout(() => {
+          try { if (typeof controller.abort === "function") controller.abort(); } catch (_) {}
+        }, ms);
+      }
+      let request;
+      try {
+        request = Promise.resolve(fetch(url, opts)).then((res) => {
+          const status = res && res.status ? res.status : 0;
+          const ok = Boolean(res && res.ok);
+          let jsonPromise;
+          try {
+            jsonPromise = res && typeof res.json === "function" ? Promise.resolve(res.json()) : Promise.resolve(null);
+          } catch (_) {
+            jsonPromise = Promise.resolve(null);
+          }
+          return jsonPromise.catch(() => null).then((data) => ({ ok, status, data }));
+        });
+      } catch (err) {
+        request = Promise.reject(err);
+      }
+      const timeout = new Promise((resolve) => {
+        raceTimer = setTimeout(() => resolve({ ok: false, status: 0, data: null, timeout: true }), ms);
+      });
+      return Promise.race([request, timeout]).then(
+        (out) => {
+          if (raceTimer !== null) clearTimeout(raceTimer);
+          if (abortTimer !== null) clearTimeout(abortTimer);
+          return out;
+        },
+        (err) => {
+          if (raceTimer !== null) clearTimeout(raceTimer);
+          if (abortTimer !== null) clearTimeout(abortTimer);
+          return { ok: false, status: 0, data: null, error: true, message: String(err && err.message ? err.message : err) };
+        }
+      );
+    }
+
+    function isKakaoResult(item) {
+      return Boolean(item && item.source === "kakao");
+    }
+
+    function spotResultName(item) {
+      return isKakaoResult(item) ? String(item.name || "") : nominatimPlaceName(item);
+    }
+
+    function spotResultAddress(item) {
+      return isKakaoResult(item) ? String(item.address || "") : formatNominatimAddress(item);
+    }
+
+    function spotResultHint(item) {
+      return isKakaoResult(item) ? String(item.hint || "") : nominatimTypeHint(item);
+    }
+
+    function spotResultCoords(item) {
+      if (isKakaoResult(item)) return { lat: Number(item.lat), lng: Number(item.lng) };
+      return { lat: Number(item && item.lat), lng: Number(item && item.lon) };
+    }
+
+    function spotResultCategory(item) {
+      return isKakaoResult(item) ? String(item.categoryGuess || "") : guessCategoryFromNominatim(item);
+    }
+
+    function ensureSpotCategoryOption(category) {
+      const cat = String(category || "");
+      if (!cat) return;
+      const catSel = document.getElementById("spot-category");
+      if (!catSel) return;
+      if (SPOT_CATEGORIES.indexOf(cat) < 0 && EXTRA_SPOT_CATEGORIES.indexOf(cat) < 0) return;
+      const existing = typeof catSel.querySelector === "function" ? catSel.querySelector(`option[value="${cat}"]`) : null;
+      if (existing) return;
+      const opt = document.createElement("option");
+      if (opt.setAttribute) opt.setAttribute("value", cat);
+      opt.value = cat;
+      opt.textContent = cat;
+      catSel.appendChild(opt);
+    }
+
+    function normalizeNominatimReverse(data) {
+      if (!data || data.error) return null;
+      return {
+        source: "nominatim",
+        raw: data,
+        name: reversePoiName(data),
+        address: formatNominatimAddress(data),
+        category: guessCategoryFromNominatim(data)
+      };
+    }
+
+    function fetchReverseGeocode(lat, lng, timeoutMs) {
+      const ms = timeoutMs || 8000;
+      const runOsm = () => fetchWithTimeout(buildNominatimReverseUrl(lat, lng), ms)
+        .then((data) => normalizeNominatimReverse(data))
+        .catch(() => null);
+      if (!hasKakaoRestKey()) return runOsm();
+      return kakaoRequestJson(buildKakaoReverseUrl(lat, lng), ms)
+        .then((out) => {
+          if (out && out.ok && !out.timeout && !out.error) {
+            const addr = kakaoReverseAddress(out.data);
+            if (addr) {
+              return { source: "kakao", raw: out.data, name: "", address: addr, category: "" };
+            }
+          }
+          return runOsm();
+        })
+        .catch(() => runOsm());
+    }
+
+    function showKakaoFallback(show) {
+      const box = document.getElementById("spot-search-fallback");
+      if (!box) return;
+      box.classList.toggle("hidden", !show);
+    }
+
+    function setKakaoStatus(elId, text, isError) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!text) {
+        el.textContent = "";
+        el.className = "hidden text-[11px] font-medium rounded-lg px-2 py-1 border";
+        return;
+      }
+      el.textContent = text;
+      el.className = "text-[11px] font-medium rounded-lg px-2 py-1 border " + (isError ? "bg-rose-50 border-rose-200 text-rose-700" : "bg-emerald-50 border-emerald-200 text-emerald-800");
+    }
+
+    function syncKakaoKeyInputs() {
+      const key = getKakaoRestKey();
+      ["kakao-key-input", "spot-kakao-key-input"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = key;
+      });
+    }
+
+    function updateSearchProviderUi() {
+      const t = I18N[state.lang] || I18N.en;
+      const hasKey = hasKakaoRestKey();
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const labelEl = document.getElementById("spot-search-label");
+      if (labelEl) labelEl.textContent = hasKey ? t.searchPlaceLabelKakao : t.searchPlaceLabel;
+      const providerBadge = document.getElementById("spot-search-provider-badge");
+      if (providerBadge) {
+        providerBadge.textContent = hasKey ? t.kakaoBadgeActive : t.kakaoBadgeInactive;
+        providerBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full border " + (hasKey ? "bg-amber-100 text-amber-800 border-amber-300" : "bg-slate-200 text-slate-700 border-slate-300");
+      }
+      const sourceBadge = document.getElementById("source-kakao-badge");
+      if (sourceBadge) {
+        sourceBadge.textContent = hasKey ? t.kakaoBadgeActive : t.kakaoBadgeNotSet;
+        sourceBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full border " + (hasKey ? "bg-emerald-100 text-emerald-800 border-emerald-300" : "bg-slate-200 text-slate-600 border-slate-300");
+      }
+      const panelBadge = document.getElementById("spot-kakao-panel-badge");
+      if (panelBadge) {
+        panelBadge.textContent = hasKey ? t.kakaoBadgeActive : t.kakaoBadgeNotSet;
+        panelBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full border " + (hasKey ? "bg-emerald-100 text-emerald-800 border-emerald-300" : "bg-white border-amber-300 text-amber-800");
+      }
+      setText("source-kakao-title", t.kakaoSectionTitle);
+      setText("source-kakao-hint", t.kakaoHint);
+      setText("spot-kakao-panel-title", t.kakaoPanelTitle);
+      setText("spot-kakao-panel-hint", t.kakaoPanelHint);
+      setText("spot-kakao-toggle-btn", t.kakaoPanelToggle);
+      setText("kakao-key-save-btn", t.kakaoSaveKey);
+      setText("kakao-key-clear-btn", t.kakaoClear);
+      setText("spot-kakao-save-btn", t.kakaoSaveKey);
+      setText("spot-kakao-clear-btn", t.kakaoClear);
+      setText("spot-search-fallback-btn", t.searchFallbackOsm);
+      [["kakao-key-input", "kakao-key-show-btn"], ["spot-kakao-key-input", "spot-kakao-show-btn"]].forEach((pair) => {
+        const inp = document.getElementById(pair[0]);
+        const btn = document.getElementById(pair[1]);
+        if (btn) btn.textContent = inp && inp.type === "text" ? t.kakaoHide : t.kakaoShow;
+        if (inp) inp.placeholder = t.kakaoKeyPlaceholder;
+      });
+      setKakaoStatus("source-kakao-status", "", false);
+      setKakaoStatus("spot-kakao-panel-status", "", false);
+    }
+
+    function saveKakaoKeyFromInput(inputId, statusId) {
+      const t = I18N[state.lang] || I18N.en;
+      const input = document.getElementById(inputId);
+      const key = normalizeKakaoKey(input ? input.value : "");
+      if (!key) {
+        setKakaoStatus(statusId, t.kakaoStatusEmpty, true);
+        return false;
+      }
+      state.kakaoRestKey = key;
+      try { localStorage.setItem(KAKAO_REST_KEY_STORAGE, key); } catch (_) {}
+      syncKakaoKeyInputs();
+      updateSearchProviderUi();
+      setKakaoStatus(statusId, t.kakaoStatusSaved, false);
+      return true;
+    }
+
+    function clearKakaoKey(statusId) {
+      const t = I18N[state.lang] || I18N.en;
+      state.kakaoRestKey = "";
+      try { localStorage.removeItem(KAKAO_REST_KEY_STORAGE); } catch (_) {}
+      syncKakaoKeyInputs();
+      updateSearchProviderUi();
+      setKakaoStatus(statusId, t.kakaoStatusCleared, false);
+      return true;
+    }
+
+    function toggleKakaoKeyVisibility(inputId, btnId) {
+      const t = I18N[state.lang] || I18N.en;
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (!input || !btn) return;
+      const isText = input.type === "text";
+      input.type = isText ? "password" : "text";
+      btn.textContent = isText ? t.kakaoShow : t.kakaoHide;
     }
 
     function fetchWithTimeout(url, timeoutMs) {
@@ -17038,6 +17499,7 @@
       state.spotSearchToken++;
       const box = document.getElementById("spot-search-results");
       if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+      showKakaoFallback(false);
       hideSpotStatus();
     }
 
@@ -17078,10 +17540,11 @@
         return;
       }
       box.innerHTML = list.map((item, idx) => {
-        const name = nominatimPlaceName(item);
-        const addr = formatNominatimAddress(item);
-        const hint = nominatimTypeHint(item);
-        const lat = Number(item && item.lat), lon = Number(item && item.lon);
+        const name = spotResultName(item);
+        const addr = spotResultAddress(item);
+        const hint = spotResultHint(item);
+        const ll = spotResultCoords(item);
+        const lat = ll.lat, lon = ll.lng;
         const coordsTxt = Number.isFinite(lat) && Number.isFinite(lon) ? `📍 ${lat.toFixed(5)}, ${lon.toFixed(5)}` : "";
         const meta = [hint, coordsTxt].filter(Boolean).map(escHtml).join(" · ");
         return `<button type="button" data-spot-result="${idx}" class="spot-result block w-full text-left px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 hover:border-rose-200">
@@ -17094,21 +17557,10 @@
       showSpotStatus((t.searchResultsCount || "{n}").replace("{n}", String(list.length)), false);
     }
 
-    function searchPlacesForSpot() {
+    function searchNominatimPlaces(query, token) {
       const t = I18N[state.lang] || I18N.en;
-      const input = document.getElementById("spot-search-input");
-      if (!input) return Promise.resolve([]);
-      const query = input.value.trim();
-      if (!query) {
-        clearSpotSearchUi();
-        showSpotStatus(t.searchEnterQuery, true);
-        try { input.focus(); } catch (_) {}
-        return Promise.resolve([]);
-      }
-      const token = ++state.spotSearchToken;
-      state.spotSearchResults = [];
       const box = document.getElementById("spot-search-results");
-      if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+      showKakaoFallback(false);
       showSpotStatus(t.searching, false);
       return fetchWithTimeout(buildNominatimSearchUrl(query), 10000)
         .then((data) => {
@@ -17138,41 +17590,143 @@
         });
     }
 
+    function searchKakaoPlaces(query, token) {
+      const t = I18N[state.lang] || I18N.en;
+      const box = document.getElementById("spot-search-results");
+      showKakaoFallback(false);
+      showSpotStatus(t.searchingKakao, false);
+      return kakaoRequestJson(buildKakaoKeywordSearchUrl(query), KAKAO_TIMEOUT_MS)
+        .then((out) => {
+          if (token !== state.spotSearchToken) return [];
+          const status = out && out.status ? out.status : 0;
+          const errCode = kakaoErrorCode(out && out.data);
+          const clearResults = () => {
+            state.spotSearchResults = [];
+            if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+          };
+          if (status === 401 || status === 403) {
+            clearResults();
+            showSpotStatus(t.searchKakaoAuthError, true);
+            showKakaoFallback(true);
+            return [];
+          }
+          if (status === 429 || errCode === -10) {
+            clearResults();
+            showSpotStatus(t.searchKakaoQuotaError, true);
+            showKakaoFallback(true);
+            return [];
+          }
+          if (!out || out.timeout || out.error || !out.ok || !out.data || !Array.isArray(out.data.documents)) {
+            clearResults();
+            showSpotStatus(t.searchKakaoError, true);
+            showKakaoFallback(true);
+            return [];
+          }
+          const docs = out.data.documents.slice(0, KAKAO_SEARCH_SIZE);
+          const list = docs.map(normalizeKakaoDocument).filter((item) => item.name || item.address);
+          state.spotSearchResults = list;
+          if (!list.length) {
+            clearResults();
+            showSpotStatus(t.searchKakaoNoResults, true);
+            return list;
+          }
+          renderSpotSearchResults();
+          return list;
+        })
+        .catch(() => {
+          if (token !== state.spotSearchToken) return [];
+          state.spotSearchResults = [];
+          if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+          showSpotStatus(t.searchKakaoError, true);
+          showKakaoFallback(true);
+          return [];
+        });
+    }
+
+    function searchPlacesForSpot() {
+      const t = I18N[state.lang] || I18N.en;
+      const input = document.getElementById("spot-search-input");
+      if (!input) return Promise.resolve([]);
+      const query = input.value.trim();
+      if (!query) {
+        clearSpotSearchUi();
+        showSpotStatus(t.searchEnterQuery, true);
+        try { input.focus(); } catch (_) {}
+        return Promise.resolve([]);
+      }
+      const token = ++state.spotSearchToken;
+      state.spotSearchResults = [];
+      const box = document.getElementById("spot-search-results");
+      if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+      if (hasKakaoRestKey()) return searchKakaoPlaces(query, token);
+      return searchNominatimPlaces(query, token);
+    }
+
+    function searchWithOpenStreetMapFallback() {
+      const input = document.getElementById("spot-search-input");
+      const query = input ? input.value.trim() : "";
+      if (!query) return Promise.resolve([]);
+      const token = ++state.spotSearchToken;
+      state.spotSearchResults = [];
+      const box = document.getElementById("spot-search-results");
+      if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+      return searchNominatimPlaces(query, token);
+    }
+
     function applySpotSearchResult(idx) {
       const t = I18N[state.lang] || I18N.en;
       const item = (state.spotSearchResults || [])[idx];
       if (!item) return;
-      const name = nominatimPlaceName(item);
-      const addr = formatNominatimAddress(item);
+      const name = spotResultName(item);
+      const addr = spotResultAddress(item);
       const nameEl = document.getElementById("spot-name");
       if (nameEl && name) nameEl.value = name;
       const addrEl = document.getElementById("spot-address");
       if (addrEl && addr) addrEl.value = addr;
-      const lat = Number(item.lat), lng = Number(item.lon);
-      if (Number.isFinite(lat) && Number.isFinite(lng)) applySpotCoords(lat, lng);
-      const cat = guessCategoryFromNominatim(item);
+      const ll = spotResultCoords(item);
+      if (Number.isFinite(ll.lat) && Number.isFinite(ll.lng)) applySpotCoords(ll.lat, ll.lng);
+      const cat = spotResultCategory(item);
       if (cat) {
+        ensureSpotCategoryOption(cat);
         const catEl = document.getElementById("spot-category");
         if (catEl) catEl.value = cat;
       }
       const box = document.getElementById("spot-search-results");
       if (box) box.classList.add("hidden");
+      showKakaoFallback(false);
       showSpotStatus(t.searchAutofilled, false);
     }
 
     function applyReverseDataToSpotForm(data) {
       if (!data || data.error) return;
-      const addr = formatNominatimAddress(data);
+      if (data.source === "kakao") {
+        if (data.address) {
+          const addrEl = document.getElementById("spot-address");
+          if (addrEl) addrEl.value = data.address;
+        }
+        if (data.name) {
+          const nameEl = document.getElementById("spot-name");
+          if (nameEl && !nameEl.value.trim()) nameEl.value = data.name;
+        }
+        if (data.category) {
+          ensureSpotCategoryOption(data.category);
+          const catEl = document.getElementById("spot-category");
+          if (catEl) catEl.value = data.category;
+        }
+        return;
+      }
+      const raw = data.raw || data;
+      const addr = formatNominatimAddress(raw);
       if (addr) {
         const addrEl = document.getElementById("spot-address");
         if (addrEl) addrEl.value = addr;
       }
-      const poi = reversePoiName(data);
+      const poi = reversePoiName(raw);
       if (poi) {
         const nameEl = document.getElementById("spot-name");
         if (nameEl && !nameEl.value.trim()) nameEl.value = poi;
       }
-      const cat = guessCategoryFromNominatim(data);
+      const cat = guessCategoryFromNominatim(raw);
       if (cat) {
         const catEl = document.getElementById("spot-category");
         if (catEl) catEl.value = cat;
@@ -17194,13 +17748,13 @@
         return Promise.resolve(null);
       }
       showSpotStatus(t.reverseSearching, false);
-      return fetchWithTimeout(buildNominatimReverseUrl(coords.lat, coords.lng), 8000)
-        .then((data) => {
+      return fetchReverseGeocode(coords.lat, coords.lng, 8000)
+        .then((result) => {
           if (token !== state.spotReverseToken) return null;
-          if (data && !data.error) {
-            applyReverseDataToSpotForm(data);
+          if (result) {
+            applyReverseDataToSpotForm(result);
             showSpotStatus(t.reverseFilled, false);
-            return data;
+            return result;
           }
           showSpotStatus(t.reverseFailed, true);
           return null;
@@ -17283,13 +17837,13 @@
       renderMapTapBanner();
       const tapRef = state.mapTap;
       const token = ++state.mapTapToken;
-      fetchWithTimeout(buildNominatimReverseUrl(lat6, lng6), 8000)
-        .then((data) => {
+      fetchReverseGeocode(lat6, lng6, 8000)
+        .then((result) => {
           if (token !== state.mapTapToken || state.mapTap !== tapRef) return;
-          if (data && !data.error) {
-            tapRef.raw = data;
-            tapRef.name = reversePoiName(data);
-            tapRef.address = formatNominatimAddress(data);
+          if (result) {
+            tapRef.raw = result;
+            tapRef.name = result.name || "";
+            tapRef.address = result.address || "";
           }
           tapRef.resolved = true;
           renderMapTapBanner();
@@ -17354,10 +17908,10 @@
       if (catSel && !catSel.children.length) {
         catSel.innerHTML = SPOT_CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join("");
       }
-      setText("spot-search-label", t.searchPlaceLabel);
       setText("spot-search-btn", t.searchBtn);
       setText("spot-pick-map-btn", t.pickOnMap);
       setText("spot-coords-clear", t.coordsClear);
+      updateSearchProviderUi();
       setText("map-pick-banner-text", t.pickMapHint);
       setText("map-pick-cancel-btn", t.cancel);
       setText("map-tap-add-btn", t.addSpotHere);
@@ -17397,6 +17951,9 @@
       const searchInputEl = document.getElementById("spot-search-input");
       if (searchInputEl) searchInputEl.value = "";
       renderSpotFormLabels();
+      syncKakaoKeyInputs();
+      const kakaoPanelEl = document.getElementById("spot-kakao-panel");
+      if (kakaoPanelEl) kakaoPanelEl.classList.add("hidden");
       const existing = editId ? state.mySpots.find((r) => r.restaurant_id === editId) : null;
       const nameEl = document.getElementById("spot-name");
       const nameEnEl = document.getElementById("spot-name-en");
@@ -17420,7 +17977,12 @@
         nameEl.value = b.name_ko || "";
         nameEnEl.value = enName && enName !== (b.name_ko || "") ? enName : "";
         areaEl.value = AREA_LABELS[b.area_code] ? b.area_code : "other";
-        catEl.value = SPOT_CATEGORIES.indexOf(b.category) >= 0 ? b.category : "stew";
+        if (SPOT_CATEGORIES.indexOf(b.category) >= 0 || EXTRA_SPOT_CATEGORIES.indexOf(b.category) >= 0) {
+          ensureSpotCategoryOption(b.category);
+          catEl.value = b.category;
+        } else {
+          catEl.value = "stew";
+        }
         ratingEl.value = String(Number(m.rating || 5));
         visitedEl.value = (existing.user_meta && existing.user_meta.visited_date) || "";
         const menu = (existing.signature_menus || [])[0];
@@ -17439,7 +18001,12 @@
         nameEl.value = "";
         nameEnEl.value = "";
         areaEl.value = state.area !== "all" && AREA_LABELS[state.area] ? state.area : "euljiro";
-        catEl.value = state.category !== "all" && SPOT_CATEGORIES.indexOf(state.category) >= 0 ? state.category : "stew";
+        if (state.category !== "all" && (SPOT_CATEGORIES.indexOf(state.category) >= 0 || EXTRA_SPOT_CATEGORIES.indexOf(state.category) >= 0)) {
+          ensureSpotCategoryOption(state.category);
+          catEl.value = state.category;
+        } else {
+          catEl.value = "stew";
+        }
         ratingEl.value = "5";
         visitedEl.value = todayLocalISO();
         menuNameEl.value = "";
@@ -17500,7 +18067,7 @@
       }
 
       const areaSafe = AREA_LABELS[areaCode] ? areaCode : "other";
-      const catSafe = SPOT_CATEGORIES.indexOf(category) >= 0 ? category : "stew";
+      const catSafe = SPOT_CATEGORIES.indexOf(category) >= 0 || EXTRA_SPOT_CATEGORIES.indexOf(category) >= 0 ? category : "stew";
       const isEdit = Boolean(state.editingSpotId);
       const existing = isEdit ? state.mySpots.find((r) => r.restaurant_id === state.editingSpotId) : null;
       const id = existing ? existing.restaurant_id : `my_spot_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
@@ -17943,6 +18510,36 @@
     document.getElementById("map-tap-add-btn").addEventListener("click", addSpotFromMapTap);
     document.getElementById("map-tap-close-btn").addEventListener("click", closeMapTapBanner);
 
+    // Kakao REST API key UI listeners (Data Source modal + inline spot-modal panel)
+    document.getElementById("spot-kakao-toggle-btn").addEventListener("click", () => {
+      const panel = document.getElementById("spot-kakao-panel");
+      if (!panel) return;
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) {
+        const inp = document.getElementById("spot-kakao-key-input");
+        if (inp) inp.value = getKakaoRestKey();
+      }
+    });
+    document.getElementById("kakao-key-input").addEventListener("keydown", (e) => {
+      if (e && (e.key === "Enter" || e.keyCode === 13)) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        saveKakaoKeyFromInput("kakao-key-input", "source-kakao-status");
+      }
+    });
+    document.getElementById("spot-kakao-key-input").addEventListener("keydown", (e) => {
+      if (e && (e.key === "Enter" || e.keyCode === 13)) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        saveKakaoKeyFromInput("spot-kakao-key-input", "spot-kakao-panel-status");
+      }
+    });
+    document.getElementById("kakao-key-save-btn").addEventListener("click", () => { saveKakaoKeyFromInput("kakao-key-input", "source-kakao-status"); });
+    document.getElementById("kakao-key-clear-btn").addEventListener("click", () => { clearKakaoKey("source-kakao-status"); });
+    document.getElementById("kakao-key-show-btn").addEventListener("click", () => { toggleKakaoKeyVisibility("kakao-key-input", "kakao-key-show-btn"); });
+    document.getElementById("spot-kakao-save-btn").addEventListener("click", () => { saveKakaoKeyFromInput("spot-kakao-key-input", "spot-kakao-panel-status"); });
+    document.getElementById("spot-kakao-clear-btn").addEventListener("click", () => { clearKakaoKey("spot-kakao-panel-status"); });
+    document.getElementById("spot-kakao-show-btn").addEventListener("click", () => { toggleKakaoKeyVisibility("spot-kakao-key-input", "spot-kakao-show-btn"); });
+    document.getElementById("spot-search-fallback-btn").addEventListener("click", () => { searchWithOpenStreetMapFallback(); });
+
     document.getElementById("filter-my-btn").addEventListener("click", () => {
       state.myOnly = !state.myOnly;
       renderMySpotFilterBtn();
@@ -17973,6 +18570,9 @@
     document.getElementById("open-source-btn").addEventListener("click", () => {
       document.getElementById("sb-url-input").value = state.supabaseUrl;
       document.getElementById("sb-anon-input").value = state.supabaseAnonKey;
+      const kakaoInput = document.getElementById("kakao-key-input");
+      if (kakaoInput) kakaoInput.value = getKakaoRestKey();
+      updateSearchProviderUi();
       document.getElementById("source-modal").classList.remove("hidden");
     });
     document.getElementById("guide-open-source").addEventListener("click", () => document.getElementById("open-source-btn").click());
@@ -18097,6 +18697,7 @@
     if (state.supabaseUrl && state.supabaseAnonKey) {
       state.supabaseClient = window.supabase.createClient(state.supabaseUrl, state.supabaseAnonKey);
     }
+    syncKakaoKeyInputs();
     applyI18n();
     renderAreaPills();
     renderCategorySelect();
