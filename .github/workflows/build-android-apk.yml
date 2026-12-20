@@ -25,7 +25,7 @@ jobs:
           java-version: "17"
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install npm dependencies
         run: npm install
@@ -40,19 +40,21 @@ jobs:
         run: |
           python3 -c '
           from pathlib import Path
+          lt, gt = chr(60), chr(62)
           manifest_path = Path("android/app/src/main/AndroidManifest.xml")
           content = manifest_path.read_text(encoding="utf-8")
           perms = [
-              "",
-              "",
-              "",
-              "",
+              f"{lt}uses-permission android:name=\"android.permission.INTERNET\" /{gt}",
+              f"{lt}uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" /{gt}",
+              f"{lt}uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" /{gt}",
+              f"{lt}uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /{gt}",
           ]
+          app_tag = f"{lt}application"
           for p in perms:
               if p not in content:
-                  content = content.replace("<application", f"    {p}\n\n    <application", 1)
+                  content = content.replace(app_tag, f"    {p}\n\n    {app_tag}", 1)
           if "android:usesCleartextTraffic=\"true\"" not in content:
-              content = content.replace("<application", "<application\n        android:usesCleartextTraffic=\"true\"", 1)
+              content = content.replace(app_tag, f"{app_tag}\n        android:usesCleartextTraffic=\"true\"", 1)
           manifest_path.write_text(content, encoding="utf-8")
           '
 
