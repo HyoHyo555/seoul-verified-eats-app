@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Seoul Verified Eats — Foreigner Dining Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans TC", "Noto Sans Thai", sans-serif;
+      background-color: #f8fafc;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(5rem + var(--safe-bottom));
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .rating-pill {
+      background: #111827;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.28);
+      border: 2px solid #ffffff;
+      white-space: nowrap;
+    }
+    .rating-pill.active-pin {
+      background: #e11d48;
+      transform: scale(1.08);
+    }
+    #seoul-map {
+      height: 360px;
+      width: 100%;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="text-slate-900">
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-rose-600 text-white font-bold text-sm shrink-0">KR</span>
+        <div class="min-w-0">
+          <h1 id="app-title" class="text-sm sm:text-base font-bold truncate">Seoul Verified Eats</h1>
+          <p id="app-subtitle" class="text-[11px] text-slate-500 truncate">Naver 4.5★+ &amp; 100+ reviews</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Language Switcher -->
+        <div id="lang-switcher" class="flex items-center bg-slate-100 p-0.5 rounded-lg text-xs font-semibold">
+          <button data-lang="en" class="lang-btn px-2 py-1 rounded-md bg-white text-slate-900 shadow-xs">EN</button>
+          <button data-lang="ja" class="lang-btn px-2 py-1 rounded-md text-slate-600">日本語</button>
+          <button data-lang="zh-TW" class="lang-btn px-2 py-1 rounded-md text-slate-600">繁體</button>
+          <button data-lang="th" class="lang-btn px-2 py-1 rounded-md text-slate-600">ไทย</button>
+        </div>
+
+        <!-- Data Source Button -->
+        <button id="open-source-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
+          <span id="source-badge-text">Sample (5)</span>
+        </button>
+
+        <!-- Auth Button -->
+        <button id="open-auth-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">
+          <span id="auth-badge-text">Guest</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+    <!-- TAB 1: EXPLORE -->
+    <section id="tab-explore" class="space-y-3">
+      <!-- Search & Quick Filters -->
+      <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-3">
+        <div class="relative">
+          <input id="search-input" type="text" placeholder="Search dish, area, or Korean name..."
+            class="w-full pl-3.5 pr-9 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <button id="clear-search-btn" class="hidden absolute right-2.5 top-2 text-xs text-slate-400 hover:text-slate-700">✕</button>
+        </div>
+
+        <!-- Area Pills -->
+        <div id="area-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Toggle Chips -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button id="filter-solo-btn" class="px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-700 font-medium">
+            Solo OK
+          </button>
+          <button id="filter-mild-btn" class="px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-700 font-medium">
+            Mild (Lv 0-1)
+          </button>
+          <select id="category-select" class="px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-700 font-medium focus:outline-none">
+            <option value="all">All Categories</option>
+          </select>
+          <span id="result-count" class="ml-auto text-slate-500 font-medium"></span>
+        </div>
+      </div>
+
+      <!-- Restaurant Cards -->
+      <div id="restaurant-list" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: MAP -->
+    <section id="tab-map" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div id="map-area-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="fit-all-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800">
+              Fit All
+            </button>
+            <button id="near-me-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">
+              Near Me
+            </button>
+          </div>
+        </div>
+        <div id="seoul-map" class="rounded-xl overflow-hidden border border-slate-200"></div>
+        <p id="map-status-note" class="text-[11px] text-slate-500">Tap any rating pin to inspect quick details or open full guide.</p>
+      </div>
+      <div id="map-selected-card"></div>
+    </section>
+
+    <!-- TAB 3: SAVED -->
+    <section id="tab-saved" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 id="saved-heading" class="text-base font-bold">Saved Places &amp; Folders</h2>
+            <p id="saved-sync-status" class="text-xs text-slate-500">Stored locally in guest mode</p>
+          </div>
+          <button id="sync-now-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700">
+            Sync
+          </button>
+        </div>
+
+        <!-- Folder Selector & Create -->
+        <div class="flex items-center gap-2">
+          <select id="folder-filter-select" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 font-medium">
+            <option value="__all__">All Saved Places</option>
+            <option value="__unassigned__">General Wishlist</option>
+          </select>
+          <input id="new-folder-input" type="text" placeholder="New folder (e.g. Day 2)"
+            class="w-36 sm:w-44 px-3 py-2 text-xs rounded-xl border border-slate-200" />
+          <button id="create-folder-btn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">
+            + Add
+          </button>
+        </div>
+      </div>
+
+      <div id="saved-list" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 4: GUIDE & DATA -->
+    <section id="tab-guide" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5 text-xs text-slate-700 leading-relaxed">
+        <h2 id="guide-title" class="text-base font-bold text-slate-900">Verification Standard &amp; Travel Tips</h2>
+        <p id="guide-criteria">Every listed restaurant meets Naver Place rating ≥ 4.5★ and review count ≥ 100. Use the one-click Korean name/address copy buttons for taxis, kiosks, and map apps.</p>
+        <div class="pt-1 flex flex-wrap gap-2">
+          <button id="guide-open-source" class="px-3 py-2 rounded-xl font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            JSON / Supabase Source
+          </button>
+          <button id="guide-open-auth" class="px-3 py-2 rounded-xl font-semibold bg-slate-900 text-white">
+            Account &amp; Cloud Sync
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200" style="padding-bottom: var(--safe-bottom);">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 text-center py-1.5 text-xs font-semibold">
+      <button data-tab="explore" class="nav-btn py-1.5 text-rose-600">Explore</button>
+      <button data-tab="map" class="nav-btn py-1.5 text-slate-500">Map</button>
+      <button data-tab="saved" class="nav-btn py-1.5 text-slate-500">Saved (<span id="saved-count-badge">0</span>)</button>
+      <button data-tab="guide" class="nav-btn py-1.5 text-slate-500">Guide</button>
+    </div>
+  </nav>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-area-badge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 mb-1"></span>
+          <h3 id="modal-title" class="text-lg font-bold text-slate-900"></h3>
+          <p id="modal-ko-name" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="close-detail-btn" class="p-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">✕</button>
+      </div>
+
+      <div id="modal-metrics" class="flex flex-wrap gap-2 text-xs"></div>
+
+      <!-- One-click Copy Box -->
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-500 font-medium">KR Name</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="modal-copy-name" class="font-semibold text-slate-900 truncate"></span>
+            <button data-copy-target="name" class="copy-kr-btn px-2 py-1 rounded-md bg-white border border-slate-300 font-semibold hover:bg-slate-100">Copy</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-500 font-medium">KR Addr</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="modal-copy-addr" class="font-semibold text-slate-900 truncate"></span>
+            <button data-copy-target="addr" class="copy-kr-btn px-2 py-1 rounded-md bg-white border border-slate-300 font-semibold hover:bg-slate-100">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="modal-summary" class="text-sm text-slate-700 leading-relaxed"></p>
+
+      <div class="space-y-1.5">
+        <h4 id="modal-how-to-eat-label" class="text-xs font-bold uppercase tracking-wide text-slate-500">How to Eat &amp; Order</h4>
+        <ul id="modal-tips-list" class="list-disc pl-5 text-xs text-slate-700 space-y-1"></ul>
+      </div>
+
+      <div class="space-y-2">
+        <h4 id="modal-menus-label" class="text-xs font-bold uppercase tracking-wide text-slate-500">Signature Menus</h4>
+        <div id="modal-menus-list" class="space-y-2"></div>
+      </div>
+
+      <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+        <button id="modal-save-btn" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700">Save Place</button>
+        <button id="modal-show-map-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-slate-200">Show on Map</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Source Modal -->
+  <div id="source-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Data Source Connector</h3>
+        <button id="close-source-btn" class="p-1 rounded-lg bg-slate-100">✕</button>
+      </div>
+
+      <div class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="font-bold text-slate-800">1. Built-in Sample or JSON File</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="load-sample-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold">Load Built-in (5)</button>
+          <input id="json-file-input" type="file" accept=".json,application/json" class="text-xs" />
+        </div>
+        <textarea id="json-paste-area" rows="3" placeholder="Or paste localized_restaurants.json array here..."
+          class="w-full p-2 rounded-lg border border-slate-200 bg-white font-mono text-[11px]"></textarea>
+        <button id="apply-pasted-json-btn" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Apply JSON</button>
+      </div>
+
+      <div class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="font-bold text-slate-800">2. Live Supabase REST</div>
+        <input id="sb-url-input" type="text" placeholder="https://xxxx.supabase.co" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white" />
+        <input id="sb-anon-input" type="password" placeholder="Supabase anon public key" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white" />
+        <button id="fetch-supabase-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Fetch from Supabase</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-5 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Supabase Account &amp; Cloud Sync</h3>
+        <button id="close-auth-btn" class="p-1 rounded-lg bg-slate-100">✕</button>
+      </div>
+      <p id="auth-status-box" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">Not signed in (Guest mode).</p>
+      <input id="auth-email-input" type="email" placeholder="traveler@example.com" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+      <input id="auth-password-input" type="password" placeholder="Password (min 6 chars)" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button id="auth-signin-btn" class="flex-1 py-2 rounded-xl bg-slate-900 text-white font-semibold">Sign In</button>
+        <button id="auth-signup-btn" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white font-semibold">Sign Up</button>
+        <button id="auth-signout-btn" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const I18N = {
+      en: {
+        title: "Seoul Verified Eats",
+        subtitle: "Naver 4.5★+ & 100+ reviews",
+        searchPlaceholder: "Search dish, area, or Korean name...",
+        soloOk: "Solo OK",
+        mildOnly: "Mild (Lv 0-1)",
+        allAreas: "All Areas",
+        allCategories: "All Categories",
+        howToEat: "How to Eat & Order",
+        menus: "Signature Menus",
+        savePlace: "Save Place",
+        savedPlace: "Saved",
+        showOnMap: "Show on Map",
+        copied: "Copied to clipboard",
+        noMatch: "No verified restaurants match your filter.",
+        guideTitle: "Verification Standard & Travel Tips",
+        guideCriteria: "Every listed restaurant meets Naver Place rating ≥ 4.5★ and review count ≥ 100. Tap Copy for Korean names and addresses when riding taxis or searching Naver Map."
+      },
+      ja: {
+        title: "ソウル厳選グルメ",
+        subtitle: "ネイバー評価4.5★以上・口コミ100件以上",
+        searchPlaceholder: "料理・エリア・韓国語店名で検索...",
+        soloOk: "おひとりさまOK",
+        mildOnly: "辛さ控えめ (Lv 0-1)",
+        allAreas: "全エリア",
+        allCategories: "全カテゴリー",
+        howToEat: "食べ方・注文のポイント",
+        menus: "看板メニュー",
+        savePlace: "保存する",
+        savedPlace: "保存済み",
+        showOnMap: "地図で見る",
+        copied: "クリップボードにコピーしました",
+        noMatch: "条件に合うお店が見つかりませんでした。",
+        guideTitle: "掲載基準と旅行ガイド",
+        guideCriteria: "掲載店舗はすべてネイバー評価4.5★以上・口コミ100件以上を満たしています。タクシーや地図検索には韓国語表記のコピーをご利用ください。"
+      },
+      "zh-TW": {
+        title: "首爾嚴選美食",
+        subtitle: "Naver 評分 4.5★ 以上・評論 100 則以上",
+        searchPlaceholder: "搜尋餐點、區域或韓文店名...",
+        soloOk: "可一人用餐",
+        mildOnly: "不辣／微辣 (Lv 0-1)",
+        allAreas: "全部區域",
+        allCategories: "全部分類",
+        howToEat: "用餐與點餐秘訣",
+        menus: "招牌餐點",
+        savePlace: "加入收藏",
+        savedPlace: "已收藏",
+        showOnMap: "在地圖查看",
+        copied: "已複製到剪貼簿",
+        noMatch: "沒有符合篩選條件的嚴選餐廳。",
+        guideTitle: "收錄標準與旅遊提示",
+        guideCriteria: "收錄餐廳皆符合 Naver 評分 4.5★ 以上且評論數 100 則以上。搭乘計程車或查詢地圖時可一鍵複製韓文店名與地址。"
+      },
+      th: {
+        title: "ร้านเด็ดโซลที่คัดกรองแล้ว",
+        subtitle: "คะแนน Naver 4.5★+ และรีวิว 100+ รายการ",
+        searchPlaceholder: "ค้นหาเมนู ย่าน หรือชื่อภาษาเกาหลี...",
+        soloOk: "ทานคนเดียวได้",
+        mildOnly: "ไม่เผ็ดมาก (Lv 0-1)",
+        allAreas: "ทุกย่าน",
+        allCategories: "ทุกหมวดหมู่",
+        howToEat: "วิธีทานและทริคการสั่ง",
+        menus: "เมนูแนะนำ",
+        savePlace: "บันทึกร้าน",
+        savedPlace: "บันทึกแล้ว",
+        showOnMap: "ดูบนแผนที่",
+        copied: "คัดลอกไปยังคลิปบอร์ดแล้ว",
+        noMatch: "ไม่พบร้านที่ตรงกับตัวกรอง",
+        guideTitle: "เกณฑ์การคัดเลือกและคำแนะนำ",
+        guideCriteria: "ทุกร้านมีคะแนน Naver 4.5★ ขึ้นไปและรีวิว 100+ รายการ กดคัดลอกชื่อและที่อยู่ภาษาเกาหลีให้คนขับแท็กซี่หรือค้นหาในแผนที่ได้ทันที"
+      }
+    };
+
+    const AREA_LABELS = {
+      euljiro: { en: "Euljiro", ja: "乙支路", "zh-TW": "乙支路", th: "อึลจีโร" },
+      seongsu: { en: "Seongsu", ja: "聖水", "zh-TW": "聖水洞", th: "ซองซู" },
+      myeongdong: { en: "Myeongdong", ja: "明洞", "zh-TW": "明洞", th: "เมียงดง" },
+      hongdae: { en: "Hongdae", ja: "弘大", "zh-TW": "弘大", th: "ฮงแด" },
+      gwanghwamun: { en: "Gwanghwamun", ja: "光化門", "zh-TW": "光化門", th: "ควางฮวามุน" }
+    };
+
+    const SAMPLE_RESTAURANTS = [
+      {
+        restaurant_id: "rest_euljiro_001",
+        status: "active",
+        basic_info: {
+          name_ko: "원조을지로감자탕",
+          category_ko: "감자탕",
+          category: "stew",
+          area_code: "euljiro",
+          address_ko: "서울 중구 을지로3길 28",
+          coordinates: { lat: 37.5662, lng: 126.9918 }
+        },
+        verification_metrics: { rating: 4.64, review_count: 420, verified_at: "2026-12-01" },
+        foreigner_ux_flags: { spice_level: 2, solo_dining_ok: true, order_method: "staff" },
+        localizations: {
+          en: {
+            name: "Wonjo Euljiro Gamjatang",
+            one_line_summary: "Rich pork-bone and potato soup in nostalgic Euljiro alleys.",
+            how_to_eat_tips: ["Use tongs and chopsticks to pull tender meat off the bone.", "Order fried rice (bokkeumbap) at the end if sharing."],
+            ordering_tip: "Point to menu items or show Korean name to staff."
+          },
+          ja: {
+            name: "元祖乙支路カムジャタン",
+            one_line_summary: "乙支路の路地裏で味わう濃厚豚背骨とじゃがいもの鍋。",
+            how_to_eat_tips: ["骨からほろっと外れるお肉を小皿に取り分けてどうぞ。", "〆のポックンパ（炒飯）も人気です。"],
+            ordering_tip: "韓国語店名またはメニュー指差しでの注文がスムーズです。"
+          },
+          "zh-TW": {
+            name: "元祖乙支路馬鈴薯排骨湯",
+            one_line_summary: "乙支路巷弄中的濃郁豬大骨與馬鈴薯燉湯。",
+            how_to_eat_tips: ["夾起燉軟的排骨肉搭配醬汁食用。", "多人用餐最後可加點炒飯（Bokkeumbap）。"],
+            ordering_tip: "可出示韓文店名或比劃菜單品項點餐。"
+          },
+          th: {
+            name: "วอนโจ อึลจีโร คัมจาทัง",
+            one_line_summary: "ซุปกระดูกหมูและมันฝรั่งเข้มข้นในซอยย่านอึลจีโร",
+            how_to_eat_tips: ["คีบเนื้อหมูที่เปื่อยนุ่มออกจากกระดูกแล้วจิ้มซอส", "หากมาหลายคน แนะนำสั่งข้าวผัดปิดท้ายหม้อ"],
+            ordering_tip: "ชี้เมนูหรือโชว์ชื่อภาษาเกาหลีให้พนักงานได้เลย"
+          }
+        },
+        signature_menus: [
+          {
+            menu_id: "m_001",
+            name_ko: "감자탕 (소)",
+            price_krw: 32000,
+            localizations: {
+              en: { name: "Gamjatang (Small)", description: "Simmered pork spine bones, potatoes, and perilla seed broth." },
+              ja: { name: "カムジャタン（小）", description: "豚背骨とじゃがいも、エゴマの風味が効いたスープ鍋。" },
+              "zh-TW": { name: "馬鈴薯排骨湯（小）", description: "燉煮豬脊骨、馬鈴薯與紫蘇籽香氣湯頭。" },
+              th: { name: "คัมจาทัง (ไซส์เล็ก)", description: "ซุปกระดูกหมูตุ๋นมันฝรั่งหอมกลิ่นงาขี้ม่อนเกาหลี" }
+            }
+          }
+        ]
+      },
+      {
+        restaurant_id: "rest_seongsu_001",
+        status: "active",
+        basic_info: {
+          name_ko: "성수숙성정육점",
+          category_ko: "삼겹살",
+          category: "bbq",
+          area_code: "seongsu",
+          address_ko: "서울 성동구 연무장길 41",
+          coordinates: { lat: 37.5446, lng: 127.0558 }
+        },
+        verification_metrics: { rating: 4.71, review_count: 680, verified_at: "2026-12-01" },
+        foreigner_ux_flags: { spice_level: 0, solo_dining_ok: true, order_method: "tablet" },
+        localizations: {
+          en: {
+            name: "Seongsu Aged BBQ House",
+            one_line_summary: "Wet-aged pork belly grilled cleanly with zero chili heat.",
+            how_to_eat_tips: ["Dip in salt or wrap in lettuce with garlic and ssamjang.", "Great non-spicy BBQ option in Seongsu."],
+            ordering_tip: "Table tablet supports clear photo selection."
+          },
+          ja: {
+            name: "聖水熟成サムギョプサル",
+            one_line_summary: "辛さゼロで楽しめる熟成厚切り豚バラ焼肉。",
+            how_to_eat_tips: ["塩やサンチュ、サムジャンと一緒に味わってください。", "辛味が苦手な方にも安心のメニューです。"],
+            ordering_tip: "卓上タブレットの写真を見ながら注文できます。"
+          },
+          "zh-TW": {
+            name: "聖水熟成五花肉專賣店",
+            one_line_summary: "不辣的熟成厚切五花肉，肉汁豐富。",
+            how_to_eat_tips: ["可沾鹽或包生菜搭配蒜片與包飯醬享用。", "適合不吃辣的旅人。"],
+            ordering_tip: "可使用桌邊平板看圖點餐。"
+          },
+          th: {
+            name: "ซองซู หมูย่างบ่ม",
+            one_line_summary: "หมูสามชั้นบ่มย่างหอมๆ ไม่เผ็ด ทานง่าย",
+            how_to_eat_tips: ["จิ้มเกลือหรือห่อผักกาดหอมคู่กระเทียมและซัมจัง", "เหมาะสำหรับสายไม่ทานเผ็ดในย่านซองซู"],
+            ordering_tip: "กดสั่งผ่านแท็บเล็ตบนโต๊ะได้เลย"
+          }
+        },
+        signature_menus: [
+          {
+            menu_id: "m_002",
+            name_ko: "숙성삼겹살 (180g)",
+            price_krw: 18000,
+            localizations: {
+              en: { name: "Aged Samgyeopsal (180g)", description: "Juicy aged pork belly grilled to a crisp edge." },
+              ja: { name: "熟成サムギョプサル（180g）", description: "香ばしく焼き上げた熟成豚バラ肉。" },
+              "zh-TW": { name: "熟成五花肉（180g）", description: "表皮微焦酥脆、肉質多汁的熟成五花肉。" },
+              th: { name: "หมูสามชั้นบ่ม (180g)", description: "หมูสามชั้นบ่มย่างกรอบนอกนุ่มใน" }
+            }
+          }
+        ]
+      },
+      {
+        restaurant_id: "rest_myeongdong_001",
+        status: "active",
+        basic_info: {
+          name_ko: "명동손칼국수집",
+          category_ko: "칼국수",
+          category: "noodles",
+          area_code: "myeongdong",
+          address_ko: "서울 중구 명동8길 22",
+          coordinates: { lat: 37.5608, lng: 126.9857 }
+        },
+        verification_metrics: { rating: 4.58, review_count: 910, verified_at: "2026-12-01" },
+        foreigner_ux_flags: { spice_level: 1, solo_dining_ok: true, order_method: "kiosk" },
+        localizations: {
+          en: {
+            name: "Myeongdong Hand-Cut Kalguksu",
+            one_line_summary: "Silky handmade noodles in warm savory broth right near Myeongdong.",
+            how_to_eat_tips: ["Add kimchi gradually if you prefer milder flavor.", "Fast turnover for solo travelers."],
+            ordering_tip: "Order at the entrance kiosk before taking a seat."
+          },
+          ja: {
+            name: "明洞手打ちカルグクス",
+            one_line_summary: "明洞中心部で味わうもちもち手打ち麺と優しいスープ。",
+            how_to_eat_tips: ["キムチは辛さを見ながら少しずつ調整するのがおすすめ。", "おひとりさまでも入りやすい雰囲気です。"],
+            ordering_tip: "入店後、キオスクで注文してから着席してください。"
+          },
+          "zh-TW": {
+            name: "明洞現切刀切麵",
+            one_line_summary: "明洞商圈旁的溫潤湯頭與Q彈手工刀切麵。",
+            how_to_eat_tips: ["泡菜可依辣度接受度慢慢加入。", "翻桌快，單人用餐也很自在。"],
+            ordering_tip: "建議先在入口點餐機完成點餐再入座。"
+          },
+          th: {
+            name: "คัลกุกซูเส้นสด เมียงดง",
+            one_line_summary: "เส้นสดเหนียวนุ่มกับซุปร้อนๆ ใจกลางเมียงดง",
+            how_to_eat_tips: ["ค่อยๆ เติมกิมจิดูระดับความเผ็ดก่อนทาน", "ร้านหมุนโต๊ะไว มาคนเดียวก็สะดวก"],
+            ordering_tip: "กดสั่งที่ตู้คีออสก์หน้าร้านก่อนหาที่นั่ง"
+          }
+        },
+        signature_menus: [
+          {
+            menu_id: "m_003",
+            name_ko: "사골손칼국수",
+            price_krw: 11000,
+            localizations: {
+              en: { name: "Beef Bone Kalguksu", description: "Hand-cut noodles in comforting broth with zucchini and dumplings." },
+              ja: { name: "牛骨手打ちカルグクス", description: "牛骨ベースの温かいスープに手打ち麺とマンドゥ入り。" },
+              "zh-TW": { name: "牛骨手工刀切麵", description: "牛骨高湯搭配手工刀切麵與韓式餃子。" },
+              th: { name: "คัลกุกซูซุปกระดูกวัว", description: "เส้นสดลวกในซุปกระดูกวัวอุ่นๆ พร้อมเกี๊ยวเกาหลี" }
+            }
+          }
+        ]
+      },
+      {
+        restaurant_id: "rest_hongdae_001",
+        status: "active",
+        basic_info: {
+          name_ko: "홍대수제등심돈까스",
+          category_ko: "돈까스",
+          category: "fried",
+          area_code: "hongdae",
+          address_ko: "서울 마포구 어울마당로 94",
+          coordinates: { lat: 37.5542, lng: 126.9225 }
+        },
+        verification_metrics: { rating: 4.66, review_count: 530, verified_at: "2026-12-01" },
+        foreigner_ux_flags: { spice_level: 0, solo_dining_ok: true, order_method: "kiosk" },
+        localizations: {
+          en: {
+            name: "Hongdae Crisp Pork Loin Katsu",
+            one_line_summary: "Golden panko pork cutlet served with cabbage salad and rice.",
+            how_to_eat_tips: ["Try a bite with sea salt before pouring katsu sauce.", "Completely non-spicy and solo-friendly."],
+            ordering_tip: "Use the kiosk and grab a counter seat."
+          },
+          ja: {
+            name: "弘大ロースとんかつ",
+            one_line_summary: "サクサク衣の厚切りロースかつをキャベツとご飯で。",
+            how_to_eat_tips: ["最初は岩塩で肉の旨みを味わうのもおすすめです。", "辛さなしで一人でも気兼ねなく利用できます。"],
+            ordering_tip: "券売機・キオスクで注文後、カウンター席へどうぞ。"
+          },
+          "zh-TW": {
+            name: "弘大酥脆里肌豬排",
+            one_line_summary: "金黃酥脆厚切豬排，附高麗菜絲與白飯。",
+            how_to_eat_tips: ["先沾一點海鹽品嚐肉香，再淋豬排醬。", "完全不辣，一人用餐很友善。"],
+            ordering_tip: "透過點餐機點餐後入座吧台區。"
+          },
+          th: {
+            name: "ทงคัตสึสันนอก ฮงแด",
+            one_line_summary: "หมูทงคัตสึแป้งกรอบเนื้อฉ่ำ ทานคู่กะหล่ำปลีและข้าวสวย",
+            how_to_eat_tips: ["ลองจิ้มเกลือเล็กน้อยก่อนราดซอสทงคัตสึ", "ไม่เผ็ดเลย และทานคนเดียวได้สบายมาก"],
+            ordering_tip: "สั่งที่ตู้คีออสก์แล้วนั่งโซนเคาน์เตอร์ได้เลย"
+          }
+        },
+        signature_menus: [
+          {
+            menu_id: "m_004",
+            name_ko: "수제등심돈까스",
+            price_krw: 13500,
+            localizations: {
+              en: { name: "Pork Loin Tonkatsu", description: "Crisp breaded pork loin with savory tonkatsu sauce." },
+              ja: { name: "特選ロースかつ", description: "衣がサクサクの定番ロースとんかつ。" },
+              "zh-TW": { name: "酥炸里肌豬排", description: "外酥內嫩的經典里肌豬排搭配特製醬汁。" },
+              th: { name: "ทงคัตสึสันนอก", description: "หมูสันนอกชุบเกล็ดขนมปังทอดกรอบเสิร์ฟพร้อมซอส" }
+            }
+          }
+        ]
+      },
+      {
+        restaurant_id: "rest_gwanghwamun_001",
+        status: "active",
+        basic_info: {
+          name_ko: "광화문전통비빔밥",
+          category_ko: "비빔밥",
+          category: "rice",
+          area_code: "gwanghwamun",
+          address_ko: "서울 종로구 세종대로 149",
+          coordinates: { lat: 37.5718, lng: 126.9769 }
+        },
+        verification_metrics: { rating: 4.59, review_count: 315, verified_at: "2026-12-01" },
+        foreigner_ux_flags: { spice_level: 1, solo_dining_ok: true, order_method: "staff" },
+        localizations: {
+          en: {
+            name: "Gwanghwamun Classic Bibimbap",
+            one_line_summary: "Colorful seasoned vegetables and rice near Gyeongbokgung Palace.",
+            how_to_eat_tips: ["Add gochujang (chili paste) little by little to control heat.", "Convenient stop after palace sightseeing."],
+            ordering_tip: "Ask staff for extra sesame oil or mild chili paste."
+          },
+          ja: {
+            name: "光化門クラシックビビンバ",
+            one_line_summary: "景福宮エリアで楽しめる彩りナムルとご飯のビビンバ。",
+            how_to_eat_tips: ["コチュジャンは少しずつ加えて辛さを調整してください。", "観光の合間のランチにもぴったりです。"],
+            ordering_tip: "辛さ調整やごま油の追加はスタッフへお声がけください。"
+          },
+          "zh-TW": {
+            name: "光化門經典拌飯",
+            one_line_summary: "景福宮周邊的清爽拌菜與米飯料理。",
+            how_to_eat_tips: ["韓式辣醬建議分次加入以控制辣度。", "很適合安排在宮殿景點順路用餐。"],
+            ordering_tip: "如需調整辣度或加麻油可直接告知店員。"
+          },
+          th: {
+            name: "บิบิมบับต้นตำรับ ควางฮวามุน",
+            one_line_summary: "ข้าวยำเกาหลีผักเคียงหลากชนิด ใกล้พระราชวังคยองบกกุง",
+            how_to_eat_tips: ["ค่อยๆ เติมซอสพริกโคชูจังเพื่อคุมระดับความเผ็ด", "แวะทานง่ายหลังเดินเที่ยววังหรือพิพิธภัณฑ์"],
+            ordering_tip: "แจ้งพนักงานได้หากต้องการปรับความเผ็ดหรือเติมน้ำมันงา"
+          }
+        },
+        signature_menus: [
+          {
+            menu_id: "m_005",
+            name_ko: "전통돌솥비빔밥",
+            price_krw: 12500,
+            localizations: {
+              en: { name: "Hot Stone Bibimbap", description: "Sizzling stone bowl rice with seasoned greens and egg." },
+              ja: { name: "石焼ビビンバ", description: "熱々の石鍋で香ばしく仕上げるビビンバ。" },
+              "zh-TW": { name: "石鍋拌飯", description: "熱騰騰石鍋拌飯，底部帶有迷人鍋巴香氣。" },
+              th: { name: "บิบิมบับหม้อหินร้อน", description: "ข้าวยำในหม้อหินร้อนๆ พร้อมผักเครื่องเคียงและไข่" }
+            }
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      lang: "en",
+      tab: "explore",
+      search: "",
+      area: "all",
+      category: "all",
+      soloOnly: false,
+      mildOnly: false,
+      restaurants: SAMPLE_RESTAURANTS,
+      sourceLabel: "Sample (5)",
+      selectedRestaurantId: null,
+      mapSelectedId: null,
+      savedMap: {}, // restaurant_id -> { restaurant_id, list_id, is_visited, planned_date, personal_note }
+      folders: [], // [{ list_id, title }]
+      selectedFolderFilter: "__all__",
+      supabaseClient: null,
+      supabaseUser: null,
+      supabaseUrl: localStorage.getItem("sve_sb_url") || "",
+      supabaseAnonKey: localStorage.getItem("sve_sb_anon") || ""
+    };
+
+    let mapInstance = null;
+    let markersLayer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2000);
+    }
+
+    function loadLocalSaved() {
+      try {
+        const rawPlaces = JSON.parse(localStorage.getItem("sve_saved_places") || "{}");
+        const rawFolders = JSON.parse(localStorage.getItem("sve_saved_folders") || "[]");
+        state.savedMap = rawPlaces;
+        state.folders = rawFolders;
+      } catch (_) {
+        state.savedMap = {};
+        state.folders = [];
+      }
+    }
+
+    function persistLocalSaved() {
+      localStorage.setItem("sve_saved_places", JSON.stringify(state.savedMap));
+      localStorage.setItem("sve_saved_folders", JSON.stringify(state.folders));
+    }
+
+    function getLoc(rest) {
+      const locs = rest.localizations || {};
+      return locs[state.lang] || locs.en || locs["zh-TW"] || locs.ja || locs.th || {
+        name: rest.basic_info?.name_ko || "",
+        one_line_summary: "",
+        how_to_eat_tips: [],
+        ordering_tip: ""
+      };
+    }
+
+    function getMenuLoc(menu) {
+      const locs = menu.localizations || {};
+      return locs[state.lang] || locs.en || locs["zh-TW"] || locs.ja || locs.th || {
+        name: menu.name_ko || "",
+        description: ""
+      };
+    }
+
+    function isVerified(rest) {
+      const m = rest.verification_metrics || {};
+      return Number(m.rating || 0) >= 4.5 && Number(m.review_count || 0) >= 100;
+    }
+
+    function getFilteredRestaurants() {
+      return state.restaurants.filter((r) => {
+        if (!isVerified(r)) return false;
+        const b = r.basic_info || {};
+        const ux = r.foreigner_ux_flags || {};
+        const loc = getLoc(r);
+        if (state.area !== "all" && b.area_code !== state.area) return false;
+        if (state.category !== "all" && b.category !== state.category) return false;
+        if (state.soloOnly && !ux.solo_dining_ok) return false;
+        if (state.mildOnly && Number(ux.spice_level ?? 99) > 1) return false;
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          const hay = [loc.name, loc.one_line_summary, b.name_ko, b.address_ko, b.category_ko].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function applyI18n() {
+      const t = I18N[state.lang] || I18N.en;
+      document.documentElement.lang = state.lang;
+      document.getElementById("app-title").textContent = t.title;
+      document.getElementById("app-subtitle").textContent = t.subtitle;
+      document.getElementById("search-input").placeholder = t.searchPlaceholder;
+      document.getElementById("filter-solo-btn").textContent = t.soloOk;
+      document.getElementById("filter-mild-btn").textContent = t.mildOnly;
+      document.getElementById("modal-how-to-eat-label").textContent = t.howToEat;
+      document.getElementById("modal-menus-label").textContent = t.menus;
+      document.getElementById("modal-show-map-btn").textContent = t.showOnMap;
+      document.getElementById("guide-title").textContent = t.guideTitle;
+      document.getElementById("guide-criteria").textContent = t.guideCriteria;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = active
+          ? "lang-btn px-2 py-1 rounded-md bg-white text-slate-900 shadow-xs"
+          : "lang-btn px-2 py-1 rounded-md text-slate-600";
+      });
+    }
+
+    function renderAreaPills() {
+      const t = I18N[state.lang] || I18N.en;
+      const areas = ["all", "euljiro", "seongsu", "myeongdong", "hongdae", "gwanghwamun"];
+      const html = areas.map((code) => {
+        const label = code === "all" ? t.allAreas : ((AREA_LABELS[code] && AREA_LABELS[code][state.lang]) || code);
+        const active = state.area === code;
+        return `<button data-area="${code}" class="area-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold ${active ? "bg-rose-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${label}</button>`;
+      }).join("");
+
+      document.getElementById("area-pills").innerHTML = html;
+      document.getElementById("map-area-pills").innerHTML = areas.filter(a => a !== "all").map((code) => {
+        const label = (AREA_LABELS[code] && AREA_LABELS[code][state.lang]) || code;
+        return `<button data-map-area="${code}" class="map-area-btn shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">${label}</button>`;
+      }).join("");
+    }
+
+    function renderCategorySelect() {
+      const t = I18N[state.lang] || I18N.en;
+      const cats = Array.from(new Set(state.restaurants.filter(isVerified).map(r => r.basic_info?.category).filter(Boolean)));
+      const sel = document.getElementById("category-select");
+      const current = sel.value;
+      sel.innerHTML = `<option value="all">${t.allCategories}</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      sel.value = cats.includes(current) ? current : "all";
+    }
+
+    function renderExplore() {
+      const list = getFilteredRestaurants();
+      const t = I18N[state.lang] || I18N.en;
+      document.getElementById("result-count").textContent = `${list.length}`;
+
+      const container = document.getElementById("restaurant-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200">${t.noMatch}</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((r) => {
+        const b = r.basic_info || {};
+        const m = r.verification_metrics || {};
+        const ux = r.foreigner_ux_flags || {};
+        const loc = getLoc(r);
+        const areaName = (AREA_LABELS[b.area_code] && AREA_LABELS[b.area_code][state.lang]) || b.area_code || "";
+        const isSaved = Boolean(state.savedMap[r.restaurant_id]);
+
+        return `
+          <article class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 cursor-pointer" onclick="openDetail('${r.restaurant_id}')">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">${areaName}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">★ ${Number(m.rating).toFixed(2)} (${m.review_count})</span>
+                  ${ux.solo_dining_ok ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${t.soloOk}</span>` : ""}
+                </div>
+                <h2 class="text-base font-bold text-slate-900 mt-1">${loc.name}</h2>
+                <p class="text-xs text-slate-500">${b.name_ko || ""} · ${b.category_ko || ""}</p>
+              </div>
+              <button onclick="toggleSave('${r.restaurant_id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border ${isSaved ? "bg-rose-600 text-white border-rose-600" : "bg-white text-slate-700 border-slate-200"}">
+                ${isSaved ? "♥" : "♡"}
+              </button>
+            </div>
+            <p class="text-xs text-slate-700 cursor-pointer" onclick="openDetail('${r.restaurant_id}')">${loc.one_line_summary || ""}</p>
+            <div class="flex items-center justify-between pt-1 text-[11px] text-slate-500">
+              <span class="truncate">${b.address_ko || ""}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="copyText('${(b.name_ko || "").replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">KR Name</button>
+                <button onclick="openDetail('${r.restaurant_id}')" class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-semibold">Guide</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function ensureMap() {
+      if (mapInstance) return;
+      mapInstance = L.map("seoul-map").setView([37.562, 126.988], 12);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(mapInstance);
+      markersLayer = L.layerGroup().addTo(mapInstance);
+    }
+
+    function renderMapMarkers(focusId = null) {
+      ensureMap();
+      setTimeout(() => mapInstance.invalidateSize(), 80);
+      markersLayer.clearLayers();
+
+      const valid = getFilteredRestaurants().filter(r => r.basic_info?.coordinates?.lat && r.basic_info?.coordinates?.lng);
+      const bounds = [];
+
+      valid.forEach((r) => {
+        const { lat, lng } = r.basic_info.coordinates;
+        const rating = Number(r.verification_metrics?.rating || 0).toFixed(2);
+        const loc = getLoc(r);
+        const isActive = focusId === r.restaurant_id || state.mapSelectedId === r.restaurant_id;
+
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="rating-pill ${isActive ? "active-pin" : ""}">★ ${rating}</div>`,
+          iconSize: [58, 26],
+          iconAnchor: [29, 13]
+        });
+
+        const marker = L.marker([lat, lng], { icon }).addTo(markersLayer);
+        marker.on("click", () => {
+          state.mapSelectedId = r.restaurant_id;
+          renderMapMarkers(r.restaurant_id);
+          renderMapSelectedCard(r);
+        });
+        bounds.push([lat, lng]);
+      });
+
+      if (focusId) {
+        const target = valid.find(r => r.restaurant_id === focusId);
+        if (target) {
+          mapInstance.setView([target.basic_info.coordinates.lat, target.basic_info.coordinates.lng], 15);
+          renderMapSelectedCard(target);
+          return;
+        }
+      }
+
+      if (bounds.length > 0 && !state.mapSelectedId) {
+        mapInstance.fitBounds(bounds, { padding: [30, 30] });
+      }
+    }
+
+    function renderMapSelectedCard(r) {
+      const box = document.getElementById("map-selected-card");
+      if (!r) {
+        box.innerHTML = "";
+        return;
+      }
+      const loc = getLoc(r);
+      const b = r.basic_info || {};
+      const m = r.verification_metrics || {};
+      box.innerHTML = `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-amber-700">★ ${Number(m.rating).toFixed(2)} (${m.review_count}) · ${b.name_ko || ""}</div>
+            <div class="text-sm font-bold text-slate-900 truncate">${loc.name}</div>
+            <div class="text-xs text-slate-500 truncate">${b.address_ko || ""}</div>
+          </div>
+          <button onclick="openDetail('${r.restaurant_id}')" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shrink-0">Details</button>
+        </div>
+      `;
+    }
+
+    function renderSaved() {
+      const ids = Object.keys(state.savedMap);
+      document.getElementById("saved-count-badge").textContent = String(ids.length);
+
+      // Update folder select
+      const folderSel = document.getElementById("folder-filter-select");
+      folderSel.innerHTML = `
+        <option value="__all__">All Saved Places (${ids.length})</option>
+        <option value="__unassigned__">General Wishlist</option>
+        ${state.folders.map(f => `<option value="${f.list_id}">${f.title}</option>`).join("")}
+      `;
+      folderSel.value = state.selectedFolderFilter;
+
+      const filteredIds = ids.filter((id) => {
+        const item = state.savedMap[id];
+        if (state.selectedFolderFilter === "__all__") return true;
+        if (state.selectedFolderFilter === "__unassigned__") return !item.list_id;
+        return item.list_id === state.selectedFolderFilter;
+      });
+
+      const listEl = document.getElementById("saved-list");
+      if (!filteredIds.length) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200">No saved restaurants in this folder yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredIds.map((id) => {
+        const rest = state.restaurants.find(r => r.restaurant_id === id);
+        const item = state.savedMap[id];
+        const loc = rest ? getLoc(rest) : { name: id, one_line_summary: "" };
+        const nameKo = rest?.basic_info?.name_ko || "";
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm text-slate-900">${loc.name}</div>
+                <div class="text-slate-500">${nameKo}</div>
+              </div>
+              <button onclick="toggleSave('${id}')" class="text-rose-600 font-semibold">Remove</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 font-medium">
+                <input type="checkbox" ${item.is_visited ? "checked" : ""} onchange="updateSavedMeta('${id}', 'is_visited', this.checked)" />
+                Visited
+              </label>
+              <input type="date" value="${item.planned_date || ""}" onchange="updateSavedMeta('${id}', 'planned_date', this.value)"
+                class="px-2 py-1 rounded-lg border border-slate-200 text-xs" />
+              <select onchange="updateSavedMeta('${id}', 'list_id', this.value || null)" class="px-2 py-1 rounded-lg border border-slate-200 text-xs">
+                <option value="">General Wishlist</option>
+                ${state.folders.map(f => `<option value="${f.list_id}" ${item.list_id === f.list_id ? "selected" : ""}>${f.title}</option>`).join("")}
+              </select>
+            </div>
+            <input type="text" value="${(item.personal_note || "").replace(/"/g, "&quot;")}" placeholder="Personal note (e.g. order mild, break time 15:00)"
+              onchange="updateSavedMeta('${id}', 'personal_note', this.value)"
+              class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50" />
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openDetail(restId) {
+      const r = state.restaurants.find(x => x.restaurant_id === restId);
+      if (!r) return;
+      state.selectedRestaurantId = restId;
+      const b = r.basic_info || {};
+      const m = r.verification_metrics || {};
+      const ux = r.foreigner_ux_flags || {};
+      const loc = getLoc(r);
+      const t = I18N[state.lang] || I18N.en;
+
+      document.getElementById("modal-area-badge").textContent = (AREA_LABELS[b.area_code] && AREA_LABELS[b.area_code][state.lang]) || b.area_code || "";
+      document.getElementById("modal-title").textContent = loc.name;
+      document.getElementById("modal-ko-name").textContent = `${b.name_ko || ""} · ${b.category_ko || ""}`;
+      document.getElementById("modal-copy-name").textContent = b.name_ko || "";
+      document.getElementById("modal-copy-addr").textContent = b.address_ko || "";
+      document.getElementById("modal-summary").textContent = loc.one_line_summary || "";
+
+      document.getElementById("modal-metrics").innerHTML = `
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-bold">★ ${Number(m.rating).toFixed(2)} (${m.review_count})</span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">Spice Lv.${ux.spice_level ?? "-"}</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold">${ux.solo_dining_ok ? t.soloOk : "Group"}</span>
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-semibold">${ux.order_method || "staff"}</span>
+      `;
+
+      const tips = [...(loc.how_to_eat_tips || [])];
+      if (loc.ordering_tip) tips.push(loc.ordering_tip);
+      document.getElementById("modal-tips-list").innerHTML = tips.map(tip => `<li>${tip}</li>`).join("");
+
+      document.getElementById("modal-menus-list").innerHTML = (r.signature_menus || []).map((menu) => {
+        const mLoc = getMenuLoc(menu);
+        return `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-bold text-xs text-slate-900">${mLoc.name} <span class="text-slate-400 font-normal">(${menu.name_ko || ""})</span></div>
+              <div class="text-xs text-slate-600 mt-0.5">${mLoc.description || ""}</div>
+            </div>
+            <span class="text-xs font-bold text-rose-700 shrink-0">₩${Number(menu.price_krw || 0).toLocaleString()}</span>
+          </div>
+        `;
+      }).join("");
+
+      const saveBtn = document.getElementById("modal-save-btn");
+      const isSaved = Boolean(state.savedMap[restId]);
+      saveBtn.textContent = isSaved ? t.savedPlace : t.savePlace;
+
+      document.getElementById("detail-modal").classList.remove("hidden");
+    }
+
+    function copyText(text) {
+      if (!text) return;
+      const t = I18N[state.lang] || I18N.en;
+      navigator.clipboard?.writeText(text).then(() => showToast(`${t.copied}: ${text}`)).catch(() => showToast(text));
+    }
+
+    async function toggleSave(restId) {
+      if (state.savedMap[restId]) {
+        delete state.savedMap[restId];
+        if (state.supabaseClient && state.supabaseUser) {
+          await state.supabaseClient
+            .from("user_saved_places")
+            .delete()
+            .eq("user_id", state.supabaseUser.id)
+            .eq("restaurant_id", restId);
+        }
+      } else {
+        const folderId = state.selectedFolderFilter !== "__all__" && state.selectedFolderFilter !== "__unassigned__"
+          ? state.selectedFolderFilter
+          : null;
+        state.savedMap[restId] = {
+          restaurant_id: restId,
+          list_id: folderId,
+          is_visited: false,
+          planned_date: "",
+          personal_note: ""
+        };
+        if (state.supabaseClient && state.supabaseUser) {
+          await state.supabaseClient.from("user_saved_places").upsert({
+            user_id: state.supabaseUser.id,
+            restaurant_id: restId,
+            list_id: folderId,
+            is_visited: false,
+            personal_note: ""
+          });
+        }
+      }
+      persistLocalSaved();
+      renderExplore();
+      renderSaved();
+      if (state.selectedRestaurantId === restId) openDetail(restId);
+    }
+
+    async function updateSavedMeta(restId, field, value) {
+      if (!state.savedMap[restId]) return;
+      state.savedMap[restId][field] = value;
+      persistLocalSaved();
+      if (state.supabaseClient && state.supabaseUser) {
+        await state.supabaseClient
+          .from("user_saved_places")
+          .update({ [field]: value })
+          .eq("user_id", state.supabaseUser.id)
+          .eq("restaurant_id", restId);
+      }
+      renderSaved();
+    }
+
+    async function syncWithSupabase() {
+      if (!state.supabaseClient || !state.supabaseUser) {
+        showToast("Saved locally (sign in for cloud sync)");
+        return;
+      }
+      const userId = state.supabaseUser.id;
+      const rows = Object.values(state.savedMap).map((item) => ({
+        user_id: userId,
+        restaurant_id: item.restaurant_id,
+        list_id: item.list_id || null,
+        is_visited: Boolean(item.is_visited),
+        planned_date: item.planned_date || null,
+        personal_note: item.personal_note || ""
+      }));
+      if (rows.length) {
+        await state.supabaseClient.from("user_saved_places").upsert(rows, { onConflict: "user_id,restaurant_id,list_id" });
+      }
+      const { data: cloudPlaces } = await state.supabaseClient
+        .from("user_saved_places")
+        .select("restaurant_id, list_id, is_visited, planned_date, personal_note")
+        .eq("user_id", userId);
+
+      if (Array.isArray(cloudPlaces)) {
+        const merged = { ...state.savedMap };
+        cloudPlaces.forEach((cp) => {
+          merged[cp.restaurant_id] = {
+            restaurant_id: cp.restaurant_id,
+            list_id: cp.list_id || null,
+            is_visited: Boolean(cp.is_visited),
+            planned_date: cp.planned_date || "",
+            personal_note: cp.personal_note || ""
+          };
+        });
+        state.savedMap = merged;
+        persistLocalSaved();
+      }
+      document.getElementById("saved-sync-status").textContent = `Synced with ${state.supabaseUser.email}`;
+      renderSaved();
+      showToast("Cloud sync complete");
+    }
+
+    function initSupabaseClient() {
+      const url = document.getElementById("sb-url-input").value.trim() || state.supabaseUrl;
+      const anon = document.getElementById("sb-anon-input").value.trim() || state.supabaseAnonKey;
+      if (!url || !anon) return;
+      state.supabaseUrl = url;
+      state.supabaseAnonKey = anon;
+      localStorage.setItem("sve_sb_url", url);
+      localStorage.setItem("sve_sb_anon", anon);
+      state.supabaseClient = window.supabase.createClient(url, anon);
+    }
+
+    async function fetchFromSupabase() {
+      initSupabaseClient();
+      if (!state.supabaseClient) {
+        showToast("Enter Supabase URL & Anon Key");
+        return;
+      }
+      const { data, error } = await state.supabaseClient
+        .from("restaurants")
+        .select(`
+          restaurant_id, status, name_ko, category_ko, category_code, area_code, address_ko, lat, lng,
+          rating, review_count, spice_level, solo_dining_ok, order_method,
+          restaurant_localizations (language_code, name, one_line_summary, how_to_eat_tips, ordering_tip),
+          restaurant_menus (menu_id, name_ko, price_krw, restaurant_menu_localizations (language_code, name, description))
+        `)
+        .eq("status", "active");
+
+      if (error) {
+        showToast(`Supabase error: ${error.message}`);
+        return;
+      }
+
+      const mapped = (data || []).map((row) => {
+        const locs = {};
+        (row.restaurant_localizations || []).forEach((l) => {
+          locs[l.language_code] = {
+            name: l.name,
+            one_line_summary: l.one_line_summary,
+            how_to_eat_tips: l.how_to_eat_tips || [],
+            ordering_tip: l.ordering_tip || ""
+          };
+        });
+        const menus = (row.restaurant_menus || []).map((m) => {
+          const mLocs = {};
+          (m.restaurant_menu_localizations || []).forEach((ml) => {
+            mLocs[ml.language_code] = { name: ml.name, description: ml.description || "" };
+          });
+          return {
+            menu_id: m.menu_id,
+            name_ko: m.name_ko,
+            price_krw: m.price_krw,
+            localizations: mLocs
+          };
+        });
+        return {
+          restaurant_id: row.restaurant_id,
+          status: row.status,
+          basic_info: {
+            name_ko: row.name_ko,
+            category_ko: row.category_ko,
+            category: row.category_code || "general",
+            area_code: row.area_code || "euljiro",
+            address_ko: row.address_ko,
+            coordinates: { lat: row.lat, lng: row.lng }
+          },
+          verification_metrics: { rating: row.rating, review_count: row.review_count },
+          foreigner_ux_flags: {
+            spice_level: row.spice_level,
+            solo_dining_ok: row.solo_dining_ok,
+            order_method: row.order_method
+          },
+          localizations: locs,
+          signature_menus: menus
+        };
+      });
+
+      state.restaurants = mapped;
+      state.sourceLabel = `Supabase (${mapped.length})`;
+      document.getElementById("source-badge-text").textContent = state.sourceLabel;
+      document.getElementById("source-modal").classList.add("hidden");
+      renderCategorySelect();
+      renderExplore();
+      showToast(`Loaded ${mapped.length} places`);
+    }
+
+    function switchTab(tabName) {
+      state.tab = tabName;
+      ["explore", "map", "saved", "guide"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.className = btn.dataset.tab === tabName ? "nav-btn py-1.5 text-rose-600" : "nav-btn py-1.5 text-slate-500";
+      });
+      if (tabName === "map") renderMapMarkers(state.mapSelectedId);
+      if (tabName === "saved") renderSaved();
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        applyI18n();
+        renderAreaPills();
+        renderExplore();
+        renderSaved();
+        if (state.tab === "map") renderMapMarkers(state.mapSelectedId);
+      });
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      document.getElementById("clear-search-btn").classList.toggle("hidden", !state.search);
+      renderExplore();
+    });
+
+    document.getElementById("clear-search-btn").addEventListener("click", () => {
+      state.search = "";
+      document.getElementById("search-input").value = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      renderExplore();
+    });
+
+    document.getElementById("area-pills").addEventListener("click", (e) => {
+      const pill = e.target.closest(".area-pill");
+      if (!pill) return;
+      state.area = pill.dataset.area;
+      renderAreaPills();
+      renderExplore();
+    });
+
+    document.getElementById("map-area-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".map-area-btn");
+      if (!btn) return;
+      const areaCode = btn.dataset.mapArea;
+      const match = getFilteredRestaurants().find(r => r.basic_info?.area_code === areaCode && r.basic_info?.coordinates?.lat);
+      if (match) {
+        state.mapSelectedId = match.restaurant_id;
+        renderMapMarkers(match.restaurant_id);
+      }
+    });
+
+    document.getElementById("fit-all-btn").addEventListener("click", () => {
+      state.mapSelectedId = null;
+      renderMapMarkers(null);
+    });
+
+    document.getElementById("near-me-btn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        showToast("Geolocation unavailable");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          ensureMap();
+          mapInstance.setView([pos.coords.latitude, pos.coords.longitude], 14);
+          showToast("Centered to your location");
+        },
+        () => showToast("Location permission denied")
+      );
+    });
+
+    document.getElementById("filter-solo-btn").addEventListener("click", (e) => {
+      state.soloOnly = !state.soloOnly;
+      e.currentTarget.classList.toggle("bg-rose-600", state.soloOnly);
+      e.currentTarget.classList.toggle("text-white", state.soloOnly);
+      renderExplore();
+    });
+
+    document.getElementById("filter-mild-btn").addEventListener("click", (e) => {
+      state.mildOnly = !state.mildOnly;
+      e.currentTarget.classList.toggle("bg-rose-600", state.mildOnly);
+      e.currentTarget.classList.toggle("text-white", state.mildOnly);
+      renderExplore();
+    });
+
+    document.getElementById("category-select").addEventListener("change", (e) => {
+      state.category = e.target.value;
+      renderExplore();
+    });
+
+    document.getElementById("close-detail-btn").addEventListener("click", () => {
+      document.getElementById("detail-modal").classList.add("hidden");
+    });
+
+    document.querySelectorAll(".copy-kr-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const r = state.restaurants.find(x => x.restaurant_id === state.selectedRestaurantId);
+        if (!r) return;
+        const val = btn.dataset.copyTarget === "name" ? r.basic_info?.name_ko : r.basic_info?.address_ko;
+        copyText(val);
+      });
+    });
+
+    document.getElementById("modal-save-btn").addEventListener("click", () => {
+      if (state.selectedRestaurantId) toggleSave(state.selectedRestaurantId);
+    });
+
+    document.getElementById("modal-show-map-btn").addEventListener("click", () => {
+      const id = state.selectedRestaurantId;
+      document.getElementById("detail-modal").classList.add("hidden");
+      state.mapSelectedId = id;
+      switchTab("map");
+    });
+
+    // Source Modal
+    document.getElementById("open-source-btn").addEventListener("click", () => {
+      document.getElementById("sb-url-input").value = state.supabaseUrl;
+      document.getElementById("sb-anon-input").value = state.supabaseAnonKey;
+      document.getElementById("source-modal").classList.remove("hidden");
+    });
+    document.getElementById("guide-open-source").addEventListener("click", () => document.getElementById("open-source-btn").click());
+    document.getElementById("close-source-btn").addEventListener("click", () => document.getElementById("source-modal").classList.add("hidden"));
+
+    document.getElementById("load-sample-btn").addEventListener("click", () => {
+      state.restaurants = SAMPLE_RESTAURANTS;
+      state.sourceLabel = `Sample (${SAMPLE_RESTAURANTS.length})`;
+      document.getElementById("source-badge-text").textContent = state.sourceLabel;
+      document.getElementById("source-modal").classList.add("hidden");
+      renderCategorySelect();
+      renderExplore();
+      showToast("Sample data loaded");
+    });
+
+    function ingestJsonList(arr) {
+      if (!Array.isArray(arr) || !arr.length) {
+        showToast("Invalid JSON array");
+        return;
+      }
+      state.restaurants = arr;
+      state.sourceLabel = `JSON (${arr.length})`;
+      document.getElementById("source-badge-text").textContent = state.sourceLabel;
+      document.getElementById("source-modal").classList.add("hidden");
+      renderCategorySelect();
+      renderExplore();
+      showToast(`Loaded ${arr.length} items`);
+    }
+
+    document.getElementById("json-file-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          ingestJsonList(JSON.parse(reader.result));
+        } catch (_) {
+          showToast("JSON parse error");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    document.getElementById("apply-pasted-json-btn").addEventListener("click", () => {
+      try {
+        ingestJsonList(JSON.parse(document.getElementById("json-paste-area").value));
+      } catch (_) {
+        showToast("JSON parse error");
+      }
+    });
+
+    document.getElementById("fetch-supabase-btn").addEventListener("click", fetchFromSupabase);
+
+    // Auth Modal & Saved Folders
+    document.getElementById("open-auth-btn").addEventListener("click", () => document.getElementById("auth-modal").classList.remove("hidden"));
+    document.getElementById("guide-open-auth").addEventListener("click", () => document.getElementById("open-auth-btn").click());
+    document.getElementById("close-auth-btn").addEventListener("click", () => document.getElementById("auth-modal").classList.add("hidden"));
+
+    document.getElementById("auth-signin-btn").addEventListener("click", async () => {
+      initSupabaseClient();
+      if (!state.supabaseClient) {
+        showToast("Configure Supabase URL & Anon Key in Data Source first");
+        return;
+      }
+      const email = document.getElementById("auth-email-input").value.trim();
+      const password = document.getElementById("auth-password-input").value;
+      const { data, error } = await state.supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) return showToast(error.message);
+      state.supabaseUser = data.user;
+      document.getElementById("auth-badge-text").textContent = data.user.email.split("@")[0];
+      document.getElementById("auth-status-box").textContent = `Signed in as ${data.user.email}`;
+      document.getElementById("auth-modal").classList.add("hidden");
+      await syncWithSupabase();
+    });
+
+    document.getElementById("auth-signup-btn").addEventListener("click", async () => {
+      initSupabaseClient();
+      if (!state.supabaseClient) {
+        showToast("Configure Supabase URL & Anon Key in Data Source first");
+        return;
+      }
+      const email = document.getElementById("auth-email-input").value.trim();
+      const password = document.getElementById("auth-password-input").value;
+      const { error } = await state.supabaseClient.auth.signUp({ email, password });
+      if (error) return showToast(error.message);
+      showToast("Sign-up requested. Check email if confirmation is enabled.");
+    });
+
+    document.getElementById("auth-signout-btn").addEventListener("click", async () => {
+      if (state.supabaseClient) await state.supabaseClient.auth.signOut();
+      state.supabaseUser = null;
+      document.getElementById("auth-badge-text").textContent = "Guest";
+      document.getElementById("auth-status-box").textContent = "Not signed in (Guest mode).";
+      document.getElementById("saved-sync-status").textContent = "Stored locally in guest mode";
+      showToast("Signed out");
+    });
+
+    document.getElementById("create-folder-btn").addEventListener("click", () => {
+      const inp = document.getElementById("new-folder-input");
+      const title = inp.value.trim();
+      if (!title) return;
+      state.folders.push({ list_id: `fld_${Date.now()}`, title });
+      inp.value = "";
+      persistLocalSaved();
+      renderSaved();
+    });
+
+    document.getElementById("folder-filter-select").addEventListener("change", (e) => {
+      state.selectedFolderFilter = e.target.value;
+      renderSaved();
+    });
+
+    document.getElementById("sync-now-btn").addEventListener("click", syncWithSupabase);
+
+    // Boot
+    loadLocalSaved();
+    if (state.supabaseUrl && state.supabaseAnonKey) {
+      state.supabaseClient = window.supabase.createClient(state.supabaseUrl, state.supabaseAnonKey);
+    }
+    applyI18n();
+    renderAreaPills();
+    renderCategorySelect();
+    renderExplore();
+    renderSaved();
+  </script>
+</body>
+</html>
